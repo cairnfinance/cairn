@@ -20,6 +20,13 @@ fresh anonymous code for each session. Record role, prior exposure, seconds on
 the page, each first answer in brief, any hints, form discovery and confusion.
 Keep notes private, outside Git. Don't collect contacts or wallet details.
 
+Open [scorecard.html](scorecard.html) directly from the checkout in a private
+browser window, not from the website or GitHub. It works offline. Use one sheet
+per visit to the frozen revision; choose the URL actually shown. Enter only
+anonymous paraphrases. Nothing is submitted or saved automatically. To retain
+a sheet with consent, print to a private location outside the repository with
+browser headers and footers disabled. Close the window between sessions.
+
 ## Answer key
 
 | Prompt | Count as correct |

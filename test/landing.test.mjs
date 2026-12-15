@@ -84,7 +84,10 @@ test('static preview has working section links, assets and a standalone form', a
   for (const file of ['/site.css','/site.js','/waitlist.js','/favicon.svg','/img/og.png','/img/sky.webp']) {
     assert.equal((await fetch(url + file)).status, 200, file);
   }
-  for (const file of ['/testnet/','/basket/0','/.env','/.git/config','/lib/waitlist.mjs']) {
+  for (const file of [
+    '/testnet/', '/basket/0', '/.env', '/.git/config', '/lib/waitlist.mjs',
+    '/docs/research/facilitator.md', '/docs/research/scorecard.html', '/docs/research/scoring.cjs',
+  ]) {
     assert.equal((await fetch(url + file)).status, 404, file);
   }
   for (const method of ['POST', 'DELETE']) {

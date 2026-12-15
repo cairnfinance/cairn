@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src file:; form-action 'none'; base-uri 'none'">
+  <title>First visit | Cairn research</title>
+  <style>
+    :root { --ink: #232a54; --blue: #304fbe; --muted: #4e557a; --line: #c4cbe2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f5fc; color: var(--ink); font: 16px/1.45 "DM Sans", "Segoe UI", sans-serif; }
+    main { max-width: 940px; margin: auto; padding: clamp(16px, 4vw, 40px); }
+    header, footer, .brand, .hint { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    header, footer { justify-content: space-between; }
+    .brand { color: var(--blue); font-weight: 650; }
+    h1 { font: bold clamp(32px, 5vw, 44px)/1.1 Georgia, serif; margin: 12px 0; }
+    p { margin: 6px 0; color: var(--muted); }
+    code { font-size: 13px; overflow-wrap: anywhere; }
+    section, fieldset { min-width: 0; margin: 16px 0; border: 1px solid var(--line); border-radius: 16px; background: white; padding: 16px; }
+    legend { font-weight: bold; padding: 0 6px; }
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+    .wide { grid-column: span 2; }
+    label { display: block; font-size: 14px; font-weight: 600; }
+    input, select, textarea, button { font: 16px/1.3 "DM Sans", "Segoe UI", sans-serif; color: inherit; }
+    input, select, textarea { display: block; margin-top: 4px; width: 100%; padding: 9px; background: white; border: 1px solid #858ead; border-radius: 7px; }
+    textarea { resize: vertical; field-sizing: content; min-height: 44px; }
+    .hint, output { min-height: 42px; }
+    input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--blue); }
+    output { display: flex; align-items: center; color: var(--blue); }
+    .score { grid-column: -2 / -1; }
+    fieldset > label { margin-top: 8px; }
+    footer { margin-top: 16px; }
+    button { cursor: pointer; color: white; background: var(--ink); border: none; border-radius: 30px; padding: 12px 20px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    @media screen and (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media screen and (max-width: 480px) { .grid { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+    @media print {
+      body { background: white; font-size: 10pt; }
+      main { padding: 0; }
+      button, .instructions { display: none; }
+      h1 { font-size: 20pt; margin: 4px 0; }
+      section, fieldset { margin: 6px 0; padding: 8px; break-inside: avoid; }
+      .grid { gap: 5px; }
+      fieldset > label, footer { margin-top: 4px; }
+      label, input, select, textarea, code { font-size: 9pt; }
+      input, select, textarea { padding: 3px; }
+      .hint, output, textarea { min-height: 24px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="../../public/favicon.svg" alt="" width="28" height="28"> Cairn / Facilitator only</div>
+    <span>Offline &middot; No autosave</span>
+  </header>
+  <h1>First visit: Everyday</h1>
+  <p class="instructions">One consented visit per sheet. No names, contacts, balances or wallet details.
+    Note the first response before coaching. Close this window to finish.</p>
+  <p>Baseline <code>3723bd1478f856319ecc40a9344386f7b6b148df</code></p>
+  <noscript>Enable local JavaScript to use the scorecard.</noscript>
+  <form autocomplete="off">
+    <section class="grid" aria-label="Visit details">
+      <label>Anonymous code<input maxlength="10"></label>
+      <label>Role<select><option>Unknown</option><option>Payout lead</option><option>Contributor</option><option>Other</option></select></label>
+      <label>Prior exposure<select id="visit"><option value="">Unknown</option><option value="first">First visit</option><option value="repeat">Returning</option></select></label>
+      <label>Viewing time (s)<input type="number" min="0" step="1"></label>
+      <label class="wide">Page shown<select><option>Not recorded</option><option>https://cairnfinance.xyz/</option><option>http://127.0.0.1:3193/</option></select></label>
+      <label class="wide">Form discovery<select><option>Not observed</option><option>Link only</option><option>Form found</option><option>Not found</option></select></label>
+      <label style="grid-column: 1 / -1">Recent payment context (no identifying details)<textarea rows="1" maxlength="140"></textarea></label>
+    </section>
+    <p class="instructions">Mark any hint that helped with this prompt. For quantities, record whether the exact answer was visible.</p>
+    <div id="tasks"></div>
+    <label>Confusion or help given (anonymous)<textarea rows="2" maxlength="240"></textarea></label>
+    <footer>
+      <p id="summary" role="status"></p>
+      <button type="button">Print / Save PDF</button>
+    </footer>
+  </form>
+</main>
+<template id="prompt">
+  <fieldset>
+    <legend></legend>
+    <div class="grid">
+      <label>First response<select class="response">
+        <option value="">Not asked</option><option value="skip">Skipped</option>
+        <option value="incorrect">Incorrect / unsure</option><option value="correct">Correct</option>
+      </select></label>
+      <label class="hint"><input type="checkbox"> Hint given</label>
+      <label class="visibility">Answer on screen<select class="exposure">
+        <option value="">Unknown</option><option value="shown">Yes</option><option value="hidden">No</option>
+      </select></label>
+      <label class="score">Score<output></output></label>
+    </div>
+    <label>Brief paraphrase<textarea rows="1" maxlength="140"></textarea></label>
+  </fieldset>
+</template>
+<script src="./scoring.cjs"></script>
+<script>
+  const tasks = document.querySelector('#tasks');
+  const visit = document.querySelector('#visit');
+  const labels = {
+    unasked: 'Not asked', skipped: 'Skipped', incorrect: 'Incorrect or unsure',
+    assisted: 'Correct with help', shown: 'Correct, on screen',
+    unknown: 'Correct, exposure unknown', unaided: 'Correct unaided',
+  };
+  for (const { id, title, quantity } of prompts) {
+    const row = document.querySelector('#prompt').content.firstElementChild.cloneNode(true);
+    row.id = id;
+    row.querySelector('legend').textContent = `${tasks.childElementCount + 1}. ${title}`;
+    if (!quantity) row.querySelector('.visibility').remove();
+    tasks.append(row);
+  }
+
+  function update() {
+    const answers = {};
+    for (const row of tasks.children) {
+      answers[row.id] = {
+        response: row.querySelector('.response').value,
+        hint: row.querySelector('input').checked,
+        exposure: row.querySelector('.exposure')?.value,
+      };
+    }
+    const score = scoreVisit(visit.value, answers);
+    for (const row of tasks.children) {
+      const label = labels[score.results[row.id]];
+      const output = row.querySelector('output');
+      if (output.value !== label) output.value = label;
+    }
+    const counts = `${score.answered} answered / ${score.skipped} skipped / ${score.unasked} not asked`;
+    const summary = score.pending ? 'Pending: no prompts asked.' : counts;
+    document.querySelector('#summary').textContent = summary +
+      (score.fiveUnaidedFirstVisit ? ' First visit: five shares correct unaided.' : '');
+  }
+
+  document.querySelector('form').addEventListener('change', update);
+  document.querySelector('button').addEventListener('click', () => window.print());
+  update();
+</script>
+</body>
+</html>
