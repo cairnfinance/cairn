@@ -77,7 +77,6 @@ const rail = $('.rail');
 $$('[data-dir]').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dir * ($('.bk', rail).offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' })));
 
 const fitRail = () => { $('.rail-btns').style.display = rail.scrollWidth > rail.clientWidth + 1 ? '' : 'none'; };
-fitRail();
 addEventListener('resize', fitRail);
 
 // How-it-works tabs (arrow keys, Home and End move between them)
@@ -87,9 +86,15 @@ function pick(t, focus) {
   if (focus) t.focus();
 }
 tabs.forEach((t, i) => {
+  const panel = document.getElementById(t.getAttribute('aria-controls'));
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', t.id);
   t.addEventListener('click', () => pick(t));
   t.addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
     if (d !== undefined) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
   });
 });
+pick(tabs[0]);
+document.documentElement.classList.add('enhanced');
+fitRail();

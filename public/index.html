@@ -61,6 +61,14 @@
       <a class="try" href="#waitlist"><span>Next Testnet pilot coming soon</span><b>Join the waitlist</b></a>
     </div>
     <div class="wrap">
+      <article class="basket-example">
+        <h2>Everyday basket example</h2>
+        <p>124 XLM and 62 USDC back 124 shares.</p>
+        <dl>
+          <div><dt>1 share</dt><dd>1 XLM + 0.5 USDC</dd></div>
+          <div><dt>3 shares</dt><dd>3 XLM + 1.5 USDC</dd></div>
+        </dl>
+      </article>
       <figure class="frame">
         <div class="glass">
           <div class="frame-in">
@@ -260,19 +268,23 @@
         <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Deposit</button>
         <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Redeem</button>
       </div>
-      <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+      <div class="panel" id="panel-1">
+        <h3>Connect</h3>
         <div class="stage"><div class="phone" data-screen="connect"></div></div>
         <p>Continue with a passkey on your phone, or connect the Varial wallet. Your keys never leave your device or wallet.</p>
       </div>
-      <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+      <div class="panel" id="panel-2">
+        <h3>Create</h3>
         <div class="stage"><div class="phone" data-screen="create"></div></div>
         <p>Name your basket, pick two to five assets and set their weights. Or open a basket someone shared with you.</p>
       </div>
-      <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+      <div class="panel" id="panel-3">
+        <h3>Deposit</h3>
         <div class="stage"><div class="phone" data-screen="add"></div></div>
         <p>Add every asset in proportion to the basket's reserves and receive shares pro rata. The first deposit sets the starting reserves.</p>
       </div>
-      <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+      <div class="panel" id="panel-4">
+        <h3>Redeem</h3>
         <div class="stage"><div class="phone" data-screen="redeem"></div></div>
         <p>Redeem any number of shares, at any time, for the assets behind them.</p>
       </div>
@@ -340,14 +352,14 @@
         <h2 id="cta-title">Build it one stone at a&nbsp;time.</h2>
         <div>
           <p>Our next Stellar Testnet pilot is coming soon. Join the waitlist for an invitation. No wallet needed.</p>
-          <form class="waitlist" data-waitlist data-page="landing" method="post" action="/api/waitlist" novalidate>
+          <p data-waitlist-help>To join or remove your email, enable JavaScript and reload this page. If the form still doesn’t appear, try again later.</p>
+          <form class="waitlist" hidden data-waitlist data-page="landing" method="post" action="/api/waitlist" novalidate>
             <label class="field">Email address<input type="email" name="email" required autocomplete="email" maxlength="254" inputmode="email" placeholder="you@example.com"></label>
             <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
             <label class="check"><input type="checkbox" name="pilot" required> Email me about the next Cairn Testnet pilot.</label>
             <label class="check"><input type="checkbox" name="beta"> Also invite me to later betas (optional).</label>
             <button type="submit" class="btn btn-light" disabled>Join the waitlist</button>
             <p class="wl-msg" role="status" hidden></p>
-            <noscript>Enable JavaScript to join the waitlist or remove your email.</noscript>
             <p class="wl-fine">We keep your email for up to 45 days, or 180 days if you opt in to later betas. You can leave anytime. <button type="button" data-waitlist-remove disabled>Remove my email</button></p>
           </form>
         </div>

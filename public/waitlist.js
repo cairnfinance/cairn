@@ -71,3 +71,5 @@ form.addEventListener('submit', async event => {
 });
 
 render();
+form.hidden = false;
+document.querySelector('[data-waitlist-help]').hidden = true;

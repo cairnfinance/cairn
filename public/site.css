@@ -326,3 +326,43 @@ p { margin: 0; text-wrap: pretty; }
 .waitlist .wl-fine button { min-height: 32px; }
 .waitlist .wl-msg { overflow-wrap: anywhere; }
 .waitlist :focus-visible { outline-color: #fff; }
+
+/* The page starts with readable examples until the interactive previews are ready. */
+.enhanced .basket-example,
+.enhanced .panel h3,
+.waitlist[hidden],
+html:not(.enhanced) :is(.menu-btn, .frame, .split-art, .phone, .stage, .tabs, .rail-btns, .cta-phones) {
+  display: none;
+}
+.basket-example {
+  position: relative;
+  max-width: 480px;
+  margin: 48px auto 0;
+  padding: clamp(20px, 5vw, 36px);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 16px 40px rgba(20, 28, 70, .12);
+}
+.basket-example h2 { font-size: 24px; line-height: 1.2; }
+.basket-example p { margin-top: 10px; color: var(--ink-2); }
+.basket-example dl { margin-bottom: 0; }
+.basket-example dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.basket-example dd { margin: 0; font-weight: 700; }
+html:not(.enhanced) .sky { bottom: 100px; }
+html:not(.enhanced) :is(.split, .band-in) { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+html:not(.enhanced) :is(.split, .band-in) p { margin-inline: auto; }
+html:not(.enhanced) .panel { max-width: 580px; margin-inline: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+html:not(.enhanced) .panel p { margin-top: 6px; text-align: left; }
+html:not(.enhanced) .cta-card { padding-bottom: 36px; }
+html:not(.enhanced) .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: 24px; padding: 0; }
+html:not(.enhanced) .marquee { mask-image: none; }
+html:not(.enhanced) .rail { scrollbar-width: auto; }
+html:not(.enhanced) .rail::-webkit-scrollbar { display: block; }
+@media (max-width: 860px) {
+  html:not(.enhanced) .nav { position: relative; }
+  html:not(.enhanced) .nav-in { flex-wrap: wrap; height: auto; padding-block: 12px; }
+  html:not(.enhanced) .links { display: flex; position: static; order: 1; flex: 0 0 100%; flex-flow: row wrap; justify-content: center; padding: 0; box-shadow: none; }
+  html:not(.enhanced) .links a { padding: 9px 14px; font-size: 15px; }
+  html:not(.enhanced) .nav .btn { margin-left: auto; }
+  html:not(.enhanced) .hero { padding-top: 56px; }
+}
