@@ -2,10 +2,15 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Nav turns solid after scrolling; the hero frame stands up as you scroll.
-const nav = $('.nav'), menuBtn = $('.menu-btn'), frame = $('.frame');
+const nav = $('.nav'), menuBtn = $('.menu-btn'), menu = $('#menu'), frame = $('.frame');
 const setMenu = open => { menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
 menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
 $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+nav.addEventListener('focusout', event => {
+  if (nav.classList.contains('open') && event.relatedTarget !== menuBtn && !menu.contains(event.relatedTarget)) {
+    setMenu(false);
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     setMenu(false);
