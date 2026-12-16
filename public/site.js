@@ -1,100 +1,171 @@
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { assets, samples, setWeight, toggleAsset, previewAmount } from './examples.js';
 
-// Nav turns solid after scrolling; the hero frame stands up as you scroll.
-const nav = $('.nav'), menuBtn = $('.menu-btn'), menu = $('#menu'), frame = $('.frame');
-const setMenu = open => { menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
-menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-$$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-nav.addEventListener('focusout', event => {
-  if (nav.classList.contains('open') && event.relatedTarget !== menuBtn && !menu.contains(event.relatedTarget)) {
-    setMenu(false);
+const $ = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+
+function practice() {
+  const select = $('#basket');
+  const field = $('#amount');
+  const ring = $('.ring');
+  const summary = $('.explanation');
+  const preset = () => samples[select.value];
+  const initialMix = samples.summit.mix;
+  let mode = 'invest';
+  let draft = initialMix;
+  let copy = initialMix;
+  let startMix;
+  const current = () => mode === 'create' ? draft : mode === 'copy' ? copy : preset().mix;
+  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const counts = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+  const colors = { apple:'#e4eeff', gold:'#8faefc', bitcoin:'#527af0', xlm:'#c4a5ff', usdc:'#73e7ef' };
+  const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+
+  for (const [id, { name }] of Object.entries(samples)) select.add(new Option(name, id));
+
+  function draw() {
+    const mix = current();
+    const model = preset();
+    const invest = mode === 'invest';
+    const result = invest ? previewAmount(model, field.value) : null;
+    const valid = !invest || !!result;
+    const ids = Object.keys(mix);
+    let start = 0;
+    const slices = ids.map(id => {
+      const end = start + mix[id];
+      const gradient = colors[id] + ' ' + start + '% ' + (end - .56) + '%, #172f5b ' + (end - .56) + '% ' + end + '%';
+      start = end;
+      return gradient;
+    });
+    ring.style.background = 'conic-gradient(' + slices.join(',') + ')';
+    $('#mix-title').textContent = mode === 'create' ? 'My basket' : mode === 'copy' ? 'My copy of ' + model.name : model.name;
+    $('.ring b').textContent = invest ? result ? counts.format(result.shares) : '—' : '100%';
+    ring.classList.toggle('compact', $('.ring b').textContent.length > 4);
+    $('.ring span').textContent = invest ? (result?.shares === 1 ? 'share' : 'shares') : ids.length + ' assets';
+    $('.mobile-count').textContent = result ? counts.format(result.shares) +
+      (result.shares === 1 ? ' share' : ' shares') + ' × ' + dollars.format(model.price) : '';
+    const list = $('.holdings');
+    list.replaceChildren();
+    list.classList.toggle('wide', !!result && result.total >= 1000);
+    if (mode === 'copy') {
+      const header = document.createElement('div');
+      header.className = 'compare';
+      header.innerHTML = '<span>Asset</span><span>Original</span><span>My copy</span>';
+      list.append(header);
+    }
+    for (const id of ids) {
+      const row = document.createElement('div');
+      row.className = 'holding';
+      const right = invest ? result ? dollars.format(result.amounts[id]) : '—' : mix[id] + '%';
+      const left = mode === 'copy' ? model.mix[id] + '%' : mode === 'create' ? '' : mix[id] + '%';
+      row.innerHTML = '<span><i style="background:' + colors[id] + '"></i>' + assets[id].name +
+        '</span><span>' + left + '</span><b>' + right + '</b>';
+      list.append(row);
+    }
+    $('#amount-error').hidden = valid;
+    field.setAttribute('aria-invalid', String(!valid));
+    all('.quick button').forEach(button => button.setAttribute('aria-pressed', String(result?.total === Number(button.value))));
+    if (mode === 'create') {
+      summary.textContent = 'This is a plan for how to split a basket. At ' + mix[ids[0]] + '%, ' +
+        assets[ids[0]].name + ' would account for $' + mix[ids[0]] + ' of every $100. No money has been added.';
+    } else if (mode === 'copy') {
+      const changed = ids.find(id => mix[id] !== model.mix[id]);
+      summary.textContent = changed
+        ? 'You changed ' + assets[changed].name + ' from ' + model.mix[changed] + '% to ' + mix[changed] + '%. The original is unchanged. Your copy holds no assets.'
+        : 'Your copy starts with the same percentages and no assets. Move a slider to change your copy while the original stays the same.';
+    } else if (result) {
+      const { shares } = result;
+      const units = counts.format(shares) + (shares === 1 ? ' share' : ' shares');
+      summary.textContent = 'At ' + dollars.format(model.price) + ' per example share, ' + dollars.format(result.total) + ' would buy ' + units + '. ' +
+        (select.value === 'everyday'
+          ? 'You could redeem ' + units + ' for ' + counts.format(shares) + ' XLM and ' + counts.format(shares / 2) + ' USDC.'
+          : 'Each share represents a piece of all ' + ids.length + ' assets.');
+    } else {
+      summary.textContent = 'Enter an amount to see the number of shares and how the money would be split.';
+    }
   }
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menuBtn.focus();
+
+  function updateSliders() {
+    const mix = current();
+    for (const range of all('.sliders input')) {
+      const amount = mix[range.dataset.id];
+      range.value = amount;
+      range.style.setProperty('--value', (amount - 1) / (range.max - 1) * 100 + '%');
+      range.setAttribute('aria-valuetext', amount + '%');
+      range.nextElementSibling.textContent = amount + '%';
+    }
+    draw();
   }
-});
-document.addEventListener('click', event => {
-  if (nav.classList.contains('open') && !nav.contains(event.target)) setMenu(false);
-});
-let ticking = false;
-function onScroll() {
-  ticking = false;
-  nav.classList.toggle('solid', scrollY > 24);
-  if (!calm) frame.style.setProperty('--p', Math.min(1, scrollY / (innerHeight * .5)).toFixed(3));
-}
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
 
-// The strip scrolls by exactly half its width, so it needs a second copy.
-const track = $('.track');
-[...track.children].forEach(s => { const c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.append(c); });
+  function editor() {
+    const mix = current();
+    const number = Object.keys(mix).length;
+    for (const input of all('.pick-list input')) {
+      input.checked = Object.hasOwn(mix, input.value);
+      input.disabled = input.checked && number === 2;
+    }
+    $('.sliders').innerHTML = Object.keys(mix).map(id =>
+      '<label><span>' + icon(id) + assets[id].name + '</span>' +
+      '<input type="range" min="1" max="' + (101 - number) + '" data-id="' + id + '" aria-label="' +
+      assets[id].name + ' percentage"><b aria-hidden="true"></b></label>').join('');
+    startMix = mix;
+    updateSliders();
+  }
 
-// A basket drawn as a cairn: one stone per asset, biggest at the base (same drawing as the app).
-const SERIES = ['#4465C8', '#F3A76C', '#5AB7AA', '#A994DB', '#E6879B'];
-const JX = [0, -3, 2.5, -2, 3], JR = [0, -4, 3, -3, 4];
-function cairn(ws) {
-  const st = ws.map((w, i) => ({ w, c: SERIES[i % 5] })).sort((a, b) => b.w - a.w), max = st[0].w, f = n => n.toFixed(1);
-  let y = 97;
-  st.forEach((s, i) => { s.rx = (10 + 36 * Math.pow(s.w / max, .75)) * (1 - .06 * i); s.ry = s.rx * .39; });
-  st.forEach((s, i) => { y -= i ? (st[i - 1].ry + s.ry) * .78 : s.ry; s.cx = 50 + JX[i % 5] * s.rx / 30; s.cy = y; s.rot = JR[i % 5]; });
-  const top = y - st[st.length - 1].ry, k = top < 3 ? 94 / (97 - top) : 1;
-  const stones = st.map(s => {
-    const e = `cx="${f(s.cx)}" cy="${f(s.cy)}" rx="${f(s.rx)}" ry="${f(s.ry)}" transform="rotate(${s.rot} ${f(s.cx)} ${f(s.cy)})"`;
-    return `<ellipse ${e} fill="${s.c}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/><ellipse ${e} fill="url(#gloss)"/>`;
-  }).join('');
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="97" rx="38" ry="3" fill="rgba(16,22,58,.22)"/><g transform="translate(50 97) scale(${k.toFixed(3)}) translate(-50 -97)">${stones}</g></svg>`;
-}
-console.assert((cairn([50, 30, 20]).match(/<ellipse/g) || []).length === 7, 'one shadow plus two ellipses per stone');
-
-// App screens, drawn in HTML so they stay sharp and say the same thing as the page. One example basket throughout.
-const row = (k, v) => `<div class="a-row"><span>${k}</span><b>${v}</b></div>`;
-const list = (name, sub, ws) => `<div class="a-li"><i>${cairn(ws)}</i><span><b>${name}</b><small>${sub}</small></span></div>`;
-const field = (k, v) => `<div class="a-f"><small>${k}</small><b>${v}</b></div>`;
-const head = (t, s) => `<h4>${t}</h4><p>${s}</p>`;
-const cta = (...b) => `<div class="a-cta">${b.map((t, i) => `<span class="${i ? 'alt' : ''}">${t}</span>`).join('')}</div>`;
-const SCREENS = {
-  baskets: ['List of baskets with a button to create one', head('Explore', 'Open one, or build your own.') + list('Everyday', 'XLM 60% · USDC 40%', [60, 40]) + list('Mostly Dollars', 'XLM 20% · USDC 80%', [20, 80]) + list('Mostly Lumens', 'XLM 72% · USDC 28%', [72, 28]) + cta('Create basket')],
-  basket: ['The Everyday basket: weights, reserves and shares, fully backed', `<div class="a-pic">${cairn([60, 40])}</div>` + head('Everyday', 'XLM 60% · USDC 40%') + '<div class="a-ok">✓ Fully backed</div>' + row('XLM in vault', '124') + row('USDC in vault', '62') + row('Shares', '124') + cta('Deposit', 'Redeem')],
-  create: ['Form to create a basket of XLM at 60% and USDC at 40%', head('Build', 'Pick 2 to 5 assets and their weights.') + field('Name', 'Everyday') + field('Testnet XLM', '60%') + field('Testnet USDC', '40%') + '<div class="a-note">Assets and weights can’t be changed after you create the basket.</div>' + cta('Review basket')],
-  connect: ['Continue with a passkey or connect Varial', `<div class="a-pic">${cairn([60, 40])}</div>` + head('Connect', 'Your keys stay on your device.') + row('Create a passkey wallet', '›') + row('Use an existing passkey', '›') + row('Varial mobile', '›') + row('Varial extension', '›') + '<div class="a-note">Cairn never asks for a recovery phrase.</div>'],
-  add: ['Depositing 3 XLM and 1.5 USDC in proportion to the reserves for 3 shares', head('Deposit', 'In proportion to the reserves.') + '<div class="a-big">3<small>shares</small></div>' + row('You put in', '3 XLM') + row('', '1.5 USDC') + row('You receive', '3 shares') + cta('Approve with passkey')],
-  shares: ['Your shares: 3 shares with 3 XLM and 1.5 USDC behind them', head('Your shares', 'Everyday') + `<div class="a-pic">${cairn([60, 40])}</div><div class="a-big">3<small>shares</small></div>` + row('XLM behind them', '3') + row('USDC behind them', '1.5') + cta('Redeem')],
-  redeem: ['Redeeming 1 share for 1 XLM and 0.5 USDC', head('Redeem', 'Get back what’s behind your shares.') + '<div class="a-big">1<small>share</small></div>' + row('You return', '1 share') + row('You receive', '1 XLM') + row('', '0.5 USDC') + cta('Approve with passkey')],
-  proof: ['Public page of the Everyday basket showing that every share is backed', '<div class="a-url">Example · Stellar Testnet</div>' + `<div class="a-pic">${cairn([60, 40])}</div>` + head('Everyday', 'XLM 60% · USDC 40%') + '<div class="a-ok">✓ Fully backed</div>' + row('Behind one share', '1 XLM') + row('', '0.5 USDC') + row('Recorded reserve', '124 XLM') + row('Vault balance', '124 XLM') + cta('View on Stellar Expert')],
-};
-$$('[data-screen]').forEach(el => {
-  const [label, html] = SCREENS[el.dataset.screen];
-  el.innerHTML = `<div class="app" role="img" aria-label="Example. ${label}">${html}</div>`;
-});
-$$('[data-cairn]').forEach(el => { el.innerHTML = cairn(el.dataset.cairn.split(',').map(Number)); });
-
-// Basket rail arrows
-const rail = $('.rail');
-$$('[data-dir]').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.dir * ($('.bk', rail).offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' })));
-
-const fitRail = () => { $('.rail-btns').style.display = rail.scrollWidth > rail.clientWidth + 1 ? '' : 'none'; };
-addEventListener('resize', fitRail);
-
-// How-it-works tabs (arrow keys, Home and End move between them)
-const tabs = $$('[role="tab"]');
-function pick(t, focus) {
-  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
-  if (focus) t.focus();
-}
-tabs.forEach((t, i) => {
-  const panel = document.getElementById(t.getAttribute('aria-controls'));
-  panel.setAttribute('role', 'tabpanel');
-  panel.setAttribute('aria-labelledby', t.id);
-  t.addEventListener('click', () => pick(t));
-  t.addEventListener('keydown', e => {
-    const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
-    if (d !== undefined) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+  $('.pick-list').innerHTML = Object.entries(assets).map(([id, item]) =>
+    '<label><input type="checkbox" value="' + id + '"><span>' + icon(id) + item.name + '</span></label>').join('');
+  $('.pick-list').addEventListener('change', event => {
+    draft = toggleAsset(draft, event.target.value);
+    editor();
   });
-});
-pick(tabs[0]);
-document.documentElement.classList.add('enhanced');
-fitRail();
+  $('.sliders').addEventListener('input', event => {
+    const range = event.target;
+    const next = setWeight(startMix, range.dataset.id, range.valueAsNumber);
+    if (mode === 'create') draft = next;
+    else copy = next;
+    updateSliders();
+  });
+  $('.sliders').addEventListener('change', () => { startMix = current(); });
+
+  function render() {
+    $('.mode-intro').textContent = {
+      invest: 'Change the amount to see what you’d own. No wallet needed. Nothing is saved or spent.',
+      copy: 'Choose a basket and adjust your copy. Compare both mixes side by side. Nothing is saved or spent.',
+      create: 'Choose assets and set a percentage for each. Your example stays on this page. No money moves.'
+    }[mode];
+    all('.modes button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    all('[data-tools]').forEach(panel => { panel.hidden = panel.dataset.tools !== mode; });
+    $('[data-presets]').hidden = mode === 'create';
+    $('[data-editor]').hidden = mode === 'invest';
+    if (mode !== 'invest') editor();
+    else draw();
+  }
+  select.addEventListener('change', () => {
+    copy = preset().mix;
+    render();
+  });
+  $('.reset').addEventListener('click', () => {
+    if (mode === 'create') draft = initialMix;
+    else copy = preset().mix;
+    editor();
+  });
+  field.addEventListener('input', draw);
+  all('.quick button').forEach(button => button.addEventListener('click', () => {
+    field.value = button.value;
+    draw();
+  }));
+  all('[data-mode]').forEach(button => button.addEventListener('click', () => {
+    mode = button.dataset.mode;
+    if (button.dataset.amount) {
+      select.value = 'summit';
+      field.value = button.dataset.amount;
+      copy = preset().mix;
+    }
+    render();
+    if (button.matches('a')) $('.modes [aria-pressed="true"]').focus({ preventScroll: true });
+  }));
+  render();
+  $('[data-demo]').hidden = false;
+  $('[data-static]').hidden = true;
+}
+
+practice();

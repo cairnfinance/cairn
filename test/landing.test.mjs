@@ -76,12 +76,32 @@ test('static preview has working section links, assets and a standalone form', a
   const url = 'http://127.0.0.1:' + s.address().port;
   const html = await (await fetch(url)).text();
   assert.match(html, /Next Testnet pilot coming soon/);
+  assert.match(html, /No real investments or trades/);
+  assert.match(html, /Three shares would give you 3 XLM and 1.5 USDC/);
+  for (const amount of ['100', '10']) {
+    assert.ok(html.includes('href="#baskets" data-mode="invest" data-amount="' + amount + '"'));
+  }
+  for (const number of [0, 1, 2]) {
+    assert.ok(html.includes('aria-controls="step-' + number + '"'));
+    assert.ok(html.includes('id="step-' + number + '"'));
+    assert.ok(html.includes('data-scene="' + number + '"'));
+  }
+  assert.equal([...html.matchAll(/<form\b/g)].length, 1);
+  assert.ok(html.indexOf('name="pilot"') < html.indexOf('type="submit"'));
+  assert.ok(html.indexOf('name="beta"') < html.indexOf('type="submit"'));
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length, 'SVG and page anchor IDs must be unique');
+  for (const action of ['create', 'invest', 'copy']) {
+    assert.ok(html.includes('href="#baskets" data-mode="' + action + '"'));
+    assert.ok(html.includes('data-mode="' + action + '" aria-pressed='));
+  }
   assert.match(html, /action="\/api\/waitlist"/);
   assert.ok([...html.matchAll(/href="#waitlist"/g)].length >= 3);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
     assert.ok(html.includes('id="' + id + '"'), 'Missing section ' + id);
   }
-  for (const file of ['/site.css','/site.js','/waitlist.js','/favicon.svg','/img/og.png','/img/sky.webp']) {
+  const assets = [...html.matchAll(/(?:src|href)="(\/(?!api\/)[^"]+)"/g)].map(match => match[1]);
+  for (const file of new Set([...assets, '/examples.js', '/img/og.png', '/img/sky.webp', '/hand.js', '/fonts/jetbrainsmono.woff2'])) {
     assert.equal((await fetch(url + file)).status, 200, file);
   }
   for (const file of [
@@ -95,5 +115,12 @@ test('static preview has working section links, assets and a standalone form', a
       method, headers: { Origin: url, 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
     });
     assert.deepEqual(await r.json(), { ok: true });
+  }
+  for (const name of ['turn-1','turn-2','turn-3','turn-4','compact-1','compact-2']) {
+    const frameSheet = await fetch(url + '/media/' + name + '.webp');
+    assert.equal(frameSheet.status, 200);
+    assert.equal(frameSheet.headers.get('content-type'), 'image/webp');
+    const bytes = Buffer.from(await frameSheet.arrayBuffer());
+    assert.equal(bytes.toString('ascii',8,12), 'WEBP');
   }
 });

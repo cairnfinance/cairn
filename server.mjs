@@ -9,6 +9,14 @@ const files = new Map([
   ['/site.js', ['site.js', 'text/javascript; charset=utf-8']],
   ['/waitlist.js', ['waitlist.js', 'text/javascript; charset=utf-8']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/motion.js', ['motion.js', 'text/javascript; charset=utf-8']],
+  ['/hand.js', ['hand.js', 'text/javascript; charset=utf-8']],
+  ...['turn-1', 'turn-2', 'turn-3', 'turn-4', 'compact-1', 'compact-2'].map(
+    id => ['/media/' + id + '.webp', ['media/' + id + '.webp', 'image/webp']]),
+  ['/media/hand.webp', ['media/hand.webp', 'image/webp']],
+  ['/fonts/intertight.woff2', ['fonts/intertight.woff2', 'font/woff2']],
+  ['/fonts/jetbrainsmono.woff2', ['fonts/jetbrainsmono.woff2', 'font/woff2']],
+  ['/examples.js', ['examples.js', 'text/javascript; charset=utf-8']],
   ['/img/sky.webp', ['img/sky.webp', 'image/webp']],
   ['/img/og.png', ['img/og.png', 'image/png']],
 ]);
