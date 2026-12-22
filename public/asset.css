@@ -1,0 +1,12 @@
+/* See asset.js. */
+.sheet.asset { width: min(700px, 100vw - 24px); }
+.asset-top { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 1.2rem; margin-bottom: 1.2rem; }
+.asset-top:has(> .coins) { grid-template-columns: auto 1fr; } .asset-top > .coins .coin { width: 84px; }
+.asset h3 { margin: 1.1rem 0 .25rem; font-size: 1.2rem; }
+.asset-locked { padding: .8rem 1.1rem .9rem; background: #10204312; border-radius: 20px 17px 21px 18px; }
+.asset dl { margin: 1.3rem 0 1.1rem; }
+.asset dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .5rem 0; border-top: 1.5px solid #1020431f; }
+.asset dt { font-weight: 650; line-height: 1.35; } .asset dt span { font-weight: 420; font-size: 1rem; } .asset dd { font-size: 1.6rem; line-height: 1; white-space: nowrap; }
+.asset-note { margin-bottom: .8rem; font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; }
+.asset > .pebble { text-align: center; }
+@media (max-width: 560px) { .asset-top { grid-template-columns: 1fr; gap: .8rem; } .asset-top .stack { width: 190px; margin-left: -12px; } .asset dt span { display: block; text-wrap: balance; } }
