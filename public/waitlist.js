@@ -71,6 +71,7 @@ form.addEventListener('submit', async event => {
   } finally {
     busy = false;
     render();
+    if (document.activeElement === document.body) submit.focus();   // it lost the focus while it was switched off
   }
 });
 

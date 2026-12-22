@@ -2,447 +2,201 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cairn Finance — Multiple assets. One share. Your keys.</title>
-  <meta name="description" content="Learn how investment baskets work. Try a sample mix, explore what one share represents and see how a personal copy works. Join the waitlist for Cairn’s Stellar pilot.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cairn. Every card is a basket.</title>
+  <meta name="description" content="A card holds digital dollars, gold, government bonds, XLM and more, each with a percentage. Crack a stone to meet five cards, or make your own. It runs on Stellar, with play money.">
   <link rel="canonical" href="https://cairnfinance.xyz/">
-  <meta name="theme-color" content="#e5eefb">
+  <meta name="theme-color" content="#8fc0ea">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cairnfinance.xyz/">
-  <meta property="og:title" content="Cairn Finance — Multiple assets. One share.">
-  <meta property="og:description" content="Create a basket, invest in one someone shares, or copy the mix and make it yours. Explore the examples and join the waitlist.">
-  <meta property="og:image" content="https://cairnfinance.xyz/img/og.png">
-  <meta property="og:image:alt" content="Cairn Finance. Multiple assets. One share. A hand holding a blue device with the Cairn mark.">
+  <meta property="og:title" content="Cairn. Every card is a basket.">
+  <meta property="og:description" content="Digital dollars, gold, government bonds, XLM. Crack a stone to meet five cards, or make your own.">
+  <meta property="og:image" content="https://cairnfinance.xyz/img/og.jpg">
+  <meta property="og:image:alt" content="Five cards fanned out over a green hill, each with a stack of stones.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/media/hand.webp" as="image">
-  <link rel="preload" href="/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/art/geode/0.webp" as="image">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/card.css">
+  <link rel="stylesheet" href="/pack.css">
   <link rel="stylesheet" href="/site.css">
-  <script type="module" src="/motion.js"></script>
   <script type="module" src="/site.js"></script>
   <script type="module" src="/waitlist.js"></script>
 </head>
-<body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="cairn" viewBox="0 0 64 64"><g fill="currentColor" stroke="none"><ellipse cx="32" cy="50" rx="29" ry="10"/><ellipse cx="32" cy="28" rx="21" ry="8.5" transform="rotate(-5 32 28)"/><ellipse cx="32" cy="9" rx="13" ry="6.5" transform="rotate(5 32 9)"/></g></symbol>
-    <symbol id="pie" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8Z"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 6v12M16 6v12"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8Z"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
-    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.7 7.5"/></symbol>
-    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
-    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-    <symbol id="copies" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4.5 15A3 3 0 0 1 3 12.4V6a3 3 0 0 1 3-3h6.3A3 3 0 0 1 15 4.5"/></symbol>
-    <symbol id="apple" viewBox="0 0 32 32">
-      <path fill="#101621" stroke="none" d="M16 8.5c-.3-3.9 2.9-7.1 6.5-7.5.2 3.6-2.9 7.6-6.5 7.5Zm10.8 3c-4 2.5-4.4 9 .9 11.3-1.1 3.1-3.8 8.1-6.6 8.1-1.9 0-3.2-1.2-5.5-1.2s-3.7 1.2-5.4 1.2c-3.4 0-8-8.3-7.6-14.1C3 11.4 6.2 8.6 10.2 8.6c2.2 0 4.2 1.4 5.6 1.4 1.6 0 3.8-1.6 6.1-1.5 1.9.1 3.6.9 4.9 3Z"/>
-    </symbol>
-    <symbol id="gold" viewBox="0 0 32 32">
-      <g stroke="none">
-        <path fill="#c78512" d="m8 15 3-9 7-3h7l2 9-7 3zm-8 12 3-9 7-3h7l2 9-7 3zm14 0 3-9 7-3h6l2 9-6 3z"/>
-        <path fill="#f5b82c" d="m8 15 3-9h7l2 9zM0 27l3-9h7l2 9zm14 0 3-9h7l2 9z"/>
-        <path fill="#ffdb6a" d="m11 6 7-3h7l-7 3zM3 18l7-3h7l-7 3zm14 0 7-3h6l-6 3z"/>
-      </g>
-    </symbol>
-    <symbol id="bitcoin" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="16" fill="#f59219" stroke="none"/>
-      <g transform="rotate(14 16 16)" stroke="#fff" stroke-width="2" stroke-linecap="butt">
-        <path d="M13 6v4m5-4v4m-5 12v4m5-4v4"/>
-        <path stroke-width="2.6" d="M9.5 9.8h7.7q4.3 0 4.3 3.2T17 16h-4.5 5q5 0 5 3.2t-5 3.1h-8m3-12.5v12.5"/>
-      </g>
-    </symbol>
-    <symbol id="xlm" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="16" fill="#162033" stroke="none"/>
-      <path stroke="#fff" stroke-width="2" d="M4.5 19 27 7.5M5 24.5 27.5 13M7.5 17.4A8.7 8.7 0 0 1 21 9m3.5 5.5A8.7 8.7 0 0 1 11 23"/>
-    </symbol>
-    <symbol id="usdc" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="16" fill="#2775ca" stroke="none"/>
-      <path stroke="#fff" stroke-width="1.8" d="M12 5.7a11 11 0 0 0 0 20.6m8 0a11 11 0 0 0 0-20.6M16 8v2m0 12v2m3.7-11.6C19 9 12 9.7 12 13c0 4 8 2 8 6 0 3.2-7 4.2-8 .3"/>
-    </symbol>
-    <symbol id="mail" viewBox="0 0 32 32">
-      <rect x="2" y="6" width="28" height="20" rx="3" stroke-width="2"/>
-      <path d="m4 8 10 8a3.2 3.2 0 0 0 4 0L28 8"/>
-    </symbol>
-    <symbol id="traces" viewBox="0 0 540 245" preserveAspectRatio="none">
-      <path d="M0 18h232q14 0 14 14v40q0 14 14 14h104q14 0 14 14v8q0 14 14 14h148M0 71h135q12 0 12 12v67q0 12 12 12h113q12 0 12-12v-16q0-12 12-12h134M0 122h540M0 180h96q14 0 14 14v18q0 14 14 14h190q14 0 14-14v-36q0-14 14-14h70q14 0 14-14v-12q0-14 14-14h100"/>
-      <path class="courier" d="M0 18h232q14 0 14 14v40q0 14 14 14h104q14 0 14 14v8q0 14 14 14h148" stroke="var(--ray)" stroke-width="2" stroke-dasharray="50 1200" stroke-dashoffset="52"/>
-      <g fill="var(--jack)" stroke-width="1">
-        <rect x="51" y="7" width="47" height="22" rx="6"/><rect x="330" y="111" width="36" height="22" rx="6"/>
-        <rect x="211" y="151" width="51" height="22" rx="6"/><circle cx="150" cy="226" r="11"/>
-      </g>
-      <path d="M61 18h29m250 104h20m-138 40h31M150 225v1" stroke-linecap="round" stroke-width="3.5" stroke-dasharray=".1 9"/>
-    </symbol>
-  </svg>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="brandbar">
-      <a class="lockup" href="#main" aria-label="Cairn home"><span><svg aria-hidden="true"><use href="#cairn"/></svg></span>Cairn</a>
-      <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
-      <nav id="navigation" aria-label="Main">
-        <a href="#how">How it works <small>01</small></a>
-        <a href="#baskets">Basket preview <small>02</small></a>
-        <a href="#live">Coming soon <small>03</small></a>
-        <a href="#learn">FAQs <small>04</small></a>
-      </nav>
-    </div>
-    <div class="headlinks">
-      <a class="button white" href="#live">Pilot details</a>
-      <a class="button" href="#waitlist">Join the waitlist <svg class="tilt" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
+<body data-tone="day" data-scene="top">
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="bar bar--app">
+    <a class="logo" href="#main" aria-label="Cairn, back to the top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="50" rx="29" ry="10"/><ellipse cx="32" cy="28" rx="21" ry="8.5" transform="rotate(-5 32 28)"/><ellipse cx="32" cy="9" rx="13" ry="6.5" transform="rotate(5 32 9)"/></svg>
+      <span>cairn</span>
+    </a>
+    <nav aria-label="Main"><a href="/cards/">Cards</a><a href="/make/">Make a card</a><a href="/mine/">Mine</a></nav>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="board" aria-hidden="true">
-        <svg class="wires" data-depth="-.35" viewBox="0 0 1432 860" preserveAspectRatio="none">
-          <path id="wire0" d="M-15 262H124Q140 262 140 278V428Q140 444 156 444H296"/>
-          <path id="wire1" d="M-15 318H280Q296 318 296 334V900"/>
-          <path id="wire2" d="M-15 500H70Q86 500 86 484V468Q86 452 102 452H1136"/>
-          <path id="wire3" d="M-15 556H98Q114 556 114 540V526Q114 510 130 510H1284Q1300 510 1300 526V548Q1300 564 1316 564H1450"/>
-          <path id="wire4" d="M-15 618H120"/>
-          <path id="wire5" d="M140 606V572Q140 556 156 556H1264Q1280 556 1280 572V606Q1280 622 1296 622H1450"/>
-          <path id="wire6" d="M1450 262H1306Q1290 262 1290 278V428Q1290 444 1274 444H1136"/>
-          <path id="wire7" d="M1450 318H1152Q1136 318 1136 334V900"/>
-          <path id="wire8" d="M1340 452V484Q1340 500 1356 500H1450"/>
-          <use class="pulse" href="#wire0" style="--duration:7s;--offset:-2s;--extent:-550"/>
-          <use class="pulse" href="#wire2" style="--duration:8s;--offset:-6s;--extent:-1250"/>
-          <use class="pulse" href="#wire3" style="--duration:9s;--offset:-1s;--extent:-1600"/>
-          <use class="pulse" href="#wire7" style="--duration:11s;--offset:-8s;--extent:-920"/>
-        </svg>
-        <svg class="chips" data-depth=".7" viewBox="0 0 1432 860" preserveAspectRatio="none">
-          <g transform="translate(76 305)"><rect width="27" height="27" rx="6"/><circle cx="10" cy="13.5" r="1.65"/><circle cx="17" cy="13.5" r="1.65"/></g>
-          <g transform="translate(102 432)"><rect width="22" height="42" rx="6"/><circle cx="11" cy="10.5" r="1.65"/><circle cx="11" cy="17.5" r="1.65"/><circle cx="11" cy="24.5" r="1.65"/><circle cx="11" cy="31.5" r="1.65"/></g>
-          <g transform="translate(374 441)"><rect width="52" height="23" rx="6"/><circle cx="12" cy="11.5" r="1.65"/><circle cx="19" cy="11.5" r="1.65"/><circle cx="26" cy="11.5" r="1.65"/><circle cx="33" cy="11.5" r="1.65"/><circle cx="40" cy="11.5" r="1.65"/></g>
-          <g transform="translate(1006 441)"><rect width="46" height="23" rx="6"/><circle cx="9" cy="11.5" r="1.65"/><circle cx="16" cy="11.5" r="1.65"/><circle cx="23" cy="11.5" r="1.65"/><circle cx="30" cy="11.5" r="1.65"/><circle cx="37" cy="11.5" r="1.65"/></g>
-          <g transform="translate(1286 441)"><rect width="56" height="23" rx="6"/><circle cx="14" cy="11.5" r="1.65"/><circle cx="21" cy="11.5" r="1.65"/><circle cx="28" cy="11.5" r="1.65"/><circle cx="35" cy="11.5" r="1.65"/><circle cx="42" cy="11.5" r="1.65"/></g>
-          <g transform="translate(91 606)"><rect width="52" height="25" rx="6"/><circle cx="12" cy="12.5" r="1.65"/><circle cx="19" cy="12.5" r="1.65"/><circle cx="26" cy="12.5" r="1.65"/><circle cx="33" cy="12.5" r="1.65"/><circle cx="40" cy="12.5" r="1.65"/></g>
-          <g transform="translate(1320 305)"><rect width="27" height="27" rx="14"/><circle cx="13.5" cy="13.5" r="3"/></g>
-          <g transform="translate(1290 606)"><rect width="32" height="32" rx="6"/><circle cx="12.5" cy="16" r="1.65"/><circle cx="19.5" cy="16" r="1.65"/></g>
-        </svg>
-        <div class="node" data-depth="1.9"><svg aria-hidden="true"><use href="#cairn"/></svg></div>
-      </div>
-      <div class="lead" data-depth=".25">
-        <p class="stellar">Coming soon on <span><svg aria-hidden="true"><use href="#xlm"/></svg> Stellar</span></p>
-        <h1 id="headline"><span><b>Multiple</b> <b>assets.</b></span><span><b>One</b> <b>share.</b></span></h1>
-        <p class="subhead">Create a basket of investments, invest in a shared one, or copy a mix and make it yours.</p>
-        <div class="buttons">
-          <a class="button" href="#baskets">Try an example <svg class="south" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button white" href="#how">How it works</a>
+
+  <!-- One hill, five hours. Scrolling moves the sun. -->
+  <div class="hill" aria-hidden="true">
+    <picture data-hour="morning"><source media="(max-aspect-ratio: 3/4)" srcset="/art/hill/morning-tall.webp"><img src="/art/hill/morning.webp" alt="" fetchpriority="high"></picture>
+    <picture data-hour="midday"><source media="(max-aspect-ratio: 3/4)" srcset="/art/hill/midday-tall.webp"><img src="/art/hill/midday.webp" alt="" loading="lazy"></picture>
+    <picture data-hour="storm"><source media="(max-aspect-ratio: 3/4)" srcset="/art/hill/storm-tall.webp"><img src="/art/hill/storm.webp" alt="" loading="lazy"></picture>
+    <picture data-hour="golden"><source media="(max-aspect-ratio: 3/4)" srcset="/art/hill/golden-tall.webp"><img src="/art/hill/golden.webp" alt="" loading="lazy"></picture>
+    <picture data-hour="night"><source media="(max-aspect-ratio: 3/4)" srcset="/art/hill/night-tall.webp"><img src="/art/hill/night.webp" alt="" loading="lazy"></picture>
+    <picture data-hour="dawn"><source media="(max-aspect-ratio: 3/4)" srcset="/art/hill/morning-tall.webp"><img src="/art/hill/morning.webp" alt="" loading="lazy"></picture>
+    <div class="slab"><span class="dayone"></span><div data-slab></div></div>
+    <canvas class="weather" data-weather></canvas>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="hour hour--hero" id="top" data-hour="morning" data-tone="day" aria-labelledby="hero-title">
+      <div class="hour__stick">
+        <div class="hero__words">
+          <h1 id="hero-title">Every card <span>is a basket.</span></h1>
+          <p>Digital dollars, gold, government bonds, XLM. A card holds up to eight of them, each with a percentage. <span>People make the cards. You pick the ones you like, or make your own.</span></p>
         </div>
+        <div class="hero__stone" data-stone></div>
+        <div class="hero__ask">
+          <p data-hint role="status">Tap the stone three times to meet five cards.</p>
+          <a href="/cards/">Or see all cards</a>
+        </div>
+        <div data-sides></div>
+        <div class="hero__found" data-found hidden>
+          <h2 tabindex="-1"></h2>
+          <p>Tap one to see what is inside.</p>
+          <div class="fan"></div>
+          <div class="hero__next"><a class="pebble" href="/cards/">See all cards</a><a class="pebble pebble--quiet" href="/make/">Make your own</a></div>
+        </div>
+        <noscript><p class="hero__noscript">Turn on JavaScript to crack the stone. You can still read everything below.</p></noscript>
       </div>
-      <div class="hand" aria-hidden="true">
-        <img class="hand-still" src="/media/hand.webp" width="660" height="880" fetchpriority="high" alt="">
-        <canvas width="660" height="880" hidden></canvas>
-      </div>
-      <div class="note" data-depth=".45">
-        <div class="kicker"><svg aria-hidden="true"><use href="#cairn"/></svg> / Basket basics /</div>
-        <p>A basket groups several assets together. <span>Each share gives you a small piece of everything inside, all in your own wallet.</span></p>
-      </div>
-      <div class="quotes" role="group" aria-label="Example values for the same basket">
-          <a class="quote" href="#baskets" data-mode="invest" data-amount="100" title="Try the $100 example">
-            <div class="q-top">
-              <span>Summit basket<small>Sample allocation</small></span>
-              <span class="q-symbol"><svg aria-hidden="true"><use href="#layers"/></svg></span><svg class="q-go tilt" aria-hidden="true"><use href="#arrow"/></svg>
-            </div>
-            <div class="q-value">$100<em>.00</em> <small>10 shares</small></div>
-            <div class="chart">
-              <svg class="donut" viewBox="0 0 80 80" aria-hidden="true">
-                <circle cx="40" cy="40" r="32" pathLength="100"/>
-                <circle cx="40" cy="40" r="32" pathLength="100" stroke-dasharray="29 71" stroke-dashoffset="-50"/>
-                <circle cx="40" cy="40" r="32" pathLength="100" stroke-dasharray="19 81" stroke-dashoffset="-80"/>
-              </svg>
-              <span class="legend"><span>Apple<b>$50</b></span><span>Gold<b>$30</b></span><span>Bitcoin<b>$20</b></span></span>
-            </div>
-          </a>
-          <a class="quote" href="#baskets" data-mode="invest" data-amount="10" title="Try the $10 example">
-            <div class="q-top">
-              <span>One basket share<small>Same mix, smaller amount</small></span>
-              <span class="q-symbol"><svg aria-hidden="true"><use href="#pie"/></svg></span><svg class="q-go tilt" aria-hidden="true"><use href="#arrow"/></svg>
-            </div>
-            <div class="q-value">$10<em>.00</em> <small>1 share</small></div>
-            <div class="chart">
-              <svg class="donut" viewBox="0 0 80 80" aria-hidden="true">
-                <circle cx="40" cy="40" r="32" pathLength="100"/>
-                <circle cx="40" cy="40" r="32" pathLength="100" stroke-dasharray="29 71" stroke-dashoffset="-50"/>
-                <circle cx="40" cy="40" r="32" pathLength="100" stroke-dasharray="19 81" stroke-dashoffset="-80"/>
-              </svg>
-              <span class="legend"><span>Apple<b>$5</b></span><span>Gold<b>$3</b></span><span>Bitcoin<b>$2</b></span></span>
-            </div>
-          </a>
-      </div>
-      <button id="motion" type="button" aria-label="Pause animation" aria-pressed="false" hidden><svg class="pause" aria-hidden="true"><use href="#pause"/></svg><svg class="play" aria-hidden="true"><use href="#play"/></svg></button>
     </section>
-    <section class="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="label"><svg aria-hidden="true"><use href="#cairn"/></svg> About Cairn</h2>
-      <p class="manifesto">Cairn <span class="tiles" aria-hidden="true"><svg aria-hidden="true"><use href="#cairn"/></svg><svg aria-hidden="true"><use href="#cairn"/></svg><svg aria-hidden="true"><use href="#cairn"/></svg></span> brings several assets together in one share. Build your own basket, invest in one a friend shares, or copy their mix and make it yours.</p>
-      <dl class="numbers" aria-label="How the Summit example works">
-        <div><dt>Assets in the Summit example</dt><dd><span>3</span></dd></div>
-        <div><dt>Price per example share</dt><dd>$<span>10</span></dd></div>
-        <div><dt>Shares for $100</dt><dd><span>10</span></dd></div>
-      </dl>
-      <div class="foil" aria-hidden="true">
-        <div class="assembly">
-          <svg class="bridge" viewBox="0 0 1050 240" preserveAspectRatio="none">
-            <path id="upper-wire" d="M-800 44H320q18 0 18 18v14q0 18 18 18h253q18 0 18-18V51q0-18 18-18h360q18 0 18 18v15q0 18 18 18h800"/>
-            <path id="share-wire" d="M-800 120H1850"/>
-            <path id="lower-wire" d="M-800 196h1070q18 0 18-18v-14q0-18 18-18h398q18 0 18 18v23q0 18 18 18h1120"/>
-            <use class="beam" href="#upper-wire"/><use class="beam" href="#share-wire"/><use class="beam" href="#lower-wire"/>
-          </svg>
-          <div class="parts"><span><svg aria-hidden="true"><use href="#apple"/></svg><b>50%</b></span><span><svg aria-hidden="true"><use href="#gold"/></svg><b>30%</b></span><span><svg aria-hidden="true"><use href="#bitcoin"/></svg><b>20%</b></span></div>
-          <span class="device"><svg aria-hidden="true"><use href="#cairn"/></svg></span>
-          <div class="share-slip"><div><svg aria-hidden="true"><use href="#layers"/></svg> 1 share</div><strong>$10<small>.00</small></strong><i></i></div>
+
+    <section class="hour hour--inside" id="inside" data-hour="midday" data-tone="day" aria-labelledby="inside-title">
+      <div class="hour__stick">
+        <div class="words">
+          <h2 id="inside-title">Bigger share, bigger stone.</h2>
+          <p data-inside-words>Every asset on a card is a stone in its stack. The biggest share lies at the bottom.</p>
+        </div>
+        <div class="inside" data-inside data-step="0">
+          <i class="inside__ring"></i>
+          <p data-points="by">Who made it. Anybody can make a card.</p>
+          <p data-points="parts">What is inside, and how much of each.</p>
+          <p data-points="foot">Its past year and its worst fall. Good or bad, both are always on the card.</p>
         </div>
       </div>
     </section>
 
-    <section class="choices chapter-block" id="how" aria-labelledby="how-title">
-      <span id="features" class="anchor"></span>
-      <div class="wrap">
-        <div class="chapter"><svg aria-hidden="true"><use href="#cairn"/></svg><span>/ How it works /</span><i aria-hidden="true"></i><span aria-hidden="true">01</span></div>
-        <div class="chapter-head">
-          <h2 id="how-title" class="headline">One basket.<br><em>Three ways in.</em></h2>
-          <p>Choose your own assets or start with a basket someone shared. You can try all three paths here with sample numbers.</p>
+    <section class="hour hour--make" id="make" data-hour="midday" data-tone="day" aria-labelledby="make-title">
+      <div class="hour__stick">
+        <div class="words">
+          <h2 id="make-title">Make your own.</h2>
+          <form class="say" action="/make/">
+            <label class="field">Say what you want in it<input name="ask" required maxlength="500" autocomplete="off" placeholder="Mostly dollars, a little gold"></label>
+            <button class="pebble">Make it</button>
+          </form>
+          <p>Or start with one of these.</p>
+          <ul class="chips">
+            <li><a class="chip" href="/make/?ask=Something%20calm%20for%20a%20rainy%20day">Something calm for a rainy day</a></li>
+            <li><a class="chip" href="/make/?ask=Half%20bitcoin%2C%20half%20gold">Half bitcoin, half gold</a></li>
+            <li><a class="chip" href="/make/?ask=Bonds%20from%20three%20countries">Bonds from three countries</a></li>
+          </ul>
         </div>
-        <div class="stories">
-          <article>
-            <div class="object mixer" aria-hidden="true">
-              <div class="instrument">
-                <div class="mixer-box">
-                  <span class="mixer-sign"><svg aria-hidden="true"><use href="#cairn"/></svg><i></i></span>
-                  <div class="faders"><i></i><i></i><i></i></div>
-                </div>
-              </div>
-            </div>
-            <h3>Create a basket</h3>
-            <p>Choose the assets and set each percentage. You decide how much of every dollar goes where.</p>
-            <a class="action" href="#baskets" data-mode="create">Build a mix <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </article>
-          <article>
-            <div class="object tokens" aria-hidden="true">
-              <div class="instrument">
-                <div class="coins"><i></i><i></i><i></i><i><svg aria-hidden="true"><use href="#cairn"/></svg></i></div>
-              </div>
-            </div>
-            <h3>Invest in a basket</h3>
-            <p>Start with one amount. See how many shares it would buy and what each asset would cost.</p>
-            <a class="action" href="#baskets" data-mode="invest">Try an amount <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </article>
-          <article>
-            <div class="object passes" aria-hidden="true">
-              <div class="instrument">
-                <div class="pass back-pass"><span><svg aria-hidden="true"><use href="#cairn"/></svg> Cairn</span><i></i><b></b></div>
-                <div class="pass front-pass"><span><svg aria-hidden="true"><use href="#cairn"/></svg> Cairn</span><i></i><b></b><svg aria-hidden="true"><use href="#copies"/></svg></div>
-              </div>
-            </div>
-            <h3>Copy a basket</h3>
-            <p>Borrow the mix and change the percentages. Your edits leave the original alone, and no money moves.</p>
-            <a class="action" href="#baskets" data-mode="copy">Compare a copy <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </article>
+        <div class="move">
+          <h3>Or move the stones</h3>
+          <div class="move__stack" data-stack></div>
+          <div data-sliders></div>
+          <p>Move one and the others make room.</p>
+          <a class="pebble pebble--quiet" data-open href="/make/">Open this mix</a>
         </div>
       </div>
     </section>
 
-    <section class="lab chapter-block" id="baskets" aria-labelledby="lab-title">
-      <div class="wrap">
-        <div class="chapter"><svg aria-hidden="true"><use href="#cairn"/></svg><span>/ Basket preview /</span><i aria-hidden="true"></i><span aria-hidden="true">02</span></div>
-        <div class="chapter-head">
-          <h2 id="lab-title" class="headline">Try the <em>calculator.</em></h2>
-          <p class="mode-intro">Change the amount to see what you’d own. No wallet needed. Nothing is saved or spent.</p>
+    <section class="hour hour--storm" id="storm" data-hour="storm" data-tone="night" aria-labelledby="storm-title">
+      <div class="hour__stick">
+        <div class="words">
+          <h2 id="storm-title">A card in its worst weeks.</h2>
+          <p data-storm-what>Real daily prices, from a crash that really happened.</p>
+          <p class="small"><span data-storm-why></span> <span data-storm-how></span></p>
         </div>
-        <div data-static class="fallback">
-          <h3>Summit basket</h3>
-          <p>Imagine one share costs $10. If you put in $100, you’d have 10 shares representing $50 of Apple, $30 of gold and $20 of bitcoin.</p>
-          <h3>Everyday basket</h3>
-          <p>Imagine one share holds 1 XLM and 0.5 USDC. Three shares would give you 3 XLM and 1.5 USDC. Five would give you 5 XLM and 2.5 USDC.</p>
-          <p>Enable JavaScript and reload to change the examples.</p>
-        </div>
-        <div class="demo" data-demo hidden>
-          <div class="controls">
-            <div class="modes" role="group" aria-label="Choose a preview">
-              <button type="button" data-mode="create" aria-pressed="false"><svg aria-hidden="true"><use href="#sliders"/></svg>Create</button>
-              <button type="button" data-mode="invest" aria-pressed="true"><svg aria-hidden="true"><use href="#layers"/></svg>Invest</button>
-              <button type="button" data-mode="copy" aria-pressed="false"><svg aria-hidden="true"><use href="#copies"/></svg>Copy</button>
-            </div>
-            <div data-presets>
-              <label for="basket">Example basket</label>
-              <div class="select"><select id="basket"></select><svg aria-hidden="true"><use href="#down"/></svg></div>
-            </div>
-            <div data-tools="invest">
-              <div class="row amount-label"><label for="amount">Try an amount</label><span class="mobile-count"></span></div>
-              <div class="amount"><span>$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="100" aria-describedby="amount-error"><span>USD</span></div>
-              <p id="amount-error" hidden role="alert">Enter $0.01 to $100,000 with up to two decimal places.</p>
-              <div class="quick" role="group" aria-label="Sample amounts">
-                <button type="button" value="25">$25</button>
-                <button type="button" value="100">$100</button>
-                <button type="button" value="500">$500</button>
-                <button type="button" value="1000">$1,000</button>
-              </div>
-            </div>
-            <div data-tools="create" hidden>
-              <fieldset><legend>Pick 2 to 5 example assets</legend>
-                <div class="pick-list"></div>
-              </fieldset>
-            </div>
-            <div data-editor hidden>
-              <div class="row"><strong>Adjust the mix</strong><button class="reset" type="button"><svg aria-hidden="true"><use href="#reset"/></svg>Reset</button></div>
-              <div class="sliders"></div>
-              <p class="hint">The other amounts adjust to keep the total at 100%.</p>
-            </div>
-          </div>
-          <div class="result" role="group" aria-labelledby="mix-title">
-            <div class="row"><h3 id="mix-title">Summit</h3><span class="sample">Example only</span></div>
-            <div class="data-area">
-              <div class="ring"><div><b></b><span></span></div></div>
-              <div class="holdings"></div>
-            </div>
-            <div class="meaning"><svg aria-hidden="true"><use href="#cairn"/></svg><p class="explanation" aria-live="polite" aria-atomic="true"></p></div>
-          </div>
-        </div>
-        <p class="caption">These examples use fictional prices and exclude fees. Real investments can lose value.</p>
-      </div>
-    </section>
-
-    <section class="pilot chapter-block" id="live" aria-labelledby="pilot-title">
-      <div class="wrap">
-        <div class="chapter"><svg aria-hidden="true"><use href="#cairn"/></svg><span>/ Coming soon /</span><i aria-hidden="true"></i><span aria-hidden="true">03</span></div>
-        <div class="tour">
-          <div class="pilot-text">
-            <h2 id="pilot-title" class="headline">A first look at <br><em>the pilot.</em></h2>
-            <p>Try one basket on Stellar Testnet, a practice network. The pilot will use test XLM and USDC with no cash value.</p>
-          </div>
-          <div class="preview" role="img" aria-label="Mobile concept showing the Everyday basket split equally between test XLM and USDC.">
-            <svg aria-hidden="true" class="traces"><use href="#traces"/></svg><svg aria-hidden="true" class="traces reflected"><use href="#traces"/></svg>
-            <div class="orbit"><svg aria-hidden="true"><use href="#xlm"/></svg><svg aria-hidden="true"><use href="#usdc"/></svg></div>
-            <div class="phone" aria-hidden="true">
-              <div class="screen">
-                <div class="phone-brand"><svg aria-hidden="true"><use href="#cairn"/></svg>Cairn</div>
-                <div class="phone-notice">Testnet preview</div>
-                <div class="pair"><svg aria-hidden="true"><use href="#xlm"/></svg><svg aria-hidden="true"><use href="#usdc"/></svg></div>
-                <div class="scene" data-scene="0">
-                  <span>Shared basket</span><strong>Everyday</strong><small>Original mix</small>
-                  <div class="phone-list"><div><span>XLM</span><b>50%</b></div><div><span>USDC</span><b>50%</b></div></div>
-                  <div class="phone-action"><svg aria-hidden="true"><use href="#copies"/></svg> Copy the mix</div>
-                </div>
-                <div class="scene" data-scene="1" hidden>
-                  <span>Preview allocation</span><strong>10 test USDC</strong><small>Example amount</small>
-                  <div class="phone-list"><div><span>To buy XLM</span><b>5 USDC</b></div><div><span>Kept as USDC</span><b>5 USDC</b></div></div>
-                  <div class="phone-action"><svg aria-hidden="true"><use href="#layers"/></svg> 10 basket shares</div>
-                </div>
-                <div class="scene" data-scene="2" hidden>
-                  <span>Redemption preview</span><strong>10 shares</strong><small>Everyday basket</small>
-                  <div class="phone-list"><div><span>Test XLM</span><b>10 XLM</b></div><div><span>Test USDC</span><b>5 USDC</b></div></div>
-                  <div class="phone-action"><svg aria-hidden="true"><use href="#reset"/></svg> Review redemption</div>
-                </div>
-              </div>
-            </div>
-            <div class="scene-label" aria-hidden="true">Mobile concept <span>/ 01</span></div>
-          </div>
-          <div class="pilot-actions">
-            <ol class="steps" aria-label="Explore the pilot screens">
-              <li>
-                <button type="button" aria-expanded="true" aria-controls="step-0" data-step="0" disabled><span aria-hidden="true">01</span>Share a mix<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-                <p id="step-0">Open a friend’s basket or share your own. Copy the percentages to try changes without affecting the original.</p>
-              </li>
-              <li>
-                <button type="button" aria-expanded="true" aria-controls="step-1" data-step="1" disabled><span aria-hidden="true">02</span>Preview one amount<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-                <p id="step-1">Enter an amount in test USDC. Check how much would go to XLM, how much would stay in USDC and how many shares you’d get.</p>
-              </li>
-              <li>
-                <button type="button" aria-expanded="true" aria-controls="step-2" data-step="2" disabled><span aria-hidden="true">03</span>Redeem your shares<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-                <p id="step-2">Check the receipt on your phone. Redeem practice shares for the test XLM and USDC they represent.</p>
-              </li>
-            </ol>
-            <a class="button" href="#waitlist">Join the waitlist <svg aria-hidden="true" class="tilt"><use href="#arrow"/></svg></a>
-          </div>
+        <div class="readout">
+          <p class="readout__day" data-day></p>
+          <p class="readout__big" data-change></p>
+          <p class="readout__line" data-weakest></p>
+          <p class="readout__end" data-end></p>
         </div>
       </div>
     </section>
 
-    <section class="questions chapter-block" id="learn" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="chapter"><svg aria-hidden="true"><use href="#cairn"/></svg><span>/ FAQ /</span><i aria-hidden="true"></i><span aria-hidden="true">04</span></div>
-        <div class="questions-layout">
-          <div>
-            <h2 id="faq-title" class="headline">Good to<br><em>know.</em></h2>
-            <div class="sculpture" aria-hidden="true">
-              <div class="stone top-stone"></div><div class="stone mid-stone"></div><div class="stone base-stone"></div>
-            </div>
-          </div>
-          <div class="answers">
-            <details name="cairn-faq" open>
-              <summary><span>Can I invest real money today?</span><i aria-hidden="true"></i></summary>
-              <p>No. Cairn is in development. Today you can explore examples and <a href="#waitlist">join the waitlist</a>. The pilot will use test tokens only. No real investments or trades are available here.</p>
-            </details>
-            <details name="cairn-faq">
-              <summary id="proof"><span>What does one share represent?</span><i aria-hidden="true"></i></summary>
-              <p>A share represents a fraction of everything in the basket. If a basket holds 100 XLM and 50 USDC across 100 equal shares, each share represents 1 XLM and 0.5 USDC. You’d keep your shares in your own wallet.</p>
-            </details>
-            <details name="cairn-faq">
-              <summary><span>How is copying different from investing?</span><i aria-hidden="true"></i></summary>
-              <p>Copying gives you an editable list of assets and percentages. It holds no money. Investing would put assets into the shared basket and give you shares. In the pilot, only the original practice basket will accept test tokens.</p>
-            </details>
-            <details name="cairn-faq">
-              <summary id="why"><span>What if the creator changes their mind?</span><i aria-hidden="true"></i></summary>
-              <p>In the pilot, a revised mix will have its own version. Publishing it won’t change your copy, move your shares or trade any assets. The value of the assets themselves can still change.</p>
-            </details>
-            <details name="cairn-faq">
-              <summary><span>Will the pilot include stocks, gold or bitcoin?</span><i aria-hidden="true"></i></summary>
-              <p>No. They illustrate how a basket could work. The pilot will use test versions of XLM, Stellar’s network token, and USDC, a token designed to track the US dollar. You won’t own shares in any company through these examples.</p>
-            </details>
-            <details name="cairn-faq">
-              <summary id="who"><span>Do I need a wallet or a deposit to join?</span><i aria-hidden="true"></i></summary>
-              <p>You only need an email address to join the waitlist. The examples work without a wallet. The pilot will use a test wallet and test XLM for network fees.</p>
-            </details>
-          </div>
+    <section class="hour hour--token" id="token" data-hour="golden" data-tone="day" aria-labelledby="token-title">
+      <div class="hour__stick">
+        <div class="words">
+          <h2 id="token-title">Hold it all as one token.</h2>
+          <p>Put in $25 and you get one token. Everything on the card sits behind it, in exact amounts. The maker of the card cannot touch it, and neither can we.</p>
+          <p>Take it apart on any day, and every asset comes out to you. If the maker of one has frozen it, the rest still comes out and the frozen part waits.</p>
+          <a class="pebble" data-card href="/cards/">See all cards</a>
         </div>
+        <div class="receipt" data-receipt></div>
       </div>
     </section>
 
-    <section id="waitlist" aria-labelledby="join-title" class="chapter-block">
-      <div class="signal" aria-hidden="true">
-        <svg aria-hidden="true" class="traces"><use href="#traces"/></svg><svg aria-hidden="true" class="traces reflected"><use href="#traces"/></svg>
-        <span class="device"><svg aria-hidden="true"><use href="#mail"/></svg></span>
+    <section class="hour hour--circle" id="circle" data-hour="night" data-tone="night" aria-labelledby="circle-title">
+      <div class="hour__stick">
+        <div class="words words--centre">
+          <h2 id="circle-title">Nobody keeps the book alone.</h2>
+          <p data-circle-words>What you hold is a line in Stellar’s book. A circle of known organisations checks every page of it, and most of them must agree. Nobody pays them for it, so there is nothing to stake.</p>
+        </div>
+        <ul class="circle" data-circle aria-label="The organisations at the core of Stellar’s network"></ul>
+        <p class="ledger" data-ledger></p>
+        <p class="circle__say" role="status"><span data-circle-say></span> <button class="textlink" type="button" data-wake hidden>Wake them all</button></p>
       </div>
-      <div class="signup">
-        <p class="status">Next Testnet pilot coming soon</p>
-        <h2 id="join-title" class="headline">Try Cairn <em>early.</em></h2>
-        <p>Join the waitlist for an email invitation when the pilot opens. No wallet or deposit needed.</p>
-        <p data-waitlist-help>To join or remove your email, enable JavaScript and reload this page. If the form still doesn’t appear, try again later.</p>
+    </section>
+
+    <section class="dawn" id="dawn" data-hour="dawn" data-tone="day">
+      <div class="tablet" id="questions" role="region" aria-labelledby="faq-title">
+        <h2 id="faq-title">Good questions.</h2>
+        <details><summary>Is this real money?</summary><p data-net="no">No. Today you can look at cards and mix your own. Putting play money in comes next, on Stellar’s test network. Nothing here can spend your real money. That comes only after an outside security check and advice from a lawyer.</p><p data-net="yes" hidden>No. All of it is play money on Stellar’s test network, where tokens are worth nothing. Nothing here can spend your real money. That comes only after an outside security check and advice from a lawyer.</p></details>
+        <details><summary>Can I lose money?</summary><p>Not with play money. With real assets you could. Every card shows its worst fall since May 2022 next to its past year, and some of them once lost more than half. The past says nothing about next year.</p></details>
+        <details><summary>Can the maker of a card take my money?</summary><p>No. Nobody can move, freeze or change the token you hold, not the maker and not Cairn. Later, a maker will be able to hand a card to a manager. A manager will not be able to touch what you hold either.</p></details>
+        <details><summary>What if an asset gets frozen?</summary><p>The makers of most assets can freeze them or take them back, and every card’s page says which. If one is frozen, everything else still comes out and the frozen part waits for you. If its maker takes it back, that part is gone.</p></details>
+        <details><summary>What does it cost?</summary><p>Looking, cracking stones and making cards are free, and Cairn takes no fee. When you put money in or cash out, the trading pools on Stellar keep a small part of every swap, and Stellar takes a tiny fee.</p></details>
+        <details><summary>How does the AI work?</summary><p>You write what you want in plain words. An AI called Claude picks from the assets on this site and gives each one a percentage. You see the mix and can change all of it. It can be wrong, and it does not give financial advice. What you type goes to Anthropic, the company that makes Claude, so leave out anything private.</p></details>
+        <details><summary>Why not Uniswap?</summary><p>Uniswap does not run on Stellar. Soroswap does that job there, and Cairn uses it every time you put money in or cash out. The pools you can put on a card come from Aquarius. A pool holds two assets that people swap, and keeps a small fee from every swap.</p></details>
+      </div>
+
+      <div class="tablet" id="waitlist" role="region" aria-labelledby="join-title">
+        <h2 id="join-title">Be there at first light.</h2>
+        <p>Leave your email and we will invite you to the next test with play money. No wallet or deposit needed.</p>
+        <p data-waitlist-help>To join or remove your email, turn on JavaScript and reload this page. If the form still does not appear, try again later.</p>
         <form class="waitlist" hidden data-waitlist method="post" action="/api/waitlist" novalidate>
           <label class="field">Email address<input type="email" name="email" required autocomplete="email" maxlength="254" inputmode="email" aria-describedby="waitlist-message" placeholder="you@example.com"></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
           <p class="wl-msg" id="waitlist-message" role="status" hidden></p>
           <label class="check"><input type="checkbox" name="pilot" required> Email me about the next Cairn pilot.</label>
           <label class="check"><input type="checkbox" name="beta"> Also invite me to later betas (optional).</label>
-          <button type="submit" class="button" disabled>Join the waitlist</button>
-          <p class="wl-fine">We keep your email for up to 45 days, or 180 days if you opt in to later betas. <button type="button" data-waitlist-remove disabled>Remove my email</button></p>
+          <button type="submit" class="pebble" disabled>Join the waitlist</button>
+          <p class="small">We keep your email for up to 45 days, or 180 days if you opt in to later betas. <button type="button" class="textlink" data-waitlist-remove disabled>Remove my email</button></p>
         </form>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <div class="directory">
-        <a class="lockup" href="#main" aria-label="Cairn home"><span><svg aria-hidden="true"><use href="#cairn"/></svg></span>Cairn</a>
-        <nav aria-label="Footer">
-          <a href="#how">How it works</a>
-          <a href="#baskets">Basket preview</a>
-          <a href="#live">Pilot details</a>
-          <a href="#learn">FAQ</a>
-          <a href="https://github.com/cairnfinance/cairn">Website code <svg aria-hidden="true" class="tilt"><use href="#arrow"/></svg></a>
-          <a href="https://github.com/cairnfinance/cairn-mobile">Mobile app code <svg aria-hidden="true" class="tilt"><use href="#arrow"/></svg></a>
-        </nav>
-        <a class="up" href="#main" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="signature" aria-hidden="true"><svg aria-hidden="true"><use href="#cairn"/></svg><span>Cairn</span></div>
-      <div class="legal">
-        <p>© 2026 Cairn Finance</p>
-        <p>Multiple assets. One share. Your keys.</p>
-        <p>These examples are for learning only. Cairn does not offer financial advice, manage investments or promise returns.</p>
-      </div>
-    </div>
+
+  <footer class="foot">
+    <a class="logo" href="#main" aria-label="Cairn, back to the top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="50" rx="29" ry="10"/><ellipse cx="32" cy="28" rx="21" ry="8.5" transform="rotate(-5 32 28)"/><ellipse cx="32" cy="9" rx="13" ry="6.5" transform="rotate(5 32 9)"/></svg>
+      <span>cairn</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="/cards/">Cards</a>
+      <a href="/make/">Make a card</a>
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/cairnfinance/cairn">Website code</a>
+      <a href="https://github.com/cairnfinance/cairn-mobile">Mobile app code</a>
+    </nav>
+    <p>© 2026 Cairn Finance. Everything here runs on Stellar’s test network with play money. Cairn does not give financial advice, manage investments or promise returns. Asset names belong to their owners, and none of them sponsor or endorse Cairn.</p>
   </footer>
+
+  <nav class="tabs" aria-label="Main, at the bottom"><a href="/cards/">Cards</a><a href="/make/">Make a card</a><a href="/mine/">Mine</a></nav>
 </body>
 </html>

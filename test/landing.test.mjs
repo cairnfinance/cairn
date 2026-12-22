@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { storeFromEnv, waitlistHandler } from '../lib/waitlist.mjs';
 import { previewServer } from '../server.mjs';
 
@@ -69,58 +70,52 @@ test('duplicate emails use the same scoped key and removal is idempotent', async
   assert.deepEqual(cmds[0].slice(-2), ['EX', 45 * 86400]);
 });
 
-test('static preview has working section links, assets and a standalone form', async t => {
+const text = html => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+// Words that would make a basket of assets sound like a game or a sure thing. docs/product.md has the whole list.
+const banned = /[!—–]|\b(decks?|gacha|pok[eé]mon|nfts?|rewards?|airdrops?|rare|passive income|risk.free|guarante\w*|vaults?|rwas?)\b/i;
+
+test('every page has working links, files, modules and plain words', async t => {
   const s = previewServer();
   await new Promise(resolve => s.listen(0, '127.0.0.1', resolve));
   t.after(() => s.close());
   const url = 'http://127.0.0.1:' + s.address().port;
-  const html = await (await fetch(url)).text();
-  assert.match(html, /Next Testnet pilot coming soon/);
-  assert.match(html, /No real investments or trades/);
-  assert.match(html, /Three shares would give you 3 XLM and 1.5 USDC/);
-  for (const amount of ['100', '10']) {
-    assert.ok(html.includes('href="#baskets" data-mode="invest" data-amount="' + amount + '"'));
+  const get = async path => { const r = await fetch(url + path); assert.equal(r.status, 200, path); return r; };
+  const pages = {}, files = new Set(['/img/og.jpg', '/art/back.svg']);
+  for (const path of ['/', '/cards/', '/card/', '/make/', '/mine/']) {
+    const html = pages[path] = await (await get(path)).text();
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length, path + ' repeats an id');
+    for (const [, id] of html.matchAll(/aria-labelledby="([^"]+)"/g)) assert.ok(ids.includes(id), path + ' has no label ' + id);
+    for (const [, file] of html.matchAll(/(?:src|srcset|href|action)="(\/(?!api\/|\/)[^"#?]+)/g)) files.add(file);
+    // The box that puts money in is written by its script, so its own link is the one exception.
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id) || id === 'invest', path + ' has no section ' + id);
+    assert.doesNotMatch(text(html), banned, path);
   }
-  for (const number of [0, 1, 2]) {
-    assert.ok(html.includes('aria-controls="step-' + number + '"'));
-    assert.ok(html.includes('id="step-' + number + '"'));
-    assert.ok(html.includes('data-scene="' + number + '"'));
+  for (const file of files) {
+    const body = await (await get(file)).text();
+    // Modules, and scripts that only load when they are needed.
+    if (file.endsWith('.js') && !file.startsWith('/vendor/')) for (const [, from] of body.matchAll(/'(\/[\w./-]+\.js)'/g)) files.add(from);
+    if (file.endsWith('.css')) for (const [, asset] of body.matchAll(/url\((\/[^)]+)\)/g)) files.add(asset);
   }
-  assert.equal([...html.matchAll(/<form\b/g)].length, 1);
-  assert.ok(html.indexOf('name="pilot"') < html.indexOf('type="submit"'));
-  assert.ok(html.indexOf('name="beta"') < html.indexOf('type="submit"'));
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(new Set(ids).size, ids.length, 'SVG and page anchor IDs must be unique');
-  for (const action of ['create', 'invest', 'copy']) {
-    assert.ok(html.includes('href="#baskets" data-mode="' + action + '"'));
-    assert.ok(html.includes('data-mode="' + action + '" aria-pressed='));
+  // Pictures whose names are put together in a script.
+  const { assets } = JSON.parse(await readFile(new URL('../public/data/assets.json', import.meta.url)));
+  for (const { id, status } of assets) {
+    for (const one of id.startsWith('pool-') ? id.slice(5).split('-') : [id]) await get(`/art/coins/${one}.svg`);
+    if (status === 'live') for (const kind of ['stones', 'cards']) await get(`/art/${kind}/${id}.webp`);
   }
-  assert.match(html, /action="\/api\/waitlist"/);
-  assert.ok([...html.matchAll(/href="#waitlist"/g)].length >= 3);
-  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
-    assert.ok(html.includes('id="' + id + '"'), 'Missing section ' + id);
-  }
-  const assets = [...html.matchAll(/(?:src|href)="(\/(?!api\/)[^"]+)"/g)].map(match => match[1]);
-  for (const file of new Set([...assets, '/examples.js', '/img/og.png', '/img/sky.webp', '/hand.js', '/fonts/jetbrainsmono.woff2'])) {
-    assert.equal((await fetch(url + file)).status, 200, file);
-  }
-  for (const file of [
-    '/testnet/', '/basket/0', '/.env', '/.git/config', '/lib/waitlist.mjs',
-    '/docs/research/facilitator.md', '/docs/research/scorecard.html', '/docs/research/scoring.cjs',
-  ]) {
-    assert.equal((await fetch(url + file)).status, 404, file);
-  }
+
+  const home = pages['/'];
+  assert.equal([...home.matchAll(/<form\b[^>]*data-waitlist/g)].length, 1);
+  assert.match(home, /action="\/api\/waitlist"/);
+  for (const field of ['email', 'website', 'pilot', 'beta']) assert.ok(home.indexOf(`name="${field}"`) < home.indexOf('type="submit"'), field);
   for (const method of ['POST', 'DELETE']) {
     const r = await fetch(url + '/api/waitlist', {
       method, headers: { Origin: url, 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
     });
     assert.deepEqual(await r.json(), { ok: true });
   }
-  for (const name of ['turn-1','turn-2','turn-3','turn-4','compact-1','compact-2']) {
-    const frameSheet = await fetch(url + '/media/' + name + '.webp');
-    assert.equal(frameSheet.status, 200);
-    assert.equal(frameSheet.headers.get('content-type'), 'image/webp');
-    const bytes = Buffer.from(await frameSheet.arrayBuffer());
-    assert.equal(bytes.toString('ascii',8,12), 'WEBP');
-  }
+  for (const file of [
+    '/testnet/', '/basket/0', '/.env', '/.git/config', '/lib/waitlist.mjs', '/server.mjs', '/%2e%2e/server.mjs', '/data/%2e%2e/%2e%2e/package.json',
+    '/..%2fpackage.json', '/private/hackathon-submission.md', '/docs/research/facilitator.md', '/docs/research/scorecard.html', '/docs/research/scoring.cjs',
+  ]) assert.equal((await fetch(url + file)).status, 404, file);
 });
