@@ -1,10 +1,10 @@
 // Local illustrations only. No wallet, asset pricing, saved baskets or transactions.
 export const assets = {
-  apple: { name: 'Apple', color: '#3457cf' },
-  gold: { name: 'Gold', color: '#e8a139' },
-  bitcoin: { name: 'Bitcoin', color: '#12857e' },
-  xlm: { name: 'XLM', color: '#785bba' },
-  usdc: { name: 'USDC', color: '#3787cf' },
+  apple: { name: 'Apple', color: '#e4eeff' },
+  gold: { name: 'Gold', color: '#8faefc' },
+  bitcoin: { name: 'Bitcoin', color: '#527af0' },
+  xlm: { name: 'XLM', color: '#c4a5ff' },
+  usdc: { name: 'USDC', color: '#73e7ef' },
 };
 
 export const samples = {
@@ -53,8 +53,15 @@ export function toggleAsset(mix, id) {
   return setWeight(mix, id, 100 / (count + 1));
 }
 
+// Whole dollars stay short. Anything else always shows both cent digits.
+const whole = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const exact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+export const dollars = value => (Number.isInteger(value) ? whole : exact).format(value);
+
 export function previewAmount(sample, raw) {
-  const input = raw.trim();
+  // Accept "$1,000" as displayed, but only with correctly grouped thousands.
+  let input = raw.trim().replace(/^\$\s*/, '');
+  if (/^\d{1,3}(?:,\d{3})+(?:\.\d*)?$/.test(input)) input = input.replaceAll(',', '');
   if (!/^(?:\d{1,6}(?:\.\d{0,2})?|\.\d{1,2})$/.test(input)) return null;
   const cents = Math.round(Number(input) * 100);
   if (cents < 1 || cents > 10000000) return null;

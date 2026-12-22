@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assets, samples, setWeight, toggleAsset, previewAmount } from '../public/examples.js';
+import { assets, dollars, samples, setWeight, toggleAsset, previewAmount } from '../public/examples.js';
 
 function checkMix(mix) {
   assert.equal(Object.values(mix).reduce((sum, n) => sum + n, 0), 100);
@@ -46,6 +46,20 @@ test('allocations reconcile to the cent, including tiny amounts and rounding tie
       assert.equal(cents, Math.round(total * 100));
     }
   }
+});
+
+test('amounts typed the way the page displays them are accepted', () => {
+  for (const [raw, total] of [['1,000', 1000], ['$1,000', 1000], ['$ 25', 25], ['100,000.00', 100000]]) {
+    assert.equal(previewAmount(samples.summit, raw)?.total, total, raw);
+  }
+  for (const raw of ['1,5', '10,00', '1,0000', ',100', '$', '$-5', '1,000,000']) {
+    assert.equal(previewAmount(samples.summit, raw), null, raw);
+  }
+});
+
+test('dollar amounts show no cents or both cent digits', () => {
+  assert.deepEqual([0, 5, 1000, 12.5, 7.05, 49999.99].map(dollars),
+    ['$0', '$5', '$1,000', '$12.50', '$7.05', '$49,999.99']);
 });
 
 test('invalid amounts never produce an investment illustration', () => {

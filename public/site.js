@@ -1,4 +1,4 @@
-import { assets, samples, setWeight, toggleAsset, previewAmount } from './examples.js';
+import { assets, dollars, samples, setWeight, toggleAsset, previewAmount } from './examples.js';
 
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
@@ -15,9 +15,7 @@ function practice() {
   let copy = initialMix;
   let startMix;
   const current = () => mode === 'create' ? draft : mode === 'copy' ? copy : preset().mix;
-  const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const counts = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
-  const colors = { apple:'#e4eeff', gold:'#8faefc', bitcoin:'#527af0', xlm:'#c4a5ff', usdc:'#73e7ef' };
   const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 
   for (const [id, { name }] of Object.entries(samples)) select.add(new Option(name, id));
@@ -32,7 +30,7 @@ function practice() {
     let start = 0;
     const slices = ids.map(id => {
       const end = start + mix[id];
-      const gradient = colors[id] + ' ' + start + '% ' + (end - .56) + '%, #172f5b ' + (end - .56) + '% ' + end + '%';
+      const gradient = assets[id].color + ' ' + start + '% ' + (end - .56) + '%, #172f5b ' + (end - .56) + '% ' + end + '%';
       start = end;
       return gradient;
     });
@@ -42,7 +40,7 @@ function practice() {
     ring.classList.toggle('compact', $('.ring b').textContent.length > 4);
     $('.ring span').textContent = invest ? (result?.shares === 1 ? 'share' : 'shares') : ids.length + ' assets';
     $('.mobile-count').textContent = result ? counts.format(result.shares) +
-      (result.shares === 1 ? ' share' : ' shares') + ' × ' + dollars.format(model.price) : '';
+      (result.shares === 1 ? ' share' : ' shares') + ' × ' + dollars(model.price) : '';
     const list = $('.holdings');
     list.replaceChildren();
     list.classList.toggle('wide', !!result && result.total >= 1000);
@@ -55,9 +53,9 @@ function practice() {
     for (const id of ids) {
       const row = document.createElement('div');
       row.className = 'holding';
-      const right = invest ? result ? dollars.format(result.amounts[id]) : '—' : mix[id] + '%';
+      const right = invest ? result ? dollars(result.amounts[id]) : '—' : mix[id] + '%';
       const left = mode === 'copy' ? model.mix[id] + '%' : mode === 'create' ? '' : mix[id] + '%';
-      row.innerHTML = '<span><i style="background:' + colors[id] + '"></i>' + assets[id].name +
+      row.innerHTML = '<span><i style="background:' + assets[id].color + '"></i>' + assets[id].name +
         '</span><span>' + left + '</span><b>' + right + '</b>';
       list.append(row);
     }
@@ -75,7 +73,7 @@ function practice() {
     } else if (result) {
       const { shares } = result;
       const units = counts.format(shares) + (shares === 1 ? ' share' : ' shares');
-      summary.textContent = 'At ' + dollars.format(model.price) + ' per example share, ' + dollars.format(result.total) + ' would buy ' + units + '. ' +
+      summary.textContent = 'At ' + dollars(model.price) + ' per example share, ' + dollars(result.total) + ' would buy ' + units + '. ' +
         (select.value === 'everyday'
           ? 'You could redeem ' + units + ' for ' + counts.format(shares) + ' XLM and ' + counts.format(shares / 2) + ' USDC.'
           : 'Each share represents a piece of all ' + ids.length + ' assets.');
@@ -161,7 +159,8 @@ function practice() {
       copy = preset().mix;
     }
     render();
-    if (button.matches('a')) $('.modes [aria-pressed="true"]').focus({ preventScroll: true });
+    // Following the link moves focus to the section. Wait for that before focusing the mode.
+    if (button.matches('a')) setTimeout(() => $('.modes [aria-pressed="true"]').focus({ preventScroll: true }));
   }));
   render();
   $('[data-demo]').hidden = false;

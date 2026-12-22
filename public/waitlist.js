@@ -10,6 +10,8 @@ function say(text, error = false) {
   message.hidden = !text;
   message.classList.toggle('is-error', error);
   message.textContent = text;
+  email.removeAttribute('aria-invalid');
+  pilot.removeAttribute('aria-invalid');
 }
 
 function render() {
@@ -34,10 +36,12 @@ form.addEventListener('submit', async event => {
   const address = email.value.trim();
   if (address.length > 254 || !/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(address)) {
     say('Enter a valid email address.', true);
+    email.setAttribute('aria-invalid', 'true');
     return email.focus();
   }
   if (!removing && !pilot.checked) {
     say('Tick the first box to receive an invitation.', true);
+    pilot.setAttribute('aria-invalid', 'true');
     return pilot.focus();
   }
   const payload = { email: address, website: website.value };

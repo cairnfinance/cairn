@@ -140,7 +140,7 @@
         <div class="kicker"><svg aria-hidden="true"><use href="#cairn"/></svg> / Basket basics /</div>
         <p>A basket groups several assets together. <span>Each share gives you a small piece of everything inside, all in your own wallet.</span></p>
       </div>
-      <div class="quotes" aria-label="Example values for the same basket">
+      <div class="quotes" role="group" aria-label="Example values for the same basket">
           <a class="quote" href="#baskets" data-mode="invest" data-amount="100" title="Try the $100 example">
             <div class="q-top">
               <span>Summit basket<small>Sample allocation</small></span>
@@ -271,7 +271,7 @@
             </div>
             <div data-tools="invest">
               <div class="row amount-label"><label for="amount">Try an amount</label><span class="mobile-count"></span></div>
-              <div class="amount"><span>$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="9" value="100" aria-describedby="amount-error"><span>USD</span></div>
+              <div class="amount"><span>$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="100" aria-describedby="amount-error"><span>USD</span></div>
               <p id="amount-error" hidden role="alert">Enter $0.01 to $100,000 with up to two decimal places.</p>
               <div class="quick" role="group" aria-label="Sample amounts">
                 <button type="button" value="25">$25</button>
@@ -291,7 +291,7 @@
               <p class="hint">The other amounts adjust to keep the total at 100%.</p>
             </div>
           </div>
-          <div class="result" aria-labelledby="mix-title">
+          <div class="result" role="group" aria-labelledby="mix-title">
             <div class="row"><h3 id="mix-title">Summit</h3><span class="sample">Example only</span></div>
             <div class="data-area">
               <div class="ring"><div><b></b><span></span></div></div>
@@ -411,9 +411,9 @@
         <p>Join the waitlist for an email invitation when the pilot opens. No wallet or deposit needed.</p>
         <p data-waitlist-help>To join or remove your email, enable JavaScript and reload this page. If the form still doesn’t appear, try again later.</p>
         <form class="waitlist" hidden data-waitlist method="post" action="/api/waitlist" novalidate>
-          <label class="field">Email address<input type="email" name="email" required autocomplete="email" maxlength="254" inputmode="email" placeholder="you@example.com"></label>
+          <label class="field">Email address<input type="email" name="email" required autocomplete="email" maxlength="254" inputmode="email" aria-describedby="waitlist-message" placeholder="you@example.com"></label>
           <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-          <p class="wl-msg" role="status" hidden></p>
+          <p class="wl-msg" id="waitlist-message" role="status" hidden></p>
           <label class="check"><input type="checkbox" name="pilot" required> Email me about the next Cairn pilot.</label>
           <label class="check"><input type="checkbox" name="beta"> Also invite me to later betas (optional).</label>
           <button type="submit" class="button" disabled>Join the waitlist</button>

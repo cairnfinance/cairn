@@ -124,14 +124,14 @@ h1 span+span b+b {animation-delay:.24s}
 .quote::after {content:""; position:absolute; pointer-events:none; inset:0; background:radial-gradient(22rem circle at var(--light-x,40%) var(--light-y,38%),#bfd9ff1e,transparent)}
 .q-top {gap:.4rem; line-height:1.25; font-size:max(12px,1.36rem); letter-spacing:-.014em; font-weight:500}
 .q-top span:first-child {margin-right:auto}
-.q-top small {display:block; font-size:max(10px,1.02rem); margin-top:.37rem; color:#b4c5e2; font-weight:400}
+.q-top small {display:block; font-size:max(11px,1.1rem); margin-top:.37rem; color:#b4c5e2; font-weight:400}
 .q-go,.q-symbol {width:2.45rem; aspect-ratio:1; background:#2d52ad; color:white; border-radius:4px}
 .q-go {height:2.45rem; background:none; width:1.6rem; margin-left:.35rem}
 .q-symbol svg {width:63%; height:63%}
 .quote:first-child .q-symbol {background:#f3f7ff; color:var(--ink)}
 .q-value {font-size:2.5rem; line-height:1; font-weight:450; letter-spacing:-.027em; gap:0; margin-top:1.52rem}
 .q-value em {font-style:normal; color:#b4c5df}
-.q-value small {background:#2a4f9f; padding:.37rem .56rem; font:400 max(9px,1rem)/1.1 var(--mono); letter-spacing:-.02em; border-radius:.3rem; margin-left:1.08rem}
+.q-value small {background:#2a4f9f; padding:.37rem .56rem; font:400 max(11px,1rem)/1.1 var(--mono); letter-spacing:-.02em; border-radius:.3rem; margin-left:1.08rem}
 .chart {margin-top:auto; gap:2.5rem; padding-top:1rem; border-top:1px solid #a2baff33}
 .donut {width:6.9rem; height:6.9rem; transform:rotate(-90deg); stroke-linecap:butt; stroke-width:11; stroke:#e4eeff}
 .donut circle:first-child {stroke-dasharray:49 51}
@@ -139,7 +139,7 @@ h1 span+span b+b {animation-delay:.24s}
 .donut circle:last-child {stroke:#527af0}
 .donut circle {animation:ring 1.6s .5s ease-in-out both}
 @keyframes ring {from{stroke-dasharray:0 100}}
-.legend {display:grid; gap:.58rem; flex:1; font-size:max(10px,1.15rem); letter-spacing:-.009em; color:#dfebff}
+.legend {display:grid; gap:.58rem; flex:1; font-size:max(11px,1.15rem); letter-spacing:-.009em; color:#dfebff}
 .legend span {gap:.67rem; line-height:1.2}
 .legend span:before {content:""; width:.65rem; height:.65rem; border-radius:50%; background:#e4eeff}
 .legend span+span:before {background:#8faefc}
@@ -171,13 +171,14 @@ h1 span+span b+b {animation-delay:.24s}
   .buttons {margin-top:1.85rem}
 }
 @media(min-width:760px) and (max-width:1050px) {
-  .quote {width:22.2vw; height:max(135px,16.4vw); padding:1.18vw}
+  .quote {width:24.5vw; height:max(150px,16.4vw); padding:1.18vw}
+  .q-symbol {display:none}
   .chart {gap:1.65vw; padding-top:.85vw}
   .donut {width:5.5vw; height:5.5vw}
-  .legend {font-size:max(9px,1.06vw); gap:.36vw}
+  .legend {font-size:max(11px,1.06vw); gap:.36vw}
   .q-value {font-size:2vw; margin-top:1.1vw}
-  .q-top {font-size:1.18vw}
-  .q-top small,.q-value small {font-size:max(8.5px,.97vw)}
+  .q-top {font-size:max(12px,1.18vw)}
+  .q-top small,.q-value small {font-size:max(11px,.97vw)}
   .note {width:30%}
   .node {left:85%}
   .quotes {bottom:2.8rem; right:2.5rem}
