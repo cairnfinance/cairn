@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Make a card on Cairn</title>
+  <meta name="description" content="Say what you want in it, or move the stones yourself. Then publish the mix as a card that everybody can see.">
+  <meta name="theme-color" content="#a3cff0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/card.css">
+  <link rel="stylesheet" href="/chart.css">
+  <link rel="stylesheet" href="/asset.css">
+  <link rel="stylesheet" href="/make/make.css">
+  <script type="module" src="/make/make.js"></script>
+</head>
+<body>
+  <main class="page make" id="main" tabindex="-1">
+    <div class="make-bench" data-mode="talk">
+      <section class="make-stage" aria-label="Your card">
+        <h1 class="make-title">Make a card</h1>
+        <p class="make-facts">Say what you want in it, or pick a first stone.</p>
+        <div class="make-stack"></div>
+        <div class="make-next">
+          <div class="chips make-switch" role="group" aria-label="How you make it">
+            <button class="chip" type="button" data-do="talk" aria-pressed="true">Talk</button>
+            <button class="chip" type="button" data-do="hand" aria-pressed="false">By hand</button>
+          </div>
+          <button class="pebble" type="button" data-do="finish" hidden>Finish<span>&nbsp;the card</span></button>
+        </div>
+      </section>
+
+      <section class="make-talk" aria-label="Talk with the AI">
+        <div class="make-log" role="log" aria-label="What was said" tabindex="0">
+          <div class="make-line">Tell me what you want in your card. I stack the stones, and you can move every one of them after that.</div>
+        </div>
+        <div class="make-ideas"></div>
+        <form class="make-say">
+          <label class="sr" for="make-say">Say what you want in it</label>
+          <textarea id="make-say" name="say" rows="1" maxlength="500" enterkeyhint="send" aria-describedby="make-ai" placeholder="Type what you want"></textarea>
+          <button class="pebble pebble--small">Send</button>
+          <p id="make-ai">An AI answers here, and it can be wrong.</p>
+        </form>
+      </section>
+
+      <section class="tile make-parts" aria-labelledby="make-inside">
+        <div class="make-head">
+          <h2 id="make-inside" tabindex="-1">What is inside</h2>
+          <button class="pebble pebble--quiet pebble--small" type="button" data-do="undo" disabled>Undo</button>
+        </div>
+        <div data-wait><p class="busy">Bringing the stones</p></div>
+        <div data-inside hidden>
+          <p class="make-from soft" hidden></p>
+          <ul class="make-list"></ul>
+          <div class="make-more">
+            <button class="pebble pebble--quiet pebble--small" type="button" data-do="add">Add an asset</button>
+            <button class="textlink" type="button" data-do="even">Make them even</button>
+            <button class="textlink" type="button" data-do="restart">Start over</button>
+          </div>
+        </div>
+        <div data-picker hidden></div>
+        <p class="sr" role="status" data-tell></p>
+      </section>
+    </div>
+
+    <section class="tile make-past" aria-labelledby="make-past" hidden>
+      <h2 class="sr" id="make-past">How this mix would have done</h2>
+      <div class="chart"></div>
+    </section>
+  </main>
+  <noscript><p>Turn on JavaScript to make a card.</p></noscript>
+</body>
+</html>

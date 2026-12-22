@@ -1,0 +1,150 @@
+/* The workbench: the talk on one side, the parts on the other, and between them the stack, on the stone slab of the hill itself. */
+.make {
+  --pic: url(/art/hill/morning.webp); --ratio: .5625; --slab: .222;                          /* how high up the picture its slab lies */
+  --left: clamp(290px, 25vw, 400px); --right: clamp(440px, 35vw, 520px); --shift: calc((var(--left) - var(--right)) / 2);
+  --room: max(100svh, 640px);
+  --img-h: max(var(--room), (100vw - 2 * var(--shift)) * var(--ratio));
+  --floor: calc(var(--img-h) * var(--slab));                                                 /* from the slab down to the edge of the picture */
+  --w: min(28vw, 480px, (var(--room) - var(--floor) - 226px) * 1.11);
+}
+@media (max-aspect-ratio: 3/4) { .make { --pic: url(/art/hill/morning-tall.webp); --ratio: 1.7778; --slab: .196; } }
+.page.make { width: min(1500px, 100% - 2 * clamp(16px, 3.4vw, 48px)); padding-top: 0; }
+
+.make-stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* The hill of this page scrolls with it, so the stack never leaves its slab. */
+.make-stage::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: var(--room);
+  background: var(--pic) left calc(50% + var(--shift)) bottom calc(var(--floor) - var(--img-h) * var(--slab)) / auto var(--img-h) no-repeat;
+}
+.make-stack { position: absolute; left: calc(50% + var(--shift)); top: calc(var(--room) - var(--floor)); width: var(--w); transform: translate(-50%, -100%); }
+.page .make-title { max-width: 100%; font-size: calc(clamp(2.4rem, 4.1vw, 4.2rem) * var(--fit, 1)); line-height: 1; overflow-wrap: anywhere; }
+.make-title button { position: relative; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; text-wrap: balance; cursor: pointer; }
+.make-title button::after { content: ''; position: absolute; inset: 50% -12px auto; height: max(100%, 46px); transform: translateY(-50%); }
+.make-title button:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+.make-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: .5rem; font-weight: 560; line-height: 1.3; }
+.make-facts span { white-space: nowrap; } .make-facts .num { font-size: 1.75rem; line-height: 1; vertical-align: -.08em; }
+.make-next { display: flex; justify-content: center; margin-top: auto; }
+
+/* The talk floats in the open air. Only what somebody said has a stone behind it. */
+.make-talk { display: flex; flex-direction: column; justify-content: flex-end; gap: .7rem; min-width: 0; min-height: 0; }
+.make-log { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; min-height: 0; }
+.make-line { max-width: 94%; padding: .7rem 1.05rem .8rem; line-height: 1.38; overflow-wrap: anywhere; background: var(--chalk); border-radius: 24px 20px 23px 7px; box-shadow: 0 5px 14px #0a163022; }
+.make-line--you { align-self: flex-end; color: #fff; background: var(--ink); border-radius: 21px 24px 7px 23px; }
+.make-line .textlink { font-weight: 650; }
+.make-moves { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .5rem; padding: 0; list-style: none; font-weight: 600; }
+.make-moves li { display: inline-flex; align-items: center; gap: .35rem; } .make-moves .num { font-size: 1.35rem; line-height: 1; }
+.make-moves .coin { width: 20px; } .make-moves .coin + .coin { margin-left: -9px; }
+.make-ideas { display: flex; flex-wrap: wrap; gap: .45rem; } .make-ideas .chip { text-align: left; }
+.make-say { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .5rem; align-items: end; }
+.make-say textarea { width: 100%; min-height: 56px; max-height: 148px; field-sizing: content; resize: none; padding: .85rem 1.1rem; font: 450 1.12rem/1.35 var(--text); color: var(--ink); background: #fff; border: 2px solid #5b6a8e; border-radius: 26px 21px 27px 22px; box-shadow: 0 5px 14px #0a163022; }
+.make-say textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+.make-say .pebble { min-height: 56px; }
+.make-say p { grid-column: 1 / -1; justify-self: start; padding: .1rem .8rem .2rem; font-size: 1rem; line-height: 1.3; background: #fbfcfdd9; border-radius: 12px; }
+
+/* The parts lie on one tile. The handle of every slider is the stone itself. */
+.make-parts { padding: 1.1rem 1.15rem; min-width: 0; }
+.make-parts .make-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 46px; margin: 0 0 .5rem; }
+.make-parts .make-head > * { margin: 0; } .make-head h2 { outline: none; }
+.make-from { margin-bottom: .4rem; line-height: 1.3; overflow-wrap: anywhere; }
+.make-list { padding: 0; list-style: none; }
+.make-part { display: grid; grid-template: "coin name step lock out" minmax(30px, auto) "coin slide step lock out" 34px / 32px minmax(0, 1fr) auto 44px 44px; align-items: center; column-gap: 0; border-top: 2px solid #0a163012; box-shadow: inset 0 1.5px 0 #ffffffc0; }
+/* Eight parts still have to fit on one screen. */
+@media (min-width: 1140px) { .make-list:has(> :nth-child(6)) .make-part { grid-template-rows: minmax(22px, auto) 25px; } .make-list:has(> :nth-child(6)) .make-slide { --thumb: 40px; --tall: 22px; } }
+.make-part .coins { grid-area: coin; } .make-part .coin { width: 28px; } .make-part .coin + .coin { width: 20px; margin: 9px 0 0 -16px; } .make-part .coins:has(.coin + .coin) .coin { width: 20px; }
+.make-part__name { grid-area: name; align-self: end; padding-left: 9px; font-weight: 650; line-height: 1.12; }
+.make-slide { grid-area: slide; }
+.make-step { grid-area: step; display: flex; align-items: center; }
+.make-lock { grid-area: lock; } .make-out { grid-area: out; }
+.make-tap { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0 0 .12em; border: 0; cursor: pointer; font: 700 1.55rem/1 var(--text); color: var(--ink); background: none; border-radius: var(--pebble-b); }
+.make-tap:hover { background: #10204312; } .make-tap:disabled { opacity: .3; cursor: default; background: none; }
+.make-lock svg { width: 23px; fill: var(--ink); } .make-shackle { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; transform-origin: 16.5px 11px; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1); }
+.make-lock:not([aria-pressed="true"]) { opacity: .62; } .make-lock:not([aria-pressed="true"]) .make-shackle { transform: rotate(28deg); }
+.make-lock[aria-pressed="true"] { background: #1020431c; }
+.make-num { display: flex; align-items: center; height: 38px; padding: 0 7px 0 4px; font-size: 1.4rem; line-height: 1; background: #fff; border-radius: 12px 10px 13px 11px; box-shadow: inset 0 0 0 1.5px #5b6a8e; }
+.make-num:focus-within { box-shadow: inset 0 0 0 3px var(--blue); }
+.make-num input { width: 1.75em; height: 100%; padding: 0; border: 0; outline: none; background: none; font: inherit; color: inherit; text-align: right; }
+.make-num:has(:disabled) { background: none; box-shadow: none; } .make-num input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+
+.make-slide { --thumb: 48px; --tall: 27px; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+.make-slide:active { cursor: grabbing; } .make-slide:disabled { cursor: default; }
+.make-slide::-webkit-slider-runnable-track { height: 9px; border-radius: 5px; background: linear-gradient(90deg, #56689b calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--v)), #c9d2df 0); box-shadow: inset 0 2px 3px #0a163055, 0 1.5px 0 #fff; }
+.make-slide::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: var(--tall); margin-top: calc(4.5px - var(--tall) / 2); background: var(--stone) center / 100% 100% no-repeat; filter: drop-shadow(0 2px 2px #0a163080); transition: scale .2s cubic-bezier(.3, 1.7, .5, 1); }
+.make-slide:active::-webkit-slider-thumb { scale: 1.14; }
+.make-slide::-moz-range-track { height: 9px; border-radius: 5px; background: #c9d2df; box-shadow: inset 0 2px 3px #0a163055; } .make-slide::-moz-range-progress { height: 9px; border-radius: 5px; background: #56689b; }
+.make-slide::-moz-range-thumb { width: var(--thumb); height: var(--tall); border: 0; background: var(--stone) center / 100% 100% no-repeat; }
+.make-slide:disabled::-webkit-slider-runnable-track { background: #d5dce6; box-shadow: none; }
+
+.make-more { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.1rem; padding-top: .6rem; border-top: 2px solid #0a163012; }
+.make .textlink { min-width: 44px; min-height: 44px; margin: 0; padding: 0; } .make .textlink:disabled { opacity: .45; cursor: default; }
+
+/* Choosing an asset: every stone as it will look on the slab. */
+[data-picker] h3 { padding: 1.1rem 0 .3rem; } [data-picker] h3:first-child { padding-top: .2rem; }
+[data-picker] ul { padding: 0; list-style: none; }
+.make-pick { display: grid; grid-template: "stone name add" auto "stone facts facts" auto "stone text text" auto / 112px minmax(0, 1fr) auto; column-gap: .9rem; align-items: center; padding: .55rem 0 .8rem; border-top: 2px solid #0a163012; }
+.make-pick > .stack, .make-pick > .coins { grid-area: stone; } .make-pick > .stack { width: 118%; margin-left: -9%; } .make-pick > .coins { justify-self: center; } .make-pick > .coins .coin { width: 40px; } .make-pick > .coins .coin + .coin { margin-left: -14px; }
+.make-pick h4 { grid-area: name; margin: 0; font-weight: 700; line-height: 1.15; } .make-pick .pebble { grid-area: add; min-height: 44px; padding: .4em 1.1em .5em; }
+.make-pick p { grid-area: text; font-size: 1rem; line-height: 1.32; } .make-pick .make-pick__facts { grid-area: facts; margin-bottom: .15rem; } .make-pick__facts span { margin-right: .5rem; white-space: nowrap; } .make-pick__facts .num { font-size: 1.25rem; line-height: 1; }
+/* The word is small, but the place to tap around it is not. */
+.make-pick .textlink { position: relative; min-width: 0; min-height: 0; } .make-pick .textlink::after { content: ''; position: absolute; inset: -12px -8px; }
+.make-done { position: sticky; bottom: var(--low, 0px); padding: 1.2rem 0 .5rem; background: linear-gradient(#e7ecf200, #e7ecf2 60%); pointer-events: none; } .make-done .pebble { pointer-events: auto; }
+
+.make-past { position: relative; margin-top: 26px; } .make-past .chart { margin: 0; }
+
+/* One screen on a laptop. Both sides scroll inside when they have more to say than there is room. */
+@media (min-width: 1140px) {
+  .make-bench { display: grid; grid-template: minmax(0, 1fr) / var(--left) minmax(0, 1fr) var(--right); height: calc(var(--room) - 26px); padding: 94px 0 20px; }
+  .make-stage, .make-talk, .make-parts { grid-row: 1; } .make-talk { grid-column: 1; } .make-stage { grid-column: 2; padding: 0 14px; } .make-parts { grid-column: 3; align-self: start; display: flex; flex-direction: column; max-height: 100%; padding-right: .45rem; }
+  .make-stage::before { mask-image: linear-gradient(#000 86%, #0000); }
+  .make-head, [data-wait] { padding-right: .7rem; } [data-inside], [data-picker] { min-height: 0; margin: 0 0 -14px -14px; padding: 0 .7rem 14px 14px; overflow-y: auto; } .make-done { bottom: -14px; margin-bottom: -14px; padding-bottom: 22px; }
+  .make-switch { display: none; }
+  .make-log, [data-inside], [data-picker] { scrollbar-width: thin; scrollbar-color: #10204350 #0000; } .make-line { scroll-margin-block: 16px; }
+  .make-log { overflow-y: auto; padding: 14px 4px 10px; margin: 0 -4px; mask-image: linear-gradient(#0000, #000 16px, #000 calc(100% - 10px), #0000); }
+}
+
+/* On smaller screens the hill is a band that stays on top, and the work goes on below it. */
+@media (max-width: 1139.9px) {
+  .make { --shift: 0px; --low: 0px; --next: 56px; --img-h: calc(max(100vw, 900px) * var(--ratio)); --floor: calc(var(--next) + 40px); --w: min(300px, 34svh); }
+  .make-bench { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 22px; }
+  .make-stage { position: sticky; top: 0; z-index: 5; flex: 0 0 100vw; margin-inline: calc(50% - 50vw); padding: 74px 16px 12px; border-radius: 0 0 30px 25px; box-shadow: 0 10px 26px #0a163030; }
+  .make-stage::before { inset: 0; height: auto; border-radius: inherit; }
+  .make-stack { position: static; width: var(--w); aspect-ratio: 100 / 74; margin: .6rem 0 28px; transform: none; }
+  .make-next { align-self: stretch; min-height: var(--next); margin: 0; } .make-switch { display: none; }
+  .page .make-title { font-size: calc(2.7rem * var(--fit, 1)); }
+  .make-talk, .make-parts { flex: 1 1 0; } .make-parts { position: sticky; top: var(--band, 24rem); }
+  .make-say { position: sticky; bottom: calc(var(--low) + 10px); z-index: 2; }
+  .make-part { grid-template: "coin name step step step" minmax(48px, auto) "slide slide slide lock out" 44px / 34px minmax(0, 1fr) 62px 44px 44px; padding-bottom: 6px; }
+  .make-part__name { align-self: center; } .make-num { height: 42px; }
+  .make-pick { grid-template: "stone name add" auto "stone facts facts" auto "text text text" auto / 84px minmax(0, 1fr) auto; column-gap: .7rem; } .make-pick p { margin-top: .2rem; } .make-pick .make-pick__facts { font-size: .94rem; } .make-pick__facts .num { font-size: 1.2rem; } .make-done { background: none; }
+  .make-line { scroll-margin-bottom: calc(var(--low) + 36px); } html { scroll-padding: var(--band, 24rem) 0 76px; }
+}
+@media (max-width: 1139.9px) and (max-aspect-ratio: 3/4) { .make { --img-h: calc(100vw * var(--ratio)); } }
+@media (max-width: 760px) { .make { --low: calc(60px + env(safe-area-inset-bottom)); } }
+
+/* A phone shows one side at a time. */
+@media (max-width: 699.9px) {
+  .make { --next: 46px; --w: min(200px, 25svh); }
+  .make-stage { padding: 62px 16px 12px; } .page .make-title { font-size: calc(1.8rem * var(--fit, 1)); }
+  .make-facts { gap: 0 1.1rem; margin-top: .35rem; font-size: min(1.125rem, 4.7vw); } .make-facts .num { font-size: 1.5em; }
+  .make-next { justify-content: space-between; gap: .5rem; } .make-switch { display: flex; } .make-next .pebble { min-height: 46px; padding: .4em 1.2em .5em; } .make-next .pebble span { display: none; }
+  .make-talk, .make-parts { flex: 0 0 100%; } .make-parts { position: relative; top: 0; } [data-mode="talk"] .make-parts, [data-mode="hand"] .make-talk { display: none; }
+}
+/* No room for a band that stays, for example when a phone lies on its side. */
+@media (max-width: 699.9px) and (max-height: 560px), (min-width: 700px) and (max-width: 1139.9px) and (max-height: 700px) { .make-stage { position: relative; } }
+
+/* ---------------------------------------------------------------- the dialog that finishes a card */
+.make-sheet { width: min(900px, 100vw - 24px); max-width: none; }
+.make-finish, .make-new { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.2rem 2.2rem; align-items: start; margin-top: 1.2rem; }
+.make-proof .card, .make-new > .card { width: 100%; }
+.make-form { display: grid; gap: 1rem; justify-items: start; } .make-form .field { width: 100%; } .make-form .bad:empty { display: none; }
+.make-looks { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; } .make-looks legend { padding: 0; font-weight: 650; }
+.make-looks div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.make-looks label { position: relative; display: block; cursor: pointer; } .make-looks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.make-looks img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; border-radius: 17px 14px 18px 15px; box-shadow: inset 0 0 0 1px #0a163030; }
+.make-looks > label { display: flex; align-items: center; gap: .7rem; width: fit-content; margin-top: .4rem; } .make-looks > label img { width: 56px; }
+.make-looks :checked + img { outline: 4px solid var(--ink); outline-offset: 2px; } .make-looks :focus-visible + img { outline: 4px solid var(--blue); outline-offset: 2px; }
+.make-new { align-items: center; } .make-new__do { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; } .make-new p + .make-new__do { margin-top: 1.1rem; }
+@media (max-width: 760px) {
+  .make-finish, .make-new { grid-template-columns: minmax(0, 1fr); } .make-proof, .make-new > .card { width: min(62vw, 230px); margin-inline: auto; } .make-proof { width: min(46vw, 230px); }
+  .make-looks div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .make-shackle, .make-slide::-webkit-slider-thumb { transition: none; } }
