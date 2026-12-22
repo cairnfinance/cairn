@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["recipe", "basket"]
+members = ["recipe", "basket", "book"]
 
 [workspace.package]
 version = "0.1.0"
