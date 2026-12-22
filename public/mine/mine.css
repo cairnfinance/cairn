@@ -1,0 +1,48 @@
+/* The shelf: one long ledge of stone from edge to edge. What each card is worth is cut into its front. */
+.mine-head { display: grid; gap: .8rem 3rem; align-items: end; }
+.mine-head .lead { margin: 0; } .mine-head .lead p + p { margin-top: .9rem; }
+.mine-head .num { font-size: 1.22em; line-height: 1; }
+.mine-news { display: grid; gap: .7rem; } .mine-news:empty { display: none; }
+.mine-news div { display: flex; align-items: center; gap: 1.1rem; } .mine-news p { line-height: 1.35; } .mine-news .pebble { flex: none; }
+
+/* Every place has three rows: what stands there, the front of the ledge, and what you can do. The picture of the ledge is
+   23px of the top you look down on, 56px of front, then its shadow. Things stand 17px into it. */
+.mine-shelf { --gap: clamp(14px, 1.9vw, 26px); --ledge: url(/mine/ledge.webp); display: grid; grid: auto-flow auto 68px auto / repeat(5, minmax(0, 1fr)); gap: 0 var(--gap); margin: clamp(1.2rem, 3.4vh, 2.2rem) 0 0; padding: 0; list-style: none; isolation: isolate; }
+.mine-shelf li { grid-row: span 3; display: grid; grid-template: subgrid / minmax(0, 1fr); justify-items: center; padding-bottom: 2.2rem; }
+.mine-shelf .card, .mine-room { grid-area: 1 / 1; width: 100%; aspect-ratio: 5 / 7; }
+/* Only the first of a row draws the ledge, for the whole row and past both edges of the screen. */
+.mine-shelf li::before { grid-area: 1 / 1; z-index: -2; align-self: end; justify-self: start; width: 200vw; height: 96px; margin: 0 0 -79px -50vw; background: var(--ledge) 0 0 / 1200px 96px repeat-x; }
+.mine-shelf li::after { content: ''; grid-area: 1 / 1; z-index: -1; align-self: end; width: 104%; height: 22px; margin-bottom: -10px; background: radial-gradient(closest-side, #2b1840a0, #2b184060 60%, #0000); }
+.mine-cut { grid-area: 2 / 1; align-self: center; font-weight: 600; font-size: 1.1rem; line-height: 1; text-shadow: 0 1px 0 #fffa; }
+.mine-cut .num { font-size: 1.8rem; }
+.mine-do { grid-area: 3 / 1; display: grid; place-items: start center; align-content: start; gap: .1rem; padding-top: .3rem; }
+.mine-do p { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.3rem; } .mine-do .textlink { margin: 0; font-weight: 600; }
+
+/* A stone to crack and a stack to make a card from, for an empty shelf and for the next place on it. */
+.mine-way .pebble { white-space: nowrap; }
+.mine-way { grid-area: 1 / 1 / -1; display: grid; grid-template: subgrid / minmax(0, 1fr); justify-items: center; width: 100%; text-decoration: none; }
+.mine-thing { grid-area: 1 / 1; align-self: end; width: 88%; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); } .mine-way:hover .mine-thing { transform: translateY(-4px) rotate(-1.5deg); }
+/* The picture has room around the stone for its shards. This takes that room away. */
+.mine-stone { aspect-ratio: 440 / 450; min-height: 0; } .mine-stone img { display: block; width: 163.6%; height: auto; margin: -27.5% 0 0 -28.6%; pointer-events: none; }
+
+.mine-rest { display: grid; gap: 2.6rem 4rem; margin-top: 1.2rem; }
+.mine-rest:empty { min-height: 60svh; }
+.mine-rest h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); } .mine-rest section > * + * { margin-top: .9rem; } .mine-rest section > p { max-width: 60ch; overflow-wrap: anywhere; }
+.mine-made { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(44%, 170px), 1fr)); gap: 1.4rem 20px; padding: 0; list-style: none; }
+.mine-made .card { width: 100%; } .mine-made p { margin-top: .6rem; line-height: 1.3; }
+
+@media (min-width: 1080px) {
+  .mine-head { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); } .mine-head > :not(.mine-news) { grid-column: 1; } .mine-news { grid-area: 1 / 2 / 3; }
+  .mine-shelf li:nth-child(5n + 1)::before { content: ''; }
+}
+@media (min-width: 760px) and (max-width: 1079.98px) { .mine-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mine-shelf li:nth-child(3n + 1)::before { content: ''; } }
+@media (min-width: 760px) { .mine-rest { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); } }
+/* On a phone the shelf is one card at a time, and a thumb moves along it. */
+@media (max-width: 759.98px) {
+  .mine-shelf { --w: clamp(196px, min(66vw, (100svh - 500px) / 1.4), 290px); grid: auto 68px auto / auto-flow var(--w); margin: .3rem calc(50% - 50vw) 0; padding: 8px calc(50vw - var(--w) / 2) 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
+    background: var(--ledge) 0 calc(var(--w) * 1.4 - 9px) / 1200px 96px repeat-x local; }
+  .mine-head .lead { min-height: 2.9em; } .mine-way .pebble { padding-inline: 1.1em; }
+  .mine-shelf:has(li:first-child > .mine-way) { --w: calc(50vw - 28px); padding-inline: calc((100vw - 2 * var(--w) - var(--gap)) / 2); }
+  .mine-shelf li { scroll-snap-align: center; padding-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mine-thing { transition: none; } }
