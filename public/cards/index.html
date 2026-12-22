@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Crack a stone and meet five cards. Cairn</title>
+  <meta name="description" content="Crack a stone and five cards fall out, or look through all of them. Each card is one basket of assets on Stellar. Every stone is free.">
+  <meta name="theme-color" content="#8fc0ea">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/art/geode/0.webp" as="image">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/card.css">
+  <link rel="stylesheet" href="/pack.css">
+  <link rel="stylesheet" href="/cards/cards.css">
+  <script type="module" src="/cards/cards.js"></script>
+</head>
+<body>
+  <main id="main" tabindex="-1">
+    <section class="cards-stage" data-stage aria-labelledby="stone-title">
+      <h1 id="stone-title">Crack a stone.</h1>
+      <p class="lead" role="status" data-lead>Tap it three times and five cards fall out. Each one is a basket of assets that somebody made. Every stone is free.</p>
+      <p class="cards-made" tabindex="-1" data-made hidden></p>
+      <div class="cards-room" data-room></div>
+      <div class="cards-fan fan" data-fan></div>
+      <div class="cards-next">
+        <button class="pebble" type="button" data-again hidden>Crack another stone</button>
+        <a class="pebble pebble--quiet pebble--small" href="#all">See all cards</a>
+      </div>
+    </section>
+
+    <section class="page cards-all" id="all" aria-labelledby="all-title">
+      <form class="cards-tools" role="search" autocomplete="off" data-tools>
+        <h2 id="all-title" data-title>All cards</h2>
+        <p class="cards-note" data-note hidden></p>
+        <label class="field"><span class="sr">Search by card name, maker or number</span><input type="search" name="q" placeholder="Name, maker or number"></label>
+        <label class="field"><span class="sr">Which cards come first</span><select name="sort">
+          <option value="">Newest</option>
+          <option value="people">Most people</option>
+          <option value="money">Most money</option>
+          <option value="year">Best past year</option>
+          <option value="fall">Smallest fall</option>
+        </select></label>
+        <div class="chips cards-assets" role="group" aria-label="Only cards that hold these assets" data-assets></div>
+        <p class="cards-count" role="status" data-count></p>
+      </form>
+      <ul class="cards" data-list></ul>
+      <div class="cards-none" data-none hidden></div>
+      <p class="cards-more" data-more hidden><button class="pebble pebble--quiet" type="button"></button></p>
+    </section>
+  </main>
+  <noscript><p>Turn on JavaScript to see the cards.</p></noscript>
+</body>
+</html>

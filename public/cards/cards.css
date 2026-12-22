@@ -1,0 +1,64 @@
+/* The stone on its hill, and the wall of all cards below it. */
+/* A phone's browser covers the bottom of the screen with its own bars at first. So on this page the hill ends above them, and the slab with the stone is never hidden. */
+.hill picture { bottom: auto; height: 100svh; }
+.cards-stage { --img-h: max(100svh, 56.25vw); --slab: .228; --ground: calc(100svh - var(--img-h) * var(--slab)); position: relative; height: 100svh; min-height: 540px; padding: 88px clamp(16px, 3.4vw, 48px) 0; text-align: center; }
+.cards-stage h1 { font-size: clamp(3.4rem, min(7.4vw, 13svh), 8rem); line-height: .9; }
+.cards-stage .lead { margin: 1rem auto 0; max-width: 35em; text-wrap: balance; }
+/* The picture of the stone has a fifth of empty space under it, so its box hangs lower than the slab. It is never taller than the room under the words. */
+.cards-room { position: absolute; left: 50%; top: var(--ground); width: min(65svh, 40vw, (var(--ground) - 215px) / .63); transform: translate(-48%, -78.5%); --apart: 76%; --drop: 33%; --half: .54; }
+.cards-room::before { content: ''; position: absolute; inset: 73% 21% 15% 17%; border-radius: 50%; background: radial-gradient(closest-side, #131c38d0, #131c3800); transition: opacity .3s; }
+.is-open .cards-room::before { opacity: 0; }
+.cards-next { position: absolute; inset: calc(var(--ground) + min(7svh, 64px)) 16px auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .7rem 1rem; }
+/* While the cards are on their way there is nothing else to press. */
+.cards-fan[inert] + .cards-next { visibility: hidden; }
+
+.is-open h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cards-made { max-width: 34em; margin: .5rem auto 0; font: 400 clamp(1.6rem, 2.55vw, 2.9rem)/1.08 var(--display); text-wrap: balance; overflow-wrap: anywhere; outline: none; }
+.cards-made.is-long { max-width: 46em; font-size: clamp(1.15rem, 1.6vw, 2.2rem); line-height: 1.15; }
+.cards-fan { --w: min(32svh, 17.4vw, 360px); --gap: 95%; position: absolute; left: 0; right: 0; bottom: calc(100% - var(--ground) + 10px); }
+.cards-fan:empty { display: none; }
+
+/* The mist of base.css and the light behind the bar would only dull the hill while the stone is on the screen. */
+.hill--mist::after { transition: opacity .4s; } body:not(.is-low) .hill--mist::after { opacity: 0; } body:not(.is-moved) .bar--app { background: none; }
+.cards-night { transition: opacity .55s; } body[data-stone="1"] { --sky: #5f92c6; } body[data-stone="1"] .hill .cards-night { opacity: .34; } body[data-stone="2"] .hill .cards-night { opacity: 1; }
+.cards-room .geode__body img { transition: filter .5s; } [data-stone="1"] .cards-room .geode__body img { filter: brightness(.88); } [data-stone="2"] .cards-room .geode__body img { filter: brightness(.55) contrast(1.28) saturate(1.25); }
+
+/* At least a screen tall, so that a link can always reach its top and the search field stays put when only few cards match. */
+.cards-all { min-height: 100svh; padding-top: 40px; scroll-margin-top: 48px; }
+.cards-tools { display: grid; grid-template: 'title find sort' 'note note note' 'assets assets assets' 'count count count' / max-content minmax(0, 1fr) auto; gap: 1.1rem; align-items: center; margin-bottom: 1.1rem; }
+/* A maker's name can be long, so it gets a row of its own. */
+.cards-tools.is-by { grid-template: 'title title title' 'note note note' 'find sort .' 'assets assets assets' 'count count count' / minmax(0, 23rem) auto 1fr; }
+.cards-tools h2 { grid-area: title; overflow-wrap: anywhere; } .cards-tools .field { grid-area: find; justify-self: end; width: min(100%, 23rem); } .cards-tools .field + .field { grid-area: sort; width: auto; }
+.cards-note { grid-area: note; max-width: 74ch; } .cards-count { grid-area: count; }
+.cards-assets { grid-area: assets; min-height: 44px; } .cards-assets .coin + .coin { margin-left: -9px; }
+/* A pressed chip is as dark as the night around it. */
+[data-tone="night"] .cards-assets [aria-pressed="true"] { box-shadow: 0 0 0 2px #eef3fb; }
+.cards-ghost { aspect-ratio: 5 / 7; background: #fbfcfd70; border-radius: 6% / 4.5%; }
+.cards-none { display: grid; justify-items: start; gap: 1.1rem; padding: .6rem 0 4rem; } .cards-more { margin-top: 2.4rem; text-align: center; }
+
+@media (max-aspect-ratio: 3/4) { .cards-stage { --img-h: max(100svh, 177.78vw); --slab: .2; } }
+/* The change of light stays: it is a slow fade, and the letters turn pale with it. */
+@media (prefers-reduced-motion: reduce) { .hill--mist::after, .cards-room::before, .cards-room .geode__body img { transition: none; } }
+@media (max-width: 900px) {
+  .cards-stage .lead { max-width: 24em; }
+  .cards-room { width: min(52svh, 104vw); --apart: 36%; --drop: 11%; --half: .4; }
+  .cards-fan { --w: min(34svh, 42vw); bottom: calc(100% - var(--ground) - 6px); }
+}
+@media (max-width: 760px), (max-height: 540px) {
+  /* The buttons stand on the tabs at the bottom of the screen, and the cards take what is left. With very long names the stage grows instead of cutting a card. */
+  .cards-stage { display: flex; flex-direction: column; height: auto; min-height: max(540px, 100svh); padding: 78px 16px calc(74px + env(safe-area-inset-bottom)); }
+  .cards-stage h1 { font-size: min(13vw, 14svh, 5rem); }
+  .cards-fan { --w: clamp(170px, (100svh - 290px) / 1.4, 70vw); position: relative; bottom: auto; flex: 1 0 auto; align-items: center; margin-inline: -16px; padding-block: 0; }
+  .cards-next { position: relative; inset: auto; margin-top: auto; } .is-open .cards-next a { display: none; }
+  .cards-tools { grid-template: 'title sort' 'note note' 'find find' 'assets assets' 'count count' / max-content minmax(0, 1fr); gap: .8rem; } .cards-tools h2 { font-size: min(2.1rem, 8vw); } .cards-tools .field { width: 100%; } .cards-tools .field + .field { width: min(100%, 11.5rem); }
+  .cards-tools.is-by { grid-template: 'title' 'note' 'find' 'sort' 'assets' 'count' / minmax(0, 1fr); } .cards-tools.is-by .field { width: 100%; }
+  /* One row to swipe, from one edge of the screen to the other. It has a position because the hidden names in it have one, and would stick out of the page. */
+  .cards-assets { --edge: clamp(16px, 3.4vw, 48px); position: relative; flex-wrap: nowrap; margin-inline: calc(-1 * var(--edge)); padding: 6px var(--edge) 10px; overflow-x: auto; scrollbar-width: none; } .cards-assets .chip { flex: none; }
+}
+/* Wide and low, like a small laptop: one line of words leaves more room for the stone. */
+@media (min-width: 1100px) and (max-height: 740px) { .cards-stage .lead { max-width: none; } }
+/* A phone held sideways: the words and the link stand next to the stone. */
+@media (max-height: 540px) and (min-width: 600px) {
+  .cards-room { width: 52svh; } .cards-stage .lead { max-width: min(15em, 36vw); margin-inline: 0; font-size: 1rem; line-height: 1.35; }
+  .cards-stage:not(.is-open) { min-height: 100svh; text-align: left; } .cards-stage:not(.is-open) .cards-next { justify-content: flex-start; margin-top: .8rem; }
+}
