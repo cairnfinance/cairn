@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["recipe", "basket", "book"]
+members = ["recipe", "basket", "book", "one-tap-core", "one-tap", "one-tap-aquarius"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,6 +12,7 @@ publish = false
 soroban-sdk = "28.0.0"
 stellar-tokens = "=0.8.0"
 recipe = { path = "recipe" }
+one-tap-core = { path = "one-tap-core" }
 
 [profile.release]
 # Mainnet charges for code by its shape as well as its bytes. "s" came out cheaper than "z" for all three contracts.

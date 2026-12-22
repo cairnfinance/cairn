@@ -1,0 +1,12 @@
+[package]
+name = "one-tap-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+soroban-sdk.workspace = true
+recipe.workspace = true
