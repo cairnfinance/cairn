@@ -1,0 +1,29 @@
+{
+  "_note": "Copy to deployments.json and fill in. Router addresses were checked live on 22 December 2026: Soroswap's from soroswap/core public/*.contracts.json, Aquarius's from docs.aqua.network. Nothing of ours is deployed on a public network yet. Use oneTapAquarius on mainnet, see README.",
+  "testnet": {
+    "passphrase": "Test SDF Network ; September 2015",
+    "rpc": "https://soroban-testnet.stellar.org",
+    "factory": "C… (basket-factory)",
+    "oneTapAquarius": "C… (one-tap-aquarius)",
+    "aquariusRouter": "CBCFTQSPDBAIZ6R6PJQKSQWKNKWH2QIV3I4J72SHWBIK3ADRRAM5A6GD",
+    "oneTap": "C… (one-tap)",
+    "router": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+    "tokens": {
+      "USDC": "C…",
+      "XLM": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+    }
+  },
+  "mainnet": {
+    "passphrase": "Public Global Stellar Network ; September 2015",
+    "rpc": "https://mainnet.sorobanrpc.com",
+    "factory": "C… (basket-factory)",
+    "oneTapAquarius": "C… (one-tap-aquarius)",
+    "aquariusRouter": "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK",
+    "oneTap": "C… (one-tap)",
+    "router": "CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH",
+    "tokens": {
+      "USDC": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "XLM": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+    }
+  }
+}

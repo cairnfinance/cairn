@@ -1,0 +1,7 @@
+{
+  "name": "cairn-contracts-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": { "local": "node local.mjs" },
+  "dependencies": { "@stellar/stellar-sdk": "17.5.0" }
+}
