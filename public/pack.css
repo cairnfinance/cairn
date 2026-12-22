@@ -1,0 +1,61 @@
+/* The stone that holds five cards, and the hand of cards that comes out of it. */
+.geode { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; color: var(--blue); background: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.geode__body { position: absolute; inset: 0; isolation: isolate; transform-origin: 48% 80%; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+/* Too heavy to float: it rocks on its base when somebody points at it, and gives a little under the finger. */
+.geode:hover .geode__body { transform: rotate(-1.8deg); }
+.geode:active .geode__body { transform: translateY(.8%) scale(1.03, .965); transition-duration: .06s; }
+.geode:focus-visible { outline: none; }
+.geode:focus-visible .geode__body::before { content: ''; position: absolute; inset: 14% 19% 18% 15%; border-radius: 50%; outline: 4px solid; outline-offset: 5px; }
+[data-tone="night"] .geode { color: #a9c4ff; }
+
+.geode img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+/* The pictures of earlier cracks stay underneath, so nothing blinks while the next one is drawn. */
+.geode img:nth-child(1), .geode:not([data-state="0"]) img:nth-child(2), .geode:is([data-state="2"], [data-state="3"]) img:nth-child(3) { opacity: 1; }
+.geode.is-open { pointer-events: none; }
+.geode.is-open img:nth-child(-n + 3) { opacity: 0; }
+/* The halves are thrown up, come down and stay. How far apart, how low and how big is up to the page. */
+.geode img:nth-child(4) { --side: -1; } .geode img:nth-child(5) { --side: 1; }
+.geode.is-open img:nth-child(n + 4) { opacity: 1; transform: translate(calc(var(--apart, 64%) * var(--side)), var(--drop, 7%)) rotate(calc(13deg * var(--side))) scale(var(--half, 1)); animation: thrown .8s; }
+@keyframes thrown {
+  from { transform: translate(calc(-17% * var(--side)), 0) rotate(calc(-9deg * var(--side))); animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  46% { transform: translate(calc(var(--apart, 64%) * .66 * var(--side)), -19%) rotate(calc(-4deg * var(--side))) scale(calc((1 + var(--half, 1)) / 2)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  76% { transform: translate(calc(var(--apart, 64%) * .95 * var(--side)), var(--drop, 7%)) rotate(calc(22deg * var(--side))) scale(var(--half, 1)); animation-timing-function: ease-out; }
+  87% { transform: translate(calc(var(--apart, 64%) * .99 * var(--side)), calc(var(--drop, 7%) - 3%)) rotate(calc(11deg * var(--side))) scale(var(--half, 1)); animation-timing-function: ease-in; }
+}
+
+/* Light: a glow and rays behind the stone, and what shines out of the cracks in front of it. It grows with every tap. */
+.geode__light { --ray: #fff3c4d8; position: absolute; inset: -70%; opacity: 0; transform: scale(.35); pointer-events: none; transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .3, 1); }
+.geode__light::before, .geode__light::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+.geode__light::before { background: radial-gradient(closest-side, #fff7dc 0, #ffe3a0c0 24%, #ffd98a50 52%, #ffd98a00); }
+.geode__light::after {
+  background: conic-gradient(#0000 4deg, var(--ray) 9deg 11deg, #0000 17deg 31deg, var(--ray) 35deg, #0000 40deg 58deg, var(--ray) 66deg 70deg, #0000 78deg 95deg, var(--ray) 99deg, #0000 104deg 121deg, var(--ray) 128deg 131deg, #0000 139deg 160deg, var(--ray) 165deg,
+    #0000 171deg 188deg, var(--ray) 196deg 199deg, #0000 207deg 226deg, var(--ray) 231deg, #0000 236deg 252deg, var(--ray) 260deg 264deg, #0000 272deg 291deg, var(--ray) 296deg, #0000 301deg 318deg, var(--ray) 326deg 329deg, #0000 337deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, #0000); mask: radial-gradient(closest-side, #000 20%, #0000); opacity: 0; transition: opacity .4s;
+}
+.geode__body::after { content: ''; position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 48% 42%, #fffaf0, #ffe6a8d0 13%, #ffc76a50 27%, #ffc76a00 42%); mix-blend-mode: screen; transition: opacity .35s; }
+.geode[data-state="1"] .geode__light { opacity: .5; transform: scale(.46); } .geode[data-state="1"] .geode__body::after { opacity: .3; }
+.geode[data-state="2"] .geode__light { opacity: .95; transform: scale(.66); } .geode[data-state="2"] .geode__light::after { opacity: .75; } .geode[data-state="2"] .geode__body::after { opacity: .5; }
+.geode[data-state="3"] .geode__light { opacity: 1; transform: scale(1.15); transition: opacity .2s, transform .28s cubic-bezier(.5, 0, .9, .5); } .geode[data-state="3"] .geode__light::after, .geode[data-state="3"] .geode__body::after { opacity: 1; transition-duration: .22s; }
+.geode.is-open .geode__light { opacity: 0; transform: scale(1.9) rotate(12deg); transition: opacity .8s .08s, transform .9s cubic-bezier(.1, .7, .3, 1); } .geode.is-open .geode__body::after { opacity: 0; transition-duration: .5s; }
+/* After the second tap something wants to get out. */
+.geode[data-state="2"] .geode__light::before { animation: breathe .8s ease-in-out infinite alternate; }
+.geode[data-state="2"] .geode__body { animation: tremble .13s linear infinite; } .geode[data-state="3"]:not(.is-open) .geode__body { animation: tremble .07s linear infinite; }
+@keyframes breathe { to { opacity: .55; transform: scale(.88); } }
+@keyframes tremble { 25% { transform: translateX(.35%) rotate(.35deg); } 75% { transform: translateX(-.35%) rotate(-.35deg); } }
+
+.geode__bit { position: absolute; border-radius: 34% 60% 42% 55%; box-shadow: inset 0 -1px 2px #0a163050; pointer-events: none; }
+.geode__dust { position: absolute; left: 36%; top: 74%; width: 24%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, #f6f1e6e0, #f6f1e600); pointer-events: none; }
+
+/* `--w` is the width of a card and `--gap` the step to the next one, as a part of that width. */
+.fan { --w: 200px; position: relative; display: flex; justify-content: center; height: calc(var(--w) * 1.4); }
+.fan > * { --i: 0; --x: calc(var(--i) * (var(--gap, 82%) + 8%)); position: absolute; width: var(--w); transform: translate(var(--x), calc(var(--i) * var(--i) * 3.2%)) rotate(calc(var(--i) * 4.6deg)); transition: transform .4s cubic-bezier(.25, 1.2, .4, 1); }
+.fan > :hover, .fan > :focus-within { z-index: 5; transform: translate(var(--x), -6%) scale(1.07); }
+.fan .card { width: 100%; }
+.fan .card__body { transition: transform .42s cubic-bezier(.45, 0, .4, 1); }
+@media (max-width: 900px) {
+  /* Five cards side by side are too small to read here, so the hand becomes a row to swipe. While it is dealt, nothing may cut off the cards in the air. */
+  .fan { justify-content: flex-start; gap: 14px; height: auto; padding: 58px calc(50% - var(--w) / 2) 40px; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .fan[inert] { justify-content: center; padding-inline: 0; overflow: visible; }
+  .fan > *, .fan > :hover, .fan > :focus-within { position: relative; flex: none; scroll-snap-align: center; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .geode *, .geode *::before, .geode *::after, .fan > *, .fan .card__body { transition: none !important; animation: none !important; } }
