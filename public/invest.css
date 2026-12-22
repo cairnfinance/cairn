@@ -1,0 +1,53 @@
+/* Putting money in a card, and the dialogs that give it back. See invest.js. */
+.invest { container-type: inline-size; }
+.invest fieldset, .invest-live, div.invest { display: grid; gap: 1.1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sheet .invest { margin-top: 1.1rem; }
+.invest p { line-height: 1.4; } .invest [role="status"], .invest-buys > p, .invest-foot { font-size: 1rem; color: var(--ink-soft); } .invest .bad { color: #a3221a; }
+.invest-mine { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 46px; margin-top: .6rem; } .invest-mine:empty { display: none; }
+
+/* The amount is the biggest thing here, and the stones next to it grow with what they stand for. */
+.invest-amount { display: flex; flex-wrap: wrap; align-items: end; gap: .7rem .8rem; }
+.invest-amount .field { flex: 1 1 7.4rem; position: relative; } @container (min-width: 480px) { .invest-amount .field { max-width: 15rem; } }
+.invest-amount .field::after { content: '$'; position: absolute; left: .72em; bottom: 14px; font: 400 1.9rem/32px var(--display); pointer-events: none; }
+.invest-amount input { height: 60px; padding: 0 .5em 0 1.52em; font: 400 1.9rem/1 var(--display); }
+.invest-amount > p { flex-basis: 100%; }
+.invest-picks { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; }
+.invest-picks .chip { justify-content: center; min-width: 54px; padding-inline: .7rem; font: 400 1.05rem/1 var(--display); background: linear-gradient(#fff, #d9e0ea); border-radius: var(--pebble-a); box-shadow: 0 4px 10px #0a163030, inset 0 2px 3px #fff, inset 0 -4px 7px #0a16301c; }
+.invest-picks .chip:nth-child(2) { min-width: 66px; min-height: 52px; font-size: 1.18rem; border-radius: var(--pebble-b); }
+.invest-picks .chip:nth-child(3) { min-width: 82px; min-height: 60px; font-size: 1.32rem; border-radius: var(--pebble-c); }
+.invest-picks .chip[aria-pressed="true"] { background: linear-gradient(#34497f, var(--ink) 58%); box-shadow: 0 5px 12px #0a163045, inset 0 2px 3px #ffffff45, inset 0 -4px 8px #0004; }
+.invest-picks .chip:disabled { cursor: default; }
+
+@container (min-width: 380px) { .sheet .invest-picks .chip { min-width: 108px; } .sheet .invest-picks .chip:nth-child(2) { min-width: 116px; } .sheet .invest-picks .chip:nth-child(3) { min-width: 126px; } }
+
+/* The same rows as on the slab of a card, with the amount in place of the percentage. */
+.invest-buys h3 { margin-bottom: .2rem; font-size: 1.2rem; } .invest-buys > p { margin-top: .5rem; }
+.invest-parts { display: grid; padding: 0; list-style: none; font: 600 1.18rem/1.1 var(--narrow); }
+.invest-parts li { display: flex; align-items: center; gap: .5rem; min-height: 2.1rem; }
+.invest-parts .coin { width: 25px; } .invest-parts .coin + .coin { margin-left: -10px; }
+.invest-parts b { font-weight: 900; font-size: 1.3rem; } .invest-parts b:last-child { margin-left: auto; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.invest-parts span { min-width: 0; color: var(--ink-soft); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* A column is never wider than the box, so the amounts stay inside it. */
+.invest fieldset, .invest-live, div.invest, .invest-parts { grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 460px) { .invest-parts--many { grid-template-columns: 1fr 1fr; column-gap: 1.4rem; } .invest-parts--many span { display: none; } }
+
+.invest .pebble:not([type]) { justify-self: start; min-width: 13rem; min-height: 60px; font-size: 1.35rem; }
+
+/* What happens now takes the place of the small print, so nothing below it moves. */
+.invest-foot { display: grid; min-height: 2.8rem; } .invest-foot > * { grid-area: 1 / 1; }
+.invest-foot:has(.invest-say:not(:empty)) > :not(.invest-say) { visibility: hidden; }
+
+.invest-done { display: grid; justify-items: center; gap: .9rem; text-align: center; scroll-margin: 90px 0 100px; }
+.invest-done .card { width: min(190px, 62%); } .invest-done h2 { max-width: 18ch; overflow-wrap: anywhere; outline: none; } .invest-done > p { margin: 0; max-width: 42ch; text-wrap: balance; }
+.invest-next { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.invest h2 { outline: none; } .invest-link { display: inline-block; padding: .5rem 0; font-size: 1rem; }
+.invest-done .card__foil { opacity: calc(.62 + var(--lift) * .1); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-fresh .stone { animation: drop .5s cubic-bezier(.3, 1.2, .5, 1) backwards; }
+  .is-fresh .card__foil { animation: invest-light .5s var(--late) backwards; }
+  .is-fresh .card__face::before { content: ''; position: absolute; inset: 0 -60%; z-index: 1; background: linear-gradient(105deg, #fff0 40%, #ffffffc8 50%, #fff0 60%); animation: invest-glint .7s var(--late) cubic-bezier(.45, 0, .4, 1) both; }
+}
+/* On a wide screen the big card of the page stands right next to this and starts to shine itself, so it is not drawn twice. */
+@media (min-width: 761px) { .invest-done { justify-items: start; text-align: left; } .invest-done .card { display: none; } .invest-done h2 { max-width: none; } .invest-next { justify-content: start; } }
+@keyframes invest-light { from { opacity: 0; } }
+@keyframes invest-glint { from { transform: translateX(-56%); } to { transform: translateX(56%); } }
