@@ -1,0 +1,83 @@
+/* The page of one card is that card made big: its scene all around, and under it the slab with the percentages cut in. */
+.one { --one-card: max(240px, min(430px, 34vw, (100svh - 150px) * 5 / 7)); --one-gap: clamp(28px, 4.8vw, 68px); min-height: 100svh; }
+
+/* Every scene has a colour for the bar and a shade. The shade goes over the scene where words are: at night nothing there gets lighter
+   than it (multiply), by day nothing gets darker (screen). So the letters keep a contrast of 4.5, whatever is in the picture. */
+[data-place] { --none: #000; --blend: screen; }
+/* The night scenes, the same ones as in card.js. They are dark from the first moment, before any script has run. */
+:is([data-place="xlm"], [data-place="xaum"], [data-place="btc"], [data-place^="pool-xlm"]) { --none: #fff; --blend: multiply; color: #eef3fb; }
+[data-place="xlm"] { --sky: #4c498d; --shade: #46429a; --scene: url(/art/cards/xlm.webp); }
+[data-place="usdc"] { --sky: #6db4e0; --shade: #bfe3f2; --scene: url(/art/cards/usdc.webp); }
+[data-place="eurc"] { --sky: #a9b8bd; --shade: #ccd6d8; --scene: url(/art/cards/eurc.webp); }
+[data-place="ustry"] { --sky: #c3d4e4; --shade: #dcdccb; --scene: url(/art/cards/ustry.webp); }
+[data-place="cetes"] { --sky: #e58fb0; --shade: #f3c4c6; --scene: url(/art/cards/cetes.webp); }
+[data-place="tesouro"] { --sky: #cfd0a0; --shade: #d5dcae; --scene: url(/art/cards/tesouro.webp); }
+[data-place="xaum"] { --sky: #4a241f; --shade: #6c4336; --scene: url(/art/cards/xaum.webp); }
+[data-place="btc"] { --sky: #51022c; --shade: #8a2c40; --scene: url(/art/cards/btc.webp); }
+[data-place="aqua"] { --sky: #86b083; --shade: #bfdcb0; --scene: url(/art/cards/aqua.webp); }
+[data-place="pool-xlm-usdc"] { --sky: #245a7b; --shade: #28506e; --scene: url(/art/cards/pool-xlm-usdc.webp); }
+[data-place="pool-xlm-aqua"] { --sky: #10656f; --shade: #1a5560; --scene: url(/art/cards/pool-xlm-aqua.webp); }
+[data-place="pool-usdc-eurc"] { --sky: #a9c0ce; --shade: #c8d5dc; --scene: url(/art/cards/pool-usdc-eurc.webp); }
+
+.one-place { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; overflow: hidden; background: var(--shade, var(--mist)); }
+.one-place::before { content: ''; position: absolute; inset: -30px; background: var(--scene) 50% 38% / cover; filter: blur(9px); opacity: 0; transition: opacity .5s; }
+.one-place.is-here::before { opacity: 1; }
+/* The first shade lies on the ground, for the footer. The second belongs to the words above and scrolls with them. */
+.one-place::after { content: ''; position: absolute; inset: 52% 0 0; background: linear-gradient(var(--none), var(--shade) 54%); mix-blend-mode: var(--blend); }
+.one-top::before { content: ''; position: absolute; z-index: -1; inset: -108px calc(50% - 50vw) calc(-46px - 3vw); background: linear-gradient(90deg, var(--none) 24%, var(--shade) 48%); mix-blend-mode: var(--blend); }
+/* Without the slab nothing hides where the second shade ends, so then it goes down to the end of the window. */
+.one:has(.one-slab[hidden]) .one-top::before { position: fixed; inset: 0; }
+
+.one-top { position: relative; display: grid; grid-template-columns: var(--one-card) minmax(0, 1fr); gap: var(--one-gap); }
+.one-card { position: sticky; top: 100px; align-self: start; aspect-ratio: 5 / 7; border-radius: 6.4% 5.6% 6.8% 5.9% / 4.6% 4% 4.9% 4.2%; view-transition-name: card; }
+.one-card:empty { background: linear-gradient(#fbfcfd80, #e6ebf180); }
+.one-card .card { width: 100%; }
+.one-wait { animation: one-late .2s .7s backwards; }
+@keyframes one-late { from { opacity: 0; } }
+
+.page .one-words h1 { font-size: calc(clamp(2.7rem, 5.4vw, 4.7rem) * var(--fit)); overflow-wrap: anywhere; }
+.one-by { margin-top: .35rem; font-size: 1.2rem; }
+.one-invest { min-height: 14rem; margin-top: .9rem; scroll-margin-top: 96px; }
+.one-past { max-width: 62ch; margin-top: 1.3rem; }
+.one-past .num { font-size: 1.45em; line-height: 1; }
+.one-do { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
+
+/* The slab. It lies in front of the scene from one side of the window to the other, a little higher in the middle, like on the card. */
+.one-slab {
+  position: relative; margin: 44px calc(50% - 50vw) 0; padding: clamp(2.8rem, 5.4vw, 4.8rem) calc(50vw - 50%) clamp(2.8rem, 5vw, 4.4rem); color: var(--ink); --ink-soft: #46557a;
+  background: linear-gradient(#fff, #f3f6f9 110px, #dfe5ec); border-radius: 48% 52% 38px 32px / 2.4vw 2vw 38px 32px; box-shadow: 0 -5px 0 #ffffffa0, 0 -14px 30px #0a163040, 0 14px 30px #0a163033, inset 0 12px 18px #fff;
+}
+.one-slab h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+.one-row { display: grid; grid-template-columns: var(--one-card) minmax(0, 1fr); gap: 1.4rem var(--one-gap); margin-bottom: clamp(3rem, 6vw, 5rem); }
+.one-side { position: sticky; top: 110px; align-self: start; display: grid; gap: .9rem; }
+.one-parts { padding: 0; list-style: none; }
+.one-parts li + li { border-top: 2px solid #0a163014; box-shadow: inset 0 2px 0 #fff; }
+.one-part { --stone: 132px; display: grid; grid-template-columns: var(--stone) minmax(0, 1fr) auto; gap: .15rem 1.5rem; align-items: center; width: 100%; padding: 1.05rem 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.one-stone { grid-row: span 2; position: relative; display: grid; place-items: center; transition: transform .35s cubic-bezier(.3, 1.7, .5, 1); }
+.one-stone img { grid-area: 1 / 1; width: calc(100% * var(--big)); filter: drop-shadow(0 6px 5px #0a163050); }
+.one-stone .coins { grid-area: 1 / 1; z-index: 1; } .one-stone .coin { width: calc(var(--stone) * .34 * var(--big)); } .one-stone .coin + .coin { margin-left: calc(var(--stone) * -.1 * var(--big)); }
+.one-part:hover .one-stone { transform: translateY(-4px) rotate(-3deg); }
+.one-name { align-self: end; font-size: 1.2rem; line-height: 1.15; color: var(--ink-soft); } .one-name b { margin-right: .3rem; font: 900 1.75rem/1 var(--narrow); color: var(--ink); }
+.one-share { grid-row: span 2; font: 900 3.5rem/1 var(--narrow); font-variant-numeric: tabular-nums; text-shadow: 0 2px 0 #fff; }
+.one-good { align-self: start; line-height: 1.4; } .one-good span { color: var(--ink-soft); }
+.one-chart { margin-top: 1.2rem; }
+.one-slab :focus-visible { outline-color: var(--blue); }
+.one :is(a, button, input, summary) { scroll-margin: 96px 0 110px; }     /* what has the focus never hides behind the bar or the tabs */
+
+.one-jump { display: none; }
+
+/* The visitor has just bought the card: one good moment of light, and from then on it shines. */
+.one-lit .card__glare { --light: linear-gradient(112deg, #fff0 38%, #ffffffe6 50%, #fff0 62%); animation: one-light .95s cubic-bezier(.4, 0, .3, 1); }
+@keyframes one-light { from { opacity: 1; mix-blend-mode: normal; background: var(--light) 140% 0 / 320% 100% no-repeat; } to { opacity: 1; mix-blend-mode: normal; background: var(--light) -40% 0 / 320% 100% no-repeat; } }
+
+@media (max-width: 1000px) { .one-row { grid-template-columns: minmax(0, 1fr); } .one-side { position: static; max-width: 60ch; } }
+@media (max-width: 760px) {
+  .one { --one-card: min(72vw, 300px); }
+  .one-top { display: block; } .one-card { position: relative; top: 0; width: var(--one-card); margin: 0 auto 1.5rem; }
+  .one-top::before { top: -84px; background: linear-gradient(var(--none) calc(84px + var(--one-card) * .8), var(--shade) calc(84px + var(--one-card) * 1.4)); }
+  .one-top:has(.lead) .one-card:empty { display: none; } .one-top:has(.lead)::before { background: var(--shade); }
+  .one-place::after { inset: 38% 0 0; background: linear-gradient(var(--none), var(--shade) 28%); }
+  .one-part { --stone: 88px; gap: .3rem 1rem; } .one-stone { align-self: start; } .one-name b { display: block; } .one-share { grid-row: auto; font-size: 2.6rem; } .one-good { grid-column: 2 / -1; }
+  .one-jump { display: inline-flex; position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 19; translate: -50%; }
+}
+@media (prefers-reduced-motion: reduce) { .one-place::before, .one-stone { transition: none; } .one-lit .card__glare, .one-wait { animation: none; } }

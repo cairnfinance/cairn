@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A card on Cairn</title>
+  <meta name="description" content="What is inside this card, how it would have done with real prices, and the place to put play money in it.">
+  <meta name="theme-color" content="#8fc0ea">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#main" blocking="render">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/card.css">
+  <link rel="stylesheet" href="/invest.css">
+  <link rel="stylesheet" href="/chart.css">
+  <link rel="stylesheet" href="/asset.css">
+  <link rel="stylesheet" href="/card/card.css">
+  <script type="module" src="/card/card.js"></script>
+</head>
+<body>
+  <div class="one-place" aria-hidden="true"></div>
+  <main class="page one" id="main" tabindex="-1">
+    <div class="one-top">
+      <div class="one-card"></div>
+      <script>
+        // Somebody who clicked a card brings a copy of it along. It stands here before anything has loaded, so the card can travel.
+        try {
+          const copy = sessionStorage.getItem('cairn.carry'), no = new URLSearchParams(location.search).get('no');
+          if (copy?.includes(` href="/card/?no=${no}"`)) {
+            const box = document.querySelector('.one-card');
+            box.innerHTML = copy.replace('loading="lazy" decoding="async"', 'decoding="sync"');
+            const card = box.firstElementChild;
+            card.removeAttribute('href'); card.classList.remove('is-held');
+            for (const lean of ['view-transition-name', '--rx', '--ry', '--gx', '--gy', '--lift']) card.style.removeProperty(lean);
+            document.body.dataset.place = /([\w-]+)\.webp/.exec(card.querySelector('.card__scene').src)[1];
+            document.querySelector('.one-place').classList.add('is-here');
+          }
+        } catch { /* private window */ }
+      </script>
+      <div class="one-words"><p class="busy one-wait" role="status">Opening the card.</p></div>
+    </div>
+    <section class="one-slab" aria-label="More about this card" hidden>
+      <div class="one-row">
+        <div class="one-side"><h2>What is inside</h2><p data-freeze></p><p class="soft">Open one to see what can go wrong with it.</p></div>
+        <ul class="one-parts"></ul>
+      </div>
+      <h2>How it would have done</h2>
+      <div class="one-chart chart"></div>
+    </section>
+    <a class="pebble pebble--small one-jump" href="#invest" hidden>Put money in</a>
+  </main>
+  <noscript><p>Turn on JavaScript to see this card.</p></noscript>
+</body>
+</html>
