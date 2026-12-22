@@ -1,0 +1,26 @@
+/* See chart.js. The line is cut into the limestone like the numbers on a card: dark, with a light lower edge. */
+.chart { min-height: 33rem; }
+.chart-say { font: 400 clamp(1.45rem, 2.1vw, 1.85rem)/1.1 var(--display); text-wrap: balance; }
+.chart-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .9rem 1.6rem; margin-bottom: 1rem; }
+.chart-spans { gap: .4rem; } .chart-spans .chip { padding-inline: .85rem; }
+.chart-day { display: flex; align-items: baseline; gap: .55rem; min-height: 2rem; line-height: 1.2; white-space: nowrap; }
+.chart-day .num { font-size: 1.6rem; line-height: 1; } .chart-day span { font: 650 1.2rem/1 var(--narrow); overflow: hidden; text-overflow: ellipsis; padding-block: .15em; }
+.chart-plot { position: relative; height: clamp(210px, 32vw, 280px); }
+.chart-plot svg { display: block; width: 100%; height: 100%; }
+.chart-plot text { font: 650 1.05rem var(--narrow); font-variant-numeric: tabular-nums; fill: var(--ink-soft); }
+.chart-plot path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chart-grid { stroke: var(--slate); stroke-width: 1; } .chart-grid.is-start { stroke: #7280a2; stroke-width: 1.5; }
+.chart-line { stroke: var(--ink); stroke-width: 2.6; filter: drop-shadow(0 1.6px 0 #fff); } .chart-line.is-worst { stroke: var(--blue); stroke-width: 3.2; }
+.chart-end { fill: var(--blue); stroke: #f3f6f9; stroke-width: 2; }
+.chart-event { fill: var(--ink-soft); stroke: #edf1f5; stroke-width: 2; }
+.chart-now path { stroke: var(--ink-soft); stroke-width: 1.5; } .chart-now ellipse { fill: var(--ink); stroke: #f3f6f9; stroke-width: 2.5; }
+/* A real slider lies over the line, so fingers, arrow keys and screen readers all work. Only its looks are gone. */
+.chart-plot input { position: absolute; left: 42px; top: 0; width: calc(100% - 54px); height: 100%; margin: 0; appearance: none; background: none; cursor: crosshair; touch-action: pan-y; }
+.chart-plot input::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
+.chart-plot input::-moz-range-thumb { width: 1px; height: 1px; border: 0; background: none; } .chart-plot input::-moz-range-track { background: none; }
+.chart-fall { margin: .5rem 0 .4rem; } .chart-fall i { display: inline-block; width: 1.5rem; height: 5px; margin-right: .55rem; vertical-align: .22em; background: var(--blue); border-radius: 3px; }
+.chart details { font-size: 1rem; line-height: 1.45; } .chart summary { width: fit-content; padding: .7rem 0; font-weight: 600; cursor: pointer; }
+.chart details p { max-width: 68ch; margin-bottom: .7rem; overflow-wrap: anywhere; }
+.chart.is-empty > :not(.chart-top), .is-empty .chart-spans { visibility: hidden; }
+/* The chart lies on pale stone, also on pages where it is night. */
+.chart :focus-visible { outline-color: var(--blue); }
