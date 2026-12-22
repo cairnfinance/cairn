@@ -1,0 +1,65 @@
+{
+  "asOf": "2026-12-22T15:50:15.000Z",
+  "days": 6.99,
+  "prices": "USDC counts as one dollar. The other prices are the ones inside these pools.",
+  "yearlyFormula": "feesToHoldersUsd / averageMoneyUsd * 365 / days * 100. Swap fees only: no reward tokens, and no allowance for the two prices drifting apart.",
+  "pools": [
+    {
+      "id": "xlm-usdc",
+      "assets": [
+        "XLM",
+        "USDC"
+      ],
+      "venue": "Aquarius",
+      "pool": "CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE",
+      "share": "CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ",
+      "feePct": 0.1,
+      "feeToHoldersPct": 0.05,
+      "moneyUsd": 1600163,
+      "averageMoneyUsd": 1637502,
+      "volumeUsd": 1030402,
+      "feesUsd": 1030.4,
+      "feesToHoldersUsd": 515.2,
+      "yearlyPct": 1.64,
+      "source": "https://stellar.expert/explorer/public/contract/CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE"
+    },
+    {
+      "id": "eurc-usdc",
+      "assets": [
+        "EURC",
+        "USDC"
+      ],
+      "venue": "Soroswap",
+      "pool": "CC7CDFY2VGDODJ7WPO3JIK2MXLOAXL4LRQCC43UJDBAIJ4SVFO3HNPOC",
+      "share": "CC7CDFY2VGDODJ7WPO3JIK2MXLOAXL4LRQCC43UJDBAIJ4SVFO3HNPOC",
+      "feePct": 0.3,
+      "feeToHoldersPct": 0.25,
+      "moneyUsd": 15892,
+      "averageMoneyUsd": 504735,
+      "volumeUsd": 1841,
+      "feesUsd": 5.52,
+      "feesToHoldersUsd": 4.6,
+      "yearlyPct": 0.05,
+      "source": "https://stellar.expert/explorer/public/contract/CC7CDFY2VGDODJ7WPO3JIK2MXLOAXL4LRQCC43UJDBAIJ4SVFO3HNPOC"
+    },
+    {
+      "id": "aqua-xlm",
+      "assets": [
+        "AQUA",
+        "XLM"
+      ],
+      "venue": "Aquarius",
+      "pool": "CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV",
+      "share": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+      "feePct": 0.3,
+      "feeToHoldersPct": 0.15,
+      "moneyUsd": 863464,
+      "averageMoneyUsd": 859829,
+      "volumeUsd": 18096,
+      "feesUsd": 54.29,
+      "feesToHoldersUsd": 27.14,
+      "yearlyPct": 0.16,
+      "source": "https://stellar.expert/explorer/public/contract/CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV"
+    }
+  ]
+}

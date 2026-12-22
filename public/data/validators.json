@@ -1,0 +1,398 @@
+{
+  "asOf": "2026-12-22T15:54:09.956Z",
+  "source": "https://radar.withobsrvr.com/api/v1",
+  "orgs": [
+    {
+      "id": "blockdaemon",
+      "name": "Blockdaemon Inc.",
+      "url": "https://blockdaemon.com",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 105,
+      "keys": [
+        "GAAV2GCVFLNN522ORUYFV33E76VPC22E72S75AQ6MBR5V45Z5DWVPWEU",
+        "GAVXB7SBJRYHSG6KSQHY74N7JAFRL4PFVZCNWW2ARI6ZEKNBJSMSKW7C",
+        "GAYXZ4PZ7P6QOX7EBHPIZXNWY4KCOBYWJCA4WKWRKC7XIUS3UJPT6EZ4"
+      ]
+    },
+    {
+      "id": "lobstr",
+      "name": "LOBSTR",
+      "url": "https://lobstr.co",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 105,
+      "keys": [
+        "GCFONE23AB7Y6C5YZOMKUKGETPIAJA4QOYLS5VNS4JHBGKRZCPYHDLW7",
+        "GCB2VSADESRV2DDTIVTFLBDI562K6KE3KMKILBHUHUWFXCUBHGQDI7VL",
+        "GA5STBMV6QDXFDGD62MEHLLHZTPDI77U3PFOD2SELU5RJDHQWBR5NNK7"
+      ]
+    },
+    {
+      "id": "publicnode",
+      "name": "Public Node",
+      "url": "https://publicnode.org",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 105,
+      "keys": [
+        "GBLJNN3AVZZPG2FYAYTYQKECNWTQYYUUY2KVFN2OUKZKBULXIXBZ4FCT",
+        "GCIXVKNFPKWVMKJKVK2V4NK7D4TC6W3BUMXSIJ365QUAXWBRPPJXIR2Z",
+        "GCVJ4Z6TI6Z2SOGENSPXDQ2U4RKH3CNQKYUHNSSPYFPNWTLGS6EBH7I2"
+      ]
+    },
+    {
+      "id": "stellar",
+      "name": "Stellar Development Foundation",
+      "url": "https://www.stellar.org",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 105,
+      "keys": [
+        "GABMKJM6I25XI4K7U6XWMULOUQIQ27BCTMLS6BYYSOWKTBUXVRJSXHYQ",
+        "GCGB2S2KGYARPVIA37HYZXVRM2YZUEXA6S33ZU5BUDC6THSB62LZSTYH",
+        "GCM6QMP3DLRPTAZW2UZPCPX2LF3SXWXKPMP3GKFZBDSF3QZGV2G5QSTK"
+      ]
+    },
+    {
+      "id": "creit",
+      "name": "Creit Technologies LLP",
+      "url": "https://creit.tech",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 102,
+      "keys": [
+        "GBPLJDBFZO2H7QQH7YFCH3HFT6EMC42Z2DNJ2QFROCKETAPY54V4DCZD",
+        "GDDANSYOYSY5EPSFHBRPCLX6XMHPPLIMHVIDXG6IPQLVVLRI2BN4HMH3",
+        "GBF7QOLFPTHUEDUPTT4ZTULDTA3QXDIO75JHKJN2IYD7YGQLYUTR75BT"
+      ]
+    },
+    {
+      "id": "franklintempleton",
+      "name": "Franklin Templeton",
+      "url": "https://www.franklintempleton.com/",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 102,
+      "keys": [
+        "GA7DV63PBUUWNUFAF4GAZVXU2OZMYRATDLKTC7VTCG7AU4XUPN5VRX4A",
+        "GARYGQ5F2IJEBCZJCBNPWNWVDOFK7IBOHLJKKSG2TMHDQKEEC6P4PE4V",
+        "GCMSM2VFZGRPTZKPH5OABHGH4F3AVS6XTNJXDGCZ3MKCOSUBH3FL6DOB"
+      ]
+    },
+    {
+      "id": "withobsrvr",
+      "name": "OBSRVR",
+      "url": "https://withobsrvr.com",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 96,
+      "keys": [
+        "GDRCZ4IPJR7V3HK4GR45CRTE72SDAOZUF2TDBQ5E5IGWC4KM5TSKU2LS",
+        "GA2PU4UGMLSFUXGZATHPTDXXX7FOHBAQC57RSJCQUN72WFKTD6CEPQSF",
+        "GACM6GIRMLXBBZIYJXBDTAEYZ2GJP3JJP5G5K4WDPBS6QFHPJNK6S2FB"
+      ]
+    },
+    {
+      "id": "moneygram",
+      "name": "MoneyGram",
+      "url": "https://www.moneygram.com",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 58,
+      "keys": [
+        "GAVEOQE4O53I7OLY43HIUVKLLMALHSCNPVBKXB46FBDVRTDXRBIPHTFP",
+        "GBPBEOYMDXXBP2IG7LDM64YMLVTU3G567HWOKMMDOOCFFDFKAFVRDYM7",
+        "GAW3OEQRVXR3XFVLTUPZMLDQHKUSXECDCJYCR3MEAATC2QJ2ELLPXORD"
+      ]
+    },
+    {
+      "id": "ylds",
+      "name": "Figure Certificate Company",
+      "url": "https://www.ylds.com",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 55,
+      "keys": [
+        "GDSQ7BEI6NCDHDOPABHTFDDOXCUVN4Z5MGYYMBVYW3G5CNHQMQM2RPE5",
+        "GB3BMQGHJDJ3H2HJATFSXMHMZVXXJT5QCOQDGO3JHH6EISLY3J44CMZK",
+        "GBRMVYACW2T5MVFKZPAJF6PE5KLLRMLYPSPTRJ4SHAIDRSVXYMQNGWB4"
+      ]
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "url": "https://range.org",
+      "core": true,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 55,
+      "keys": [
+        "GA3NWOLWTIFBYUNDXNE3E7TZSYNQQCKLHZQZFV7KSK7XPDU2ESVGISKT",
+        "GA5MQHKWKZF24MWTDXVJE6UYI5QVBYFIVUP24RWYAXQIT5AIMZ6TMUXC",
+        "GCSXADVBPPKIDUW6FDJZR25IX4ZA7B7YH63U2AZK7LVHSMLFGCKDBTBI"
+      ]
+    },
+    {
+      "id": "lightsail",
+      "name": "Lightsail Network",
+      "url": "https://lightsail.network/",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 34,
+      "keys": [
+        "GCAT2DUDAW7FSNEX4O2TKH3X2UN6RM6LJGBS4FVV6UN62ROBPWYDMYY5",
+        "GBZSLUW7NHPXCJN7SIDUGDH754VFYDPXZII6S74EGV6I5Y34BHE7E2PJ",
+        "GA3FLRTZLNMBXCQ2GG4W2CO2WXWGDDROCD3KVD5QYMYB5NXBUYMO2QXT"
+      ]
+    },
+    {
+      "id": "satoshipay",
+      "name": "SatoshiPay",
+      "url": "https://satoshipay.io",
+      "core": false,
+      "nodes": 3,
+      "validating": 0,
+      "trustedBy": 33,
+      "keys": [
+        "GAK6Z5UVGUVSEK6PEOCAYJISTT5EJBB34PN3NOLEQG2SUKXRVV2F6HZY",
+        "GBJQUIXUO4XSNPAUT6ODLZUJRV2NPXYASKUBY4G5MYP3M47PCVI55MNT",
+        "GC5SXLNAM3C4NMGK2PXK4R34B5GNZ47FYQ24ZIBFDFOCU6D4KBN4POAE"
+      ]
+    },
+    {
+      "id": "bpventures",
+      "name": "BP Ventures LLC",
+      "url": "https://bpventures.us",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 30,
+      "keys": [
+        "GBPO5AVJFIEGPNGP3FIN7IV7325ZR3PVYPSK3S6W22JMSBR5EHYJBZK7",
+        "GATGABTRCJT76L63PXOBJ5MPJBRFEFUIPYO3FCQ3GGFL3UFV6H426LYL",
+        "GDH7HKT3XWIBJKC4PNQ6GHMWYTCY75WM4ENY2SSTMNTYLJBVFOKSHR2X"
+      ]
+    },
+    {
+      "id": "btftransferservices",
+      "name": "BTF Transfer Services, LLC",
+      "url": "https://blocktimefinancial.com",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 9,
+      "keys": [
+        "GAMXOFEPFLOVP3KFHG32DWBWG55D6QTGCKSH2V7LD4VVPL5OFJOCZEUQ",
+        "GAYMJTJ5XMCDNCJEJUCIQNRTMHAPPWGAEXKSQV3PRZWFBBJ3ZYRPKLIM",
+        "GAGLRZGH3NKNOTIMHDUR7SASUU7CHSHFTLSQETOSRFVCWRRHD7OCTKKX"
+      ]
+    },
+    {
+      "id": "blocktimefinancial",
+      "name": "Block Time Financial, Inc",
+      "url": "https://blocktimefinancial.com",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 5,
+      "keys": [
+        "GCGWLQH32V65VO3QH5FLTUUMIZYMBGN3ZCKRXQNCCNPYA4LB5F44FLCI",
+        "GD5FFH355RNFZHZHQCND6GD575FJPGQMKUV4FS5ITBXCPCT2RGBEH7VZ",
+        "GCRAQS7MSDNBIHGWURWCMY74PGML27GHZP5GBX5C6UKM3QTLIYPSNYP6"
+      ]
+    },
+    {
+      "id": "schunk",
+      "name": "schunk edv systeme gmbh",
+      "url": "https://www.schunk.net",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 4,
+      "keys": [
+        "GAFBSNT7TTRU3GN3BFXCQMJCDGEBE7LGBUHBYR576CXY7NTW6BC3272J",
+        "GAVRW5OFZBL5HRXYAHCMRRTR7ZLIPBR6OUM5CK4VONFGBTEUKEQRPIPT",
+        "GDSGO56VH4QO533E65FKXLVYOFFZ2ABH2K7WJKMD7CJL5YPY2VRBZ3FD"
+      ]
+    },
+    {
+      "id": "bd-trust",
+      "name": "BD Expert GmbH",
+      "url": "https://bd-trust.org",
+      "core": false,
+      "nodes": 4,
+      "validating": 4,
+      "trustedBy": 3,
+      "keys": [
+        "GALOU5XENIPFUCYRBYZXN4NKEXOEUUUCYWVVZLFWXMTKTSQFE66UZKRD",
+        "GAYYWYKIQTLKCSNPH63XR2VHEDP6XRYIQA2OMCZNCAFVJUJEPUMPHWW7",
+        "GC4TEOOY6JITTLRBYWEW3HU3Q3HDJLOG45VN7LQ7KSHJFSLWYJ3EA3ON",
+        "GD5JOWV72KZYUTAGFAWAZJDL7SWQHEU3OWDJXSKG2ZOU7AZLO7TWMTP5"
+      ]
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "url": "https://www.alchemy.com",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 0,
+      "keys": [
+        "GA46TIEWZ56BWYHP3KOTTNKORYD2EZECB2SNHQKA6XUJXLJAMVDYYUO4",
+        "GAECXYPDJVIF4DLEKQVNBPFKUZ7ZMW3U6OWCEZXAE3O2XFPWF6G44W4D",
+        "GAAHKR463AIASEMNHNNZYEADC2YM2NH4CG4K65KYATG24QD6HI7PR7QI"
+      ]
+    },
+    {
+      "id": "sl8",
+      "name": "Cassator Corp.",
+      "url": "https://sl8.online",
+      "core": false,
+      "nodes": 30,
+      "validating": 30,
+      "trustedBy": 0,
+      "keys": [
+        "GDHFBJPPX2S7LHLJSMVDVMKT6WKUVSIGCOUOQOAIM2OJNVC33HZ3NWU5",
+        "GB54TZ4AVW6M2OQVXMZNC4UCEQ4MVMQFZNDSN5XCRSOMF2JGA6VVHSEN",
+        "GCMXLFET7Z3N4E753IU4D64VNRJIYZTXACFBVAW3T36XPFUKZ5GQOPYD",
+        "GAH4XYS4LXKAZPUKWX2QW2LXLW3F7TXW2G5LKAUAX7VZHYUEJCUVYOOW",
+        "GCQR6OSFVOXUA6UBSCYXENTQLFQLWOVRBQKD4WN3ZR46UQO7EMWUYPBF",
+        "GAELYLNB3DPRMLUQ7H7Z5VE2F2MORJUBPIJPGI6TJ3RKAGPSH2GRYDEV",
+        "GDMWODJJ3EXB33CFRS2FOZJJ3WGRTENQKWERYWJNIDGINKSC4O7ADVZ6",
+        "GAUCNCCPJAWA7RN5XECFNNWGIVUOR5CZN3A3KL45E2HGMZUTO74NGSLD",
+        "GC4PIGDAWBFYUEQA62QPIKGLF4AR7FBIUADYSNXXJKCZKCI33TIOBMHO",
+        "GAD24SCNDKF2EK3PXRNTLEOQXMOQXSCAEPW3NOLZXKVDTF6EG4VMPCRQ",
+        "GAGV55TNT4J7JKHAH42KSBL4MOCULR7GZHYPEBF4MUSGL4UXUAU4U5EJ",
+        "GCTFL24M2SSLG654ARHB2OUCCB2CZ2BXQG4FGFJVCWZ3L3NPJVZTPWK6",
+        "GDBUF2OQLXVO5OIHJ2CBNJ3TSAFKB2PEHKUVEBLJHS4C4MWGIVML6KEY",
+        "GBEQJMNMD7YAKSIZ3LO3ZSHSA7SJWSPU67RZGAIBRHNUX5EYF7UHKWEX",
+        "GA23HTSEJHCB54HAJW7VP7IWCXIEE474U2UMWYMEKZWFYAVEZBVBMZNN",
+        "GA2SFCVSNYHL7C5YHR3DFIC75JFKBY4T7AH6A7HZRTGJFVAC25GNEIUZ",
+        "GAG5WIWFJEWBTKFYKD4ZZGU6IN2P6K35KQ472GB6JHR7WB4ZZ7S7P45J",
+        "GAAWTXCAUPDJHTHGAZM3RVT2D3TQX6KPWED24PDTCECRZKEEMMCFVWE4",
+        "GCDXQ37C2UTB2O2V2FZS6CEEQTDIZJ26FHZT2VNEUTP2SCX5ILOC5S4D",
+        "GCBTYK2E47QID52DH3WZ52SRQ6YLYM33BXNHAY7O32PMZMLF65BOF6PP",
+        "GAXRR2GTG5SROWOXJGC4PNTPJIHRFU6ICBW6JRJZJBB4FMA46MUA2GTP",
+        "GBE5VN5JDVHFDMGRAKVS757HAIWDXR7Y6RW55DTM7FJUC7AIYDCYRPYM",
+        "GAHIKGNVA6RBPNBHCXPLCZRVASY53PE4LMVHJWJN22ASQKOQFG4WX3HP",
+        "GCWMNPDX5E7E5MWN566Z4HRYA4YICVIYXQ6XWE6QQDXXNWSR6ALEKDA2",
+        "GDCAUUV3QGVOLHY34XR6B6NBCKKMXT4NMHEH6MOO3VXZHALMZ5W7KE5X",
+        "GAB5HAUNHL3QJUVSNIZZF5RT7YCDR2LZXLFGXLT33PJX2WZPVO6YWOT5",
+        "GDFZ4RLMJALVFK4WWVRJIZRXZCQUREVZ2B6WRRPVU3EI7HXUC42TWTOU",
+        "GDFEDKHNTHF57YUOC3K3JANHHAAHBQSHKCDLUGAYJYCE4266H67NP4MC",
+        "GDH2WWE25DIBOZSPG3DHXXMW6L46ESLVLVCSQEVXJBAGJDCB5HREGQ73",
+        "GB4OX7UF6ZXUTINUH5CCRFTLJTEKPCCHIMCDEEPHZ7YMP2LXZBBJHQ3F"
+      ]
+    },
+    {
+      "id": "infura",
+      "name": "Consensys Software Inc.",
+      "url": "https://www.infura.io",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 0,
+      "keys": [
+        "GCTPBVJO5F6GCI7XMRF5UT5I3OE5ZO73FRR5SMF7LHZKKZYZLV6YOAV4",
+        "GBFVKHHSJT4T4VFEDXXAZQYUU2ZNUX62EZGDGSUHESX6KH6FVFAUYFHT",
+        "GBSA2SRLEKRGDGHGENKQORVE5OBRY2NMOH7N7EO7Y3FRZ2TVQNUXVCXC"
+      ]
+    },
+    {
+      "id": "evernodes",
+      "name": "Evernodes",
+      "url": "https://evernodes.network",
+      "core": false,
+      "nodes": 1,
+      "validating": 1,
+      "trustedBy": 0,
+      "keys": [
+        "GBLNGDKLHR7T4AGYT65743P3XIMNRX7NEE2HV54DCEGC46UPRDGFCU3J"
+      ]
+    },
+    {
+      "id": "jaws",
+      "name": "Jaws Crypto LLC",
+      "url": "https://www.jaws.com",
+      "core": false,
+      "nodes": 1,
+      "validating": 1,
+      "trustedBy": 0,
+      "keys": [
+        "GDUFFVLW4IJVVI2OMTFGCH3ECVHKKV5U6DJ2XWUBDSYGDABNOLJQG64C"
+      ]
+    },
+    {
+      "id": "marketnode",
+      "name": "Marketnode",
+      "url": "https://marketnode.com",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 0,
+      "keys": [
+        "GBIRQBUX7DROBWBJ2X5BB2UQEDJSGCKJ3JPYJZOG2FRCNNJHFPUJANFJ",
+        "GBW2FLMAZ4QSJ5ARLW57JQFLWUMBQUGWTIJ2AQ5CXUIHOSJWUE4S4BTA",
+        "GCK4X6SCRYRXJZPNDLQNTD5WYZ63JV2VXKNFKNQ7CF7RPFT2NX7PPW7J"
+      ]
+    },
+    {
+      "id": "fchain",
+      "name": "Muyu Network",
+      "url": "https://fchain.io",
+      "core": false,
+      "nodes": 4,
+      "validating": 1,
+      "trustedBy": 0,
+      "keys": [
+        "GAOO3LWBC4XF6VWRP5ESJ6IBHAISVJMSBTALHOQM2EZG7Q477UWA6L7U",
+        "GBAIDU6UG32IDXE7WPP5AFZ2735CA3M7YDOQYONX4UNZCQEBPIVN5M7E",
+        "GBCQK6PFPOJTKUQED2HVO3UVCG7RKSRIZSJMSXXLUHLX7OC2BBJC2JGZ",
+        "GCORENF67J77JQNAVQT4RRQGPV2U2RPEMAI4ZPEDIHNVG2VXNTCJW4VX"
+      ]
+    },
+    {
+      "id": "zeam",
+      "name": "ZEAM LIMITED",
+      "url": "https://zeam.money",
+      "core": false,
+      "nodes": 3,
+      "validating": 3,
+      "trustedBy": 0,
+      "keys": [
+        "GDZL62FHKSJCFLX4H5ANAJCQEKOTNSSCLQHHKSSDQSIP23JTUWQVHW7X",
+        "GCGJOW22JXLVK3DC6YOSENXFEEMMFDNKWNWQYEKKUXSDG7VDIVKAPXPQ",
+        "GA37M2LDWCDWPCHIST3NHF7GTYX55MN7IKXI56LPQ2QRJGSZQV6HCVLI"
+      ]
+    },
+    {
+      "id": "zerohash",
+      "name": "zerohash llc",
+      "url": "https://zerohash.com",
+      "core": false,
+      "nodes": 1,
+      "validating": 1,
+      "trustedBy": 0,
+      "keys": [
+        "GBJVIOK2N3W2322BV667FDNFJLPMPUWNZRKCOB2LF3Z4BVPWMJLEDFZ2"
+      ]
+    }
+  ],
+  "network": {
+    "ledgerSeconds": 5,
+    "mustAgree": 7,
+    "agreementNeeds": "At least 7 of the 10 core organisations must agree before a ledger closes, and each one counts once 2 of its 3 validators agree."
+  }
+}

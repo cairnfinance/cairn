@@ -1,0 +1,793 @@
+{
+  "asOf": "2026-12-22T18:49:49Z",
+  "window": {
+    "from": "2021-12-22",
+    "to": "2026-12-21"
+  },
+  "assets": [
+    {
+      "id": "xlm",
+      "kind": "asset",
+      "ticker": "XLM",
+      "name": "Stellar lumens",
+      "by": null,
+      "status": "live",
+      "lockedReason": null,
+      "issuer": null,
+      "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "freeze": "nobody",
+      "price": {
+        "usd": 0.111065,
+        "checked": "2026-12-22T18:49:37Z",
+        "source": "https://api.kraken.com/0/public/Ticker?pair=XLMUSD"
+      },
+      "good": "Pays the fees on Stellar, and can be sent to anyone there in seconds.",
+      "risk": "Falls hard when crypto falls: down 82% from December 2024 to December 2026.",
+      "facts": {
+        "year": {
+          "pct": -48.5,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 82.1,
+          "from": "2024-12-01",
+          "to": "2026-12-04"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": 0.13,
+          "venue": "Aquarius",
+          "checked": "2026-12-22T18:49:41Z"
+        },
+        "sell10000": {
+          "costPct": 0.21,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:42Z"
+        },
+        "holders": 10112257
+      },
+      "history": {
+        "source": "Kraken daily prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch.",
+        "standIn": null
+      },
+      "sources": [
+        "https://developers.stellar.org/docs/learn/fundamentals/lumens",
+        "https://blockaid.io/blog/73-quarantined-how-blockaid-and-stellar-validators-contained-a-10m-price-manipulation-attack"
+      ]
+    },
+    {
+      "id": "usdc",
+      "kind": "asset",
+      "ticker": "USDC",
+      "name": "US dollar",
+      "by": "Circle",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Circle",
+        "account": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+        "domain": "circle.com"
+      },
+      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "freeze": "can-freeze",
+      "price": {
+        "usd": 0.99975,
+        "checked": "2026-12-22T18:49:38Z",
+        "source": "https://api.kraken.com/0/public/Ticker?pair=USDCUSD"
+      },
+      "good": "Meant to be worth one dollar: Circle says it holds cash, or things as good as cash, behind every one.",
+      "risk": "Fell as low as 87 cents in March 2023, when a bank holding some of its cash failed.",
+      "facts": {
+        "year": {
+          "pct": 0,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 12.6,
+          "from": "2022-03-25",
+          "to": "2023-03-11"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": 0,
+          "venue": "Already dollars",
+          "checked": "2026-12-22T18:49:41Z"
+        },
+        "sell10000": {
+          "costPct": 0,
+          "venue": "Already dollars",
+          "checked": "2026-12-22T18:49:41Z"
+        },
+        "holders": 768446
+      },
+      "history": {
+        "source": "Kraken daily prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch.",
+        "standIn": null
+      },
+      "sources": [
+        "https://circle.com/.well-known/stellar.toml",
+        "https://www.circle.com/transparency"
+      ]
+    },
+    {
+      "id": "eurc",
+      "kind": "asset",
+      "ticker": "EURC",
+      "name": "Euro",
+      "by": "Circle",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Circle",
+        "account": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+        "domain": "circle.com"
+      },
+      "contract": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+      "freeze": "can-freeze",
+      "price": {
+        "usd": 1.07022,
+        "checked": "2026-12-22T18:49:38Z",
+        "source": "https://api.kraken.com/0/public/Ticker?pair=EURCUSD"
+      },
+      "good": "Meant to be worth one euro, so it is worth more dollars when the euro rises.",
+      "risk": "Worth fewer dollars when the euro falls: down 17% from February 2022 to September 2022.",
+      "facts": {
+        "year": {
+          "pct": -8.6,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 16.6,
+          "from": "2022-02-04",
+          "to": "2022-09-28"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": 0.33,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:42Z"
+        },
+        "sell10000": {
+          "costPct": 0.46,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:43Z"
+        },
+        "holders": 8355
+      },
+      "history": {
+        "source": "European Central Bank reference rates",
+        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+        "licence": "Free to reuse if the ECB is named and changes are stated.",
+        "standIn": "EURC is younger than five years, so this uses the euro itself."
+      },
+      "sources": [
+        "https://circle.com/.well-known/stellar.toml",
+        "https://www.circle.com/transparency"
+      ]
+    },
+    {
+      "id": "ustry",
+      "kind": "asset",
+      "ticker": "USTRY",
+      "name": "US Treasury bills",
+      "by": "Etherfuse",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Etherfuse",
+        "account": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+        "domain": "etherfuse.com"
+      },
+      "contract": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 1.08444,
+        "checked": "2026-12-22T18:49:40Z",
+        "source": "https://api.etherfuse.com/lookup/bonds/cost/USTRY"
+      },
+      "good": "Grows with the interest on US government debt.",
+      "risk": "You rely on Etherfuse, which can freeze it or take it back.",
+      "facts": {
+        "year": {
+          "pct": 3.9,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 0,
+          "from": null,
+          "to": null
+        },
+        "yearlyPct": 3.65,
+        "sell1000": {
+          "costPct": 0.05,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:44Z"
+        },
+        "sell10000": {
+          "costPct": 0.06,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:45Z"
+        },
+        "holders": 318
+      },
+      "history": {
+        "source": "US Treasury daily bill rates",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates",
+        "licence": "US government data, free to reuse.",
+        "standIn": "USTRY is younger than five years, so this is a dollar growing by the 13 week Treasury bill rate every day, before Etherfuse takes its cut. Over the past year the real token did about 1 point worse."
+      },
+      "sources": [
+        "https://etherfuse.com/.well-known/stellar.toml"
+      ]
+    },
+    {
+      "id": "cetes",
+      "kind": "asset",
+      "ticker": "CETES",
+      "name": "Mexican government bills",
+      "by": "Etherfuse",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Etherfuse",
+        "account": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+        "domain": "etherfuse.com"
+      },
+      "contract": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 0.060067,
+        "checked": "2026-12-22T18:49:39Z",
+        "source": "https://api.etherfuse.com/lookup/bonds/cost/CETES"
+      },
+      "good": "Grows in pesos with the interest on Mexican government bills.",
+      "risk": "If the peso drops, your dollars drop with it: down 16% from April 2024 to November 2024.",
+      "facts": {
+        "year": {
+          "pct": -3.8,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 16.1,
+          "from": "2024-04-09",
+          "to": "2024-11-06"
+        },
+        "yearlyPct": 5.34,
+        "sell1000": {
+          "costPct": 0,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:42Z"
+        },
+        "sell10000": {
+          "costPct": 0,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:43Z"
+        },
+        "holders": 417
+      },
+      "history": {
+        "source": "ECB peso rate and the Bank of Mexico policy rate from the BIS",
+        "url": "https://data.bis.org/topics/CBPOL",
+        "licence": "Both are free to reuse if they are named. The BIS adds that users must not be charged extra for its numbers.",
+        "standIn": "The token is younger than five years, so this is pesos growing by the Bank of Mexico policy rate, turned into dollars, before Etherfuse takes its cut. Over the past year the real token did about 1 point worse."
+      },
+      "sources": [
+        "https://etherfuse.com/.well-known/stellar.toml"
+      ]
+    },
+    {
+      "id": "tesouro",
+      "kind": "asset",
+      "ticker": "TESOURO",
+      "name": "Brazilian government bonds",
+      "by": "Etherfuse",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Etherfuse",
+        "account": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+        "domain": "etherfuse.com"
+      },
+      "contract": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 0.229156,
+        "checked": "2026-12-22T18:49:40Z",
+        "source": "https://api.etherfuse.com/lookup/bonds/cost/TESOURO"
+      },
+      "good": "Grows in reais with the interest on Brazilian government bonds.",
+      "risk": "A falling real can wipe out the interest: down 16% from October 2026 to November 2026.",
+      "facts": {
+        "year": {
+          "pct": 11.4,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 15.7,
+          "from": "2026-10-06",
+          "to": "2026-11-23"
+        },
+        "yearlyPct": 11.82,
+        "sell1000": {
+          "costPct": 0.07,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:43Z"
+        },
+        "sell10000": {
+          "costPct": 0.08,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:44Z"
+        },
+        "holders": 99
+      },
+      "history": {
+        "source": "ECB real rate and the Central Bank of Brazil policy rate from the BIS",
+        "url": "https://data.bis.org/topics/CBPOL",
+        "licence": "Both are free to reuse if they are named. The BIS adds that users must not be charged extra for its numbers.",
+        "standIn": "The token is younger than five years, so this is reais growing by the Central Bank of Brazil policy rate, turned into dollars, before Etherfuse takes its cut. Over the past year the real token did about 1 point worse."
+      },
+      "sources": [
+        "https://etherfuse.com/.well-known/stellar.toml"
+      ]
+    },
+    {
+      "id": "xaum",
+      "kind": "asset",
+      "ticker": "XAUM",
+      "name": "Gold",
+      "by": "Matrixdock",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Matrixdock",
+        "account": null,
+        "domain": "matrixdock.com"
+      },
+      "contract": "CC2RBGYNCFBCVENIDL5BFBWPH4OUZM2UA3OD2K2N54GLMWCC4KWPVAGO",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 3570.73,
+        "checked": "2026-12-22T18:49:38Z",
+        "source": "https://api.kraken.com/0/public/Ticker?pair=PAXGUSD"
+      },
+      "good": "Each token stands for one troy ounce of real gold, which security companies store for Matrixdock.",
+      "risk": "Pays no interest, and gold falls too: down 38% from January 2026 to November 2026.",
+      "facts": {
+        "year": {
+          "pct": -17.4,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 38.2,
+          "from": "2026-01-28",
+          "to": "2026-11-25"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": 0,
+          "venue": "Sushi",
+          "checked": "2026-12-22T18:49:40Z"
+        },
+        "sell10000": {
+          "costPct": 1.28,
+          "venue": "Sushi",
+          "checked": "2026-12-22T18:49:43Z"
+        },
+        "holders": 59
+      },
+      "history": {
+        "source": "Kraken daily prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch.",
+        "standIn": "XAUM reached Stellar in June 2026, so this uses PAX Gold, an older token that also stands for one troy ounce of London gold."
+      },
+      "sources": [
+        "https://www.matrixdock.com/.well-known/stellar.toml",
+        "https://strapi.runtimeverification.com/uploads/Matrixdock_RWA_Audit_acbf6eb38a.pdf"
+      ]
+    },
+    {
+      "id": "btc",
+      "kind": "asset",
+      "ticker": "SolvBTC",
+      "name": "Bitcoin",
+      "by": "Solv",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Solv Protocol",
+        "account": null,
+        "domain": "solv.finance"
+      },
+      "contract": "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 45245.6,
+        "checked": "2026-12-22T18:49:38Z",
+        "source": "https://api.kraken.com/0/public/Ticker?pair=XBTUSD"
+      },
+      "good": "Follows the price of bitcoin without leaving Stellar.",
+      "risk": "You trust Solv to hold the bitcoin, and it can block an address and burn what is there.",
+      "facts": {
+        "year": {
+          "pct": -49.2,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 69.6,
+          "from": "2021-12-24",
+          "to": "2022-11-21"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": 0.66,
+          "venue": "Aquarius",
+          "checked": "2026-12-22T18:49:40Z"
+        },
+        "sell10000": {
+          "costPct": 1.18,
+          "venue": "Aquarius",
+          "checked": "2026-12-22T18:49:40Z"
+        },
+        "holders": 290
+      },
+      "history": {
+        "source": "Kraken daily prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch.",
+        "standIn": "SolvBTC reached Stellar in October 2025, so this uses bitcoin itself."
+      },
+      "sources": [
+        "https://solv.finance/.well-known/stellar.toml"
+      ]
+    },
+    {
+      "id": "aqua",
+      "kind": "asset",
+      "ticker": "AQUA",
+      "name": "Aquarius",
+      "by": "Aquarius",
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Aquarius",
+        "account": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+        "domain": "aqua.network"
+      },
+      "contract": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+      "freeze": "nobody",
+      "price": {
+        "usd": 0.000181973,
+        "checked": "2026-12-22T18:49:40Z",
+        "source": "https://horizon.stellar.org/paths/strict-send?source_asset_type=credit_alphanum4&source_asset_code=USDC&source_asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&source_amount=1.0000000&destination_assets=AQUA%3AGBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+      },
+      "good": "Locking it up for a while lets you vote on which markets on Stellar get extra AQUA.",
+      "risk": "Has lost almost all its value: down 99% from December 2021 to December 2026.",
+      "facts": {
+        "year": {
+          "pct": -63.2,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 98.7,
+          "from": "2021-12-27",
+          "to": "2026-12-04"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": 0.15,
+          "venue": "Aquarius",
+          "checked": "2026-12-22T18:49:43Z"
+        },
+        "sell10000": {
+          "costPct": 0.4,
+          "venue": "Aquarius",
+          "checked": "2026-12-22T18:49:45Z"
+        },
+        "holders": 128973
+      },
+      "history": {
+        "source": "DefiLlama daily prices",
+        "url": "https://defillama.com/docs/api",
+        "licence": "DefiLlama allows personal, non-commercial use. Ask before a commercial launch.",
+        "standIn": null
+      },
+      "sources": [
+        "https://aqua.network/.well-known/stellar.toml",
+        "https://docs.aqua.network/aqua-and-ice/what-are-aqua-tokens.md"
+      ]
+    },
+    {
+      "id": "aapl",
+      "kind": "asset",
+      "ticker": "AAPL",
+      "name": "Apple shares",
+      "by": null,
+      "status": "locked",
+      "lockedReason": "The only Apple token we can trace on Stellar is a copy SODAX makes of a Robinhood token, and neither Apple nor Robinhood stands behind it.",
+      "issuer": null,
+      "contract": null,
+      "freeze": "can-freeze-and-take-back",
+      "good": "Follows the share price of one very large company.",
+      "risk": "One company can have a few bad months: down 34% from December 2024 to April 2025.",
+      "facts": {
+        "year": {
+          "pct": 26.2,
+          "from": "2025-11-22",
+          "to": "2026-11-22"
+        },
+        "worstFall": {
+          "pct": 34.4,
+          "from": "2024-12-26",
+          "to": "2025-04-08"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": null,
+          "venue": null,
+          "checked": null
+        },
+        "sell10000": {
+          "costPct": null,
+          "venue": null,
+          "checked": null
+        },
+        "holders": null
+      },
+      "history": {
+        "source": "Chainlink price of Apple shares",
+        "url": "https://bscscan.com/address/0xb7Ed5bE7977d61E83534230f3256C021e0fae0B6",
+        "licence": "Read from public records on BNB Chain, where Chainlink posts them. We found no licence for them, so ask Chainlink before a commercial launch.",
+        "standIn": "This is the share price itself, without dividends, and never newer than 30 days."
+      },
+      "sources": [
+        "https://www.sodax.com/.well-known/stellar.toml",
+        "https://docs.ondo.finance/ondo-global-markets/overview"
+      ]
+    },
+    {
+      "id": "spx",
+      "kind": "asset",
+      "ticker": "SPX",
+      "name": "S&P 500",
+      "by": null,
+      "status": "locked",
+      "lockedReason": "WisdomTree has a fund like this on Stellar that only people it has approved can hold, and the other one we can trace is a SODAX copy that the maker of the fund does not stand behind.",
+      "issuer": null,
+      "contract": null,
+      "freeze": "can-freeze-and-take-back",
+      "good": "Spreads your money over 500 large US companies at once.",
+      "risk": "Falls when the whole market falls: down 27% from December 2021 to October 2022.",
+      "facts": {
+        "year": {
+          "pct": 4.7,
+          "from": "2025-11-22",
+          "to": "2026-11-22"
+        },
+        "worstFall": {
+          "pct": 27,
+          "from": "2021-12-28",
+          "to": "2022-10-13"
+        },
+        "yearlyPct": null,
+        "sell1000": {
+          "costPct": null,
+          "venue": null,
+          "checked": null
+        },
+        "sell10000": {
+          "costPct": null,
+          "venue": null,
+          "checked": null
+        },
+        "holders": null
+      },
+      "history": {
+        "source": "Chainlink price of SPY, the largest S&P 500 fund",
+        "url": "https://bscscan.com/address/0xb24D1DeE5F9a3f761D286B56d2bC44CE1D02DF7e",
+        "licence": "Read from public records on BNB Chain, where Chainlink posts them. We found no licence for them, so ask Chainlink before a commercial launch.",
+        "standIn": "This is the price of the SPY fund, without dividends, and never newer than 30 days."
+      },
+      "sources": [
+        "https://stellar.wisdomtree.com/.well-known/stellar.toml",
+        "https://www.sodax.com/.well-known/stellar.toml"
+      ]
+    },
+    {
+      "id": "pool-xlm-usdc",
+      "kind": "pool",
+      "ticker": "XLM/USDC",
+      "name": "XLM and USDC pool",
+      "by": "Aquarius",
+      "pair": [
+        "xlm",
+        "usdc"
+      ],
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Aquarius",
+        "account": null,
+        "domain": "aqua.network"
+      },
+      "contract": "CAVKLYY4RWFQBRA2YI5GTGGXKUKJQI3JLAHDGXMS7L5RDH6X6A47NMOZ",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 0.738438,
+        "checked": "2026-12-22T18:49:46Z",
+        "source": "https://stellar.expert/explorer/public/contract/CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE"
+      },
+      "good": "Gets a small cut of every swap in this pool, between XLM and USDC.",
+      "risk": "If XLM soars, the pool sells it on the way up, so you gain less than just holding it.",
+      "facts": {
+        "year": {
+          "pct": -28.3,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 57.8,
+          "from": "2024-12-01",
+          "to": "2026-12-04"
+        },
+        "yearlyPct": 1.64,
+        "sell1000": {
+          "costPct": 0.04,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:46Z"
+        },
+        "sell10000": {
+          "costPct": 0.06,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:47Z"
+        },
+        "holders": null,
+        "insideUsd": 1599940
+      },
+      "history": {
+        "source": "Worked out from the XLM and USDC prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch.",
+        "standIn": "This is a pool that always keeps half its value on each side, before any fees it collects."
+      },
+      "sources": [
+        "https://stellar.expert/explorer/public/contract/CA6PUJLBYKZKUEKLZJMKBZLEKP2OTHANDEOWSFF44FTSYLKQPIICCJBE"
+      ]
+    },
+    {
+      "id": "pool-usdc-eurc",
+      "kind": "pool",
+      "ticker": "USDC/EURC",
+      "name": "USDC and EURC pool",
+      "by": "Soroswap",
+      "pair": [
+        "usdc",
+        "eurc"
+      ],
+      "status": "locked",
+      "lockedReason": "One account took out 97% of this pool, about $525,000, in 14 minutes on 22 December 2026.",
+      "issuer": {
+        "name": "Soroswap",
+        "account": null,
+        "domain": "soroswap.finance"
+      },
+      "contract": "CC7CDFY2VGDODJ7WPO3JIK2MXLOAXL4LRQCC43UJDBAIJ4SVFO3HNPOC",
+      "freeze": "can-freeze",
+      "price": {
+        "usd": 2.14412,
+        "checked": "2026-12-22T18:49:46Z",
+        "source": "https://stellar.expert/explorer/public/contract/CC7CDFY2VGDODJ7WPO3JIK2MXLOAXL4LRQCC43UJDBAIJ4SVFO3HNPOC"
+      },
+      "good": "Gets a small cut of every swap in this pool, between dollars and euros.",
+      "risk": "Few people swap here, so the cut is close to nothing.",
+      "facts": {
+        "year": {
+          "pct": -4.4,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 10.2,
+          "from": "2022-02-04",
+          "to": "2023-03-11"
+        },
+        "yearlyPct": 0.05,
+        "sell1000": {
+          "costPct": 0.16,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:47Z"
+        },
+        "sell10000": {
+          "costPct": 0.18,
+          "venue": "Stellar built-in exchange",
+          "checked": "2026-12-22T18:49:48Z"
+        },
+        "holders": null,
+        "insideUsd": 15914
+      },
+      "history": {
+        "source": "Worked out from the USDC and EURC prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch. Free to reuse if the ECB is named and changes are stated.",
+        "standIn": "This is a pool that always keeps half its value on each side, before any fees it collects."
+      },
+      "sources": [
+        "https://stellar.expert/explorer/public/contract/CC7CDFY2VGDODJ7WPO3JIK2MXLOAXL4LRQCC43UJDBAIJ4SVFO3HNPOC"
+      ]
+    },
+    {
+      "id": "pool-xlm-aqua",
+      "kind": "pool",
+      "ticker": "XLM/AQUA",
+      "name": "XLM and AQUA pool",
+      "by": "Aquarius",
+      "pair": [
+        "xlm",
+        "aqua"
+      ],
+      "status": "live",
+      "lockedReason": null,
+      "issuer": {
+        "name": "Aquarius",
+        "account": null,
+        "domain": "aqua.network"
+      },
+      "contract": "CBOHAVUYKQD4C7FIVXEDJCVLUZYUO6RN3VIKEDOTIJGDDV3QN33Y4T4D",
+      "freeze": "can-freeze-and-take-back",
+      "price": {
+        "usd": 0.00949267,
+        "checked": "2026-12-22T18:49:46Z",
+        "source": "https://stellar.expert/explorer/public/contract/CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV"
+      },
+      "good": "Gets a small cut of every swap in this pool, between XLM and AQUA.",
+      "risk": "If AQUA keeps falling, the pool keeps buying more of it.",
+      "facts": {
+        "year": {
+          "pct": -56.5,
+          "from": "2025-12-21",
+          "to": "2026-12-21"
+        },
+        "worstFall": {
+          "pct": 93.5,
+          "from": "2021-12-27",
+          "to": "2026-12-04"
+        },
+        "yearlyPct": 0.16,
+        "sell1000": {
+          "costPct": 0.11,
+          "venue": "Stellar built-in exchange and Aquarius",
+          "checked": "2026-12-22T18:49:48Z"
+        },
+        "sell10000": {
+          "costPct": 0.18,
+          "venue": "Stellar built-in exchange and Aquarius",
+          "checked": "2026-12-22T18:49:49Z"
+        },
+        "holders": null,
+        "insideUsd": 862256
+      },
+      "history": {
+        "source": "Worked out from the XLM and AQUA prices",
+        "url": "https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data",
+        "licence": "Kraken publishes these files for anyone to download and use. We could not open its legal pages from here, so check them before a commercial launch. DefiLlama allows personal, non-commercial use. Ask before a commercial launch.",
+        "standIn": "This is a pool that always keeps half its value on each side, before any fees it collects."
+      },
+      "sources": [
+        "https://stellar.expert/explorer/public/contract/CCY2PXGMKNQHO7WNYXEWX76L2C5BH3JUW3RCATGUYKY7QQTRILBZIFWV"
+      ]
+    }
+  ]
+}
