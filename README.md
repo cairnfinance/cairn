@@ -1,59 +1,130 @@
-# Cairn Finance landing page
+# Cairn
 
-Cairn represents multiple assets with one redeemable basket share. This repository contains the standalone marketing site, a browser-only learning exercise and the email waitlist for the next pilot.
+**Every card is a basket.** One card holds one to eight real assets on Stellar, each with a percentage: digital dollars, euros, gold,
+government bonds, bitcoin, lumens, or a share of a trading pool. Somebody made it, and anybody can put money in it. Today that is play money.
 
-## Source and scope
+You crack a stone and five cards come out, made by different people. Open one to see what is inside, who can freeze it, how it would have
+done over the past year and how far it once fell. Put $25 in and you hold one token with every asset behind it. Cash out or take it apart on
+any day. Or make a card of your own: tell the AI what you want, or move the stones by hand.
 
-The design carries the blue device, circuit lines and typography from the hand animation through the full page. The waitlist uses the same API and storage format as the previous landing page. Cairn previously deployed a separate Stellar Testnet prototype. The upcoming pilot refers to the next round of user testing.
+**Who it is for:** people who want to hold more than one asset and do not want to buy each one by hand and work out every amount. We start with
+beginners in India.
 
-## Page tour
+## Try it in two minutes
 
-1. Compare the two Summit examples on the opening screen. The metallic diagram below shows the 50/30/20 mix represented by one $10 share.
-2. Choose Create, Invest or Copy under How it works. Each path opens the corresponding calculator mode. The share count and amounts change as you edit the example. On a narrow screen the count also appears beside the amount field.
-3. Under Coming soon, select each of the three pilot steps to change the illustrated phone screen. The screens are static examples of a future feature. They do not initiate transactions.
-4. Open a question, follow the waitlist link, and try joining or removing a sample email. The footer arrow returns to the top.
-
-The device, mixer, share stack, cards, phone and other illustrations below the hero are drawn in CSS and SVG. The artwork and type are served locally. The pause button also pauses the lower-page animations. The calculator, pilot explanations and FAQ include text for visitors without JavaScript.
-
-## Hero and media
-
-Move the pointer across the opening screen or drag horizontally on a touch screen to turn the hand. Pause motion with the control on the left. A still appears while the frames load and for people who prefer reduced motion. Select either example card to open the basket calculator at that amount.
-
-- `public/hand.js` keys the green background, applies Cairn blue, tracks the logo and stores a limited set of frames. `public/motion.js` handles user input and scroll effects.
-- The [clip](https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_070502_bacae70d-69f5-465a-a251-724e51cef5d2.mp4) and [still](https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_070316_b451f241-844e-4014-9990-8d306472fdfd.png&w=900&q=90) come from the supplied design reference. The site uses actual frames sampled from that clip. Four WebP sheets contain 61 poses for desktop. The two compact sheets contain 31 for small screens and lower-memory devices. No runtime video playback is required. Usage rights for the supplied hand footage and still have not been independently verified.
-- Font licenses for Inter Tight and JetBrains Mono are included under `public/fonts`.
-
-## Basket examples
-
-The Create, Invest and Copy examples use fictional percentages and prices. The illustration with Apple, gold and bitcoin is educational. The proposed pilot uses only test XLM and test USDC. Nothing here connects to a wallet, writes basket data, requests prices or executes trades.
-
-- `public/examples.js` calculates the illustrative mix and rounds dollar amounts to cents. The Everyday example assumes $1 per share and a sample XLM price of $0.50.
-- `public/site.js` keeps the editable example separate from the original mix and discards all edits on reload. The page offers static examples when scripts are unavailable.
-- `public/waitlist.js` runs independently of the examples. The only form on the page is the email waitlist.
-- The scripts under `docs/research/` describe the earlier, frozen baseline. Keep their results separate from tests of this design.
-
-## Local preview
-
-Use Node.js 22.12 or newer. The preview and tests use built-in Node modules. No packages or credentials are needed.
+You need [Node.js](https://nodejs.org) 22.12 or newer. There is nothing to install.
 
 ```sh
-npm test
 npm start
 ```
 
-Open [the preview](http://127.0.0.1:3193/). The local preview keeps signup records in memory only. Use sample addresses. Closing the server discards them.
+1. Open [the cards](http://127.0.0.1:3193/cards/) and tap the stone three times. Five cards come out, free, every time.
+2. Open one. Look at what is inside and at its worst fall.
+3. [Make a card](http://127.0.0.1:3193/make/). Type "something calm with a little gold", then move the stones yourself.
+
+Putting play money in needs a network. The next sections say how to start one on your own computer.
+
+## What works now, and what comes next
+
+| Milestone | What it is | State |
+| --- | --- | --- |
+| 1. Cards | Crack a stone, look through all cards, make one with the AI or by hand, publish it, put play money in, cash out, take it apart | Works on a private Stellar network on your computer. The public test network comes next. |
+| 2. Follow a new mix | A maker, or a manager they choose, offers a new mix for a card. Each holder follows it in one transaction or keeps the card they have | The card contracts can hold a new mix and a manager. The one transaction and the pages do not exist yet. |
+| 3. Your own wallet | Hold a card in the Stellar wallet you already have, or in one that opens with a fingerprint | Not yet. The page makes a play wallet in your browser, which is fine for play money and for nothing else. |
+| 4. Check a card yourself | A read-only contract and a page that show what a card holds and what you would get back, without trusting our site | Not yet. |
+| 5. Real money | After an independent security audit and advice from a lawyer | Not yet. |
+
+Prices come from public records. Young tokens use a stand-in for the years before they existed, and the page names it. On the test network the
+tokens are ours and worth nothing, although they carry the names of real assets. Three assets stay locked on purpose: one pool that lost most
+of its money, and Apple and the S&P 500, because we found no genuine version of them on Stellar that everybody can hold.
+
+## Put play money in, on your own computer
+
+You also need Docker, Rust with the `wasm32v1-none` target, and the [Stellar CLI](https://developers.stellar.org/docs/tools/cli).
+
+```sh
+cd contracts && stellar contract build
+cd scripts && npm ci && node play-network.mjs local
+```
+
+This starts a private Stellar network, puts our contracts and Soroswap's own exchange on it, opens a market for every usable asset and publishes
+the first eight cards. Then start the site with that network, open a card and press **Put in $25**:
+
+```sh
+npm start -- local
+```
+
+## How it works on Stellar
+
+- **A book of cards.** A card has a number, a name, a maker and a mix. Its token holds a fixed amount of every asset. Nobody can move, pause or
+  change what a holder has: not the maker, not us. There is no owner, no upgrade, no fee and no price feed.
+- **One purchase.** `one-tap` buys every asset on Soroswap and hands over the card's token in one transaction, or undoes all of it. A card with a
+  pool needs a few more transactions, which the page sends for you. For the main network there is a second version that uses Aquarius, where
+  the deep pools are.
+- **A frozen asset cannot trap the others.** Take a card apart and skip the frozen one. It stays yours, and you can collect it later.
+- **No surprise requests.** Before it signs, the page checks every request inside an order. If a token added one of its own, nothing gets signed.
+
+The full story, with every limit we know of, is in [contracts/README.md](contracts/README.md).
+
+## The AI
+
+It turns a sentence into a basket and changes the basket in front of you. It is Claude Haiku 5.5 behind one small function,
+[lib/ask.mjs](lib/ask.mjs). It only knows the assets on the page. Our own code checks every basket it returns, so it can never invent an asset or
+hand over percentages that do not add up. It is told never to promise a gain, call anything safe or say what somebody should do with their
+money. Without `ANTHROPIC_API_KEY` the website says that the AI is off, and the local preview asks the Claude Code program on your computer
+if you have it.
+
+## Fair play
+
+Stones are free and no card is rarer than another. Nothing random is sold and there are no prizes. Every card shows its worst fall next to its
+past year, and says which parts can be frozen. Backing a validator pays nothing on Stellar, so the page says so. What Cairn promises, and the
+words it never uses, are in [docs/product.md](docs/product.md).
+
+## Folders
+
+| Folder | What is in it |
+| --- | --- |
+| `public/` | The site, served as it is. No build step: plain HTML, CSS and JavaScript modules. |
+| `public/basket.js` | The rules of a basket, without page code. |
+| `public/chain.js` | Everything that talks to Stellar. |
+| `contracts/` | The Stellar contracts in Rust, their tests, and the script that sets up a play-money network. |
+| `data/` | Scripts that rebuild `public/data` from public sources. [docs/data.md](docs/data.md) says where every number comes from. |
+| `art/` | The renderer behind the stones, scenes and hills. Every picture is original and made from code. |
+| `api/`, `lib/` | The AI and the email waitlist. |
+
+## Tests
+
+```sh
+npm test                          # rules, data, pages, AI, waitlist and wallet
+cd contracts && cargo test        # run "stellar contract build" first
+```
 
 ## Hosting
 
-A push to `main` runs the tests and deploys to production through `.github/workflows/deploy.yml`. The workflow records the commit SHA in the Vercel deployment metadata. Use the repository root as a standalone Vercel project. Serve `public/` and keep `api/waitlist.js` as a server function. Do not point the existing app project at this directory. This site has no app or public basket routes.
+A push to `main` runs the tests and deploys to production through `.github/workflows/deploy.yml`. Use the repository root as a standalone Vercel
+project: `public/` is served, and `api/ask.js` and `api/waitlist.js` run as functions. If an older Cairn app is live on the same domain, keep its
+routes and its passkey origin in mind before you switch.
 
-Before accepting real registrations, configure an Upstash Redis REST database. Use a separate store for previews and production. Set either `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` or `KV_REST_API_URL` and `KV_REST_API_TOKEN` in Vercel. Keep credentials server-side. The deployed API reports an error if storage is unavailable.
+The waitlist needs an Upstash Redis REST database, one for previews and one for production. Set `UPSTASH_REDIS_REST_URL` and
+`UPSTASH_REDIS_REST_TOKEN`, or `KV_REST_API_URL` and `KV_REST_API_TOKEN`, in Vercel. Without them the form says it is unavailable.
 
-## Waitlist behavior
+- It stores the email, the two choices and the time. Records expire after 45 days, or 180 days for people who also want later betas.
+- Signing up again replaces the earlier choices. The key prefix is `cairn:pilot:v1:`, and older prototype signups are separate.
+- It sends no email by itself, and it asks for no wallet.
+- The local preview keeps signups in memory only.
 
-- The first checkbox authorizes an invitation to the next pilot. The second is optional and allows invitations to later betas.
-- The API stores the normalized email, the two consent flags and the signup time. Records expire after 45 days, or 180 days for later betas. A repeat signup replaces the earlier preferences and restarts the retention period.
-- The key prefix is `cairn:pilot:v1:`. Only records for this pilot are affected by removal. Older prototype signups remain separate.
-- The form saves invitations for later follow-up. It sends no automated email. It does not collect wallet information.
-- Test signup, duplicate signup, opt-out and an unavailable service with a controlled address before opening the form to visitors. Check that the production store confirms the changes.
-- The website domain and the existing app are independent deployment decisions. Preserve any live app routes and its passkey origin when planning a production cutover.
+The AI needs `ANTHROPIC_API_KEY` and the same database, which counts questions so that nobody can run up the bill: 100 a day for one visitor and
+3,000 for everybody together. It never stores what people type.
+
+## Credits and licences
+
+- **Letters:** Bagel Fat One and Sofia Sans, both SIL Open Font License (`public/fonts`).
+- **Stellar SDK:** Apache 2.0, a copy is in `public/vendor`. **Soroswap contracts:** Apache 2.0, in `contracts/vendor/soroswap`.
+- **Token base:** OpenZeppelin's Stellar contracts, MIT.
+- **Prices:** each asset names its source. Some sources allow non-commercial use only, so ask them before a commercial launch. See
+  [docs/data.md](docs/data.md).
+- **Made with AI help:** much of the code, the contracts, the pictures and the tests were written with Claude, directed by the team.
+- **Earlier work:** Cairn had a separate prototype on Stellar's test network before this repository. None of its code is used here.
+
+Cairn is for learning. It does not give financial advice, manage investments or promise returns. Asset names belong to their owners, and none of
+them sponsor or endorse Cairn.
