@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = ["recipe", "basket"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# OpenZeppelin 0.8.0 (audited) needs soroban-sdk 28, so the workspace stays on 28 until OpenZeppelin moves.
+[workspace.dependencies]
+soroban-sdk = "28.0.0"
+stellar-tokens = "=0.8.0"
+recipe = { path = "recipe" }
+
+[profile.release]
+# Mainnet charges for code by its shape as well as its bytes. "s" came out cheaper than "z" for all three contracts.
+opt-level = "s"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
