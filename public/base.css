@@ -1,0 +1,134 @@
+/* What every Cairn page shares: letters, colours, pebble buttons, the top bar and the hill. */
+@font-face { font-family: 'Bagel Fat One'; src: url(/fonts/bagel-fat-one.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Sofia Sans'; src: url(/fonts/sofia-sans.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Extra Condensed'; src: url(/fonts/sofia-sans-extra-condensed.woff2) format('woff2'); font-weight: 1 1000; font-display: swap; }
+
+:root {
+  --ink: #102043; --ink-soft: #46557a; --blue: #234cc9; --limestone: #e9edf2; --chalk: #fbfcfd; --slate: #c5cdd9;
+  --display: 'Bagel Fat One', 'Sofia Sans', system-ui, sans-serif;
+  --text: 'Sofia Sans', system-ui, sans-serif;
+  --narrow: 'Sofia Sans Extra Condensed', 'Sofia Sans', system-ui, sans-serif;
+  --pebble-a: 54% 46% 48% 52% / 62% 58% 42% 38%;
+  --pebble-b: 47% 53% 55% 45% / 56% 63% 37% 44%;
+  --pebble-c: 51% 49% 44% 56% / 58% 54% 46% 42%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 420 1.125rem/1.5 var(--text); color: var(--ink); background: #8fc0ea; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(3.5rem, 11.2vw, 10.2rem); line-height: .86; letter-spacing: -.012em; }
+h2 { font-size: clamp(2.35rem, 4.7vw, 4.5rem); line-height: .94; letter-spacing: -.006em; }
+h3 { font-size: 1.4rem; line-height: 1.1; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+[data-tone="night"] :focus-visible { outline-color: #a9c4ff; }
+main:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.small { font-size: 1rem; line-height: 1.45; opacity: .86; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 30; padding: .7em 1.2em; background: var(--chalk); border-radius: 14px; }
+.skip:focus { top: 12px; }
+
+.pebble {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: .62em 1.75em .72em; border: 0; cursor: pointer; text-decoration: none;
+  font: 400 1.22rem/1.1 var(--display); letter-spacing: .01em; color: #fff; background: linear-gradient(#34497f, var(--ink) 58%); border-radius: var(--pebble-a);
+  box-shadow: 0 9px 20px #0a163045, inset 0 2px 3px #ffffff45, inset 0 -6px 10px #0004; transition: transform .35s cubic-bezier(.3, 1.7, .5, 1), border-radius .5s;
+}
+.pebble:hover { transform: translateY(-2px) rotate(-1.4deg); border-radius: var(--pebble-b); }
+.pebble:active { transform: translateY(2px) scale(.98); transition-duration: .08s; }
+.pebble:disabled { opacity: .55; cursor: default; transform: none; }
+.pebble--pale { color: var(--ink); background: linear-gradient(#fff, #d9e0ea); box-shadow: 0 9px 22px #0007, inset 0 2px 3px #fff, inset 0 -6px 10px #0a163022; }
+.pebble--small { min-height: 46px; font-size: 1.08rem; padding: .5em 1.45em .6em; }
+.textlink { padding: .6em 0; margin: -.6em 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 2rem; padding: 18px clamp(18px, 4vw, 56px); transition: color .5s; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.logo { display: inline-flex; align-items: center; gap: .5rem; font: 400 1.75rem/1 var(--display); text-decoration: none; }
+.logo svg { width: 38px; height: 38px; fill: #304fbe; transition: fill .5s; }
+.bar nav { display: flex; gap: 1.7rem; margin-left: auto; font-weight: 600; font-size: 1.06rem; }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; }
+[data-tone="night"] .bar { color: #f1f5fc; }
+[data-tone="night"] .bar .logo svg { fill: #f1f5fc; }
+[data-tone="night"] .bar .pebble { color: var(--ink); background: linear-gradient(#fff, #d9e0ea); }
+
+/* The hill never moves. Its pictures share one camera, so fading between them changes only the light. */
+.hill { --img-h: max(100lvh, 56.25vw); --slab: .228; --ground: calc(100lvh - var(--img-h) * var(--slab)); position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; overflow: hidden; background: linear-gradient(#7db4e6, #cfe4f2 62%, #6c9a55 72%, #4d7a3d); }
+.hill picture, .weather { position: absolute; inset: 0; }
+.hill picture:not(:first-child) { opacity: 0; }
+.hill picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.weather { width: 100%; height: 100%; }
+.slab { position: absolute; left: 50%; top: var(--ground); width: min(46vw, 330px); height: clamp(210px, 38lvh, 400px); transform: translate(-50%, -100%); transition: opacity .5s, transform .7s; }
+@media (max-aspect-ratio: 3/4) { .hill { --img-h: max(100lvh, 177.78vw); --slab: .2; } .slab { width: 66vw; height: 33lvh; } }
+
+/* ---------------------------------------------------------------- what the pages of the app share */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+/* Mist in front of the hill, so words and cards stay easy to read wherever the page has scrolled to. */
+body { --sky: #8cc4f3; --mist: #e3eef6; }
+[data-hour="morning"] { --sky: #a3cff0; --mist: #ebf2f7; } [data-hour="golden"] { --sky: #c3a6d4; --mist: #f7eae8; } [data-hour="night"] { --sky: #232749; --mist: #171d40; }
+.hill--mist::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 22%, color-mix(in srgb, var(--mist) 85%, #0000) 58%, color-mix(in srgb, var(--mist) 95%, #0000)); }
+body[data-hour="night"] { color: #eef3fb; background: #171d40; } [data-hour="night"] .page { --ink-soft: #b9c4de; } [data-hour="night"] .foot--app { --ink-soft: #b9c4de; border-color: #ffffff2e; }
+/* What lies on limestone keeps its dark letters, also at night. */
+.tile, .card, .sheet, .toast, .purse, .tabs, .chip, .field input, .field textarea, .field select { --ink-soft: #46557a; } .tile, .sheet, .purse, .tabs { color: var(--ink); }
+[data-tone="night"] :is(.tile, .sheet, .tabs) :focus-visible, [data-tone="night"] :is(.purse, .chip):focus-visible { outline-color: var(--blue); }
+.page { width: min(1240px, 100% - 2 * clamp(16px, 3.4vw, 48px)); margin-inline: auto; padding: 108px 0 72px; }
+.page h1 { font-size: clamp(2.7rem, 5.6vw, 4.9rem); line-height: .92; }
+.lead { max-width: 60ch; margin-top: .9rem; font-size: clamp(1.12rem, 1.4vw, 1.28rem); line-height: 1.45; }
+
+.bar--app { background: linear-gradient(color-mix(in srgb, var(--sky) 96%, #0000) 74%, #0000); }
+.bar nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .16em; text-underline-offset: .34em; }
+.purse { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; min-height: 44px; padding: .3rem 1.15rem .4rem; text-decoration: none; font-weight: 600; background: var(--chalk); border-radius: var(--pebble-b); box-shadow: 0 5px 14px #0a163026; }
+.purse span { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.purse b { font: 850 1.3rem/1 var(--narrow); font-variant-numeric: tabular-nums; }
+.tabs { display: none; }
+.foot--app { display: grid; gap: .9rem; width: min(1240px, 100% - 2 * clamp(16px, 3.4vw, 48px)); margin: 0 auto; padding: 1.6rem 0 2.4rem; border-top: 2px solid #1020431f; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
+.foot--app p { max-width: 86ch; } .foot--app nav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-weight: 600; } .foot--app nav a { padding: .4rem 0; }
+
+/* A limestone tile: what most things sit on. */
+.tile { padding: clamp(1.1rem, 2.2vw, 1.9rem); background: linear-gradient(#fbfcfd, #e6ebf1); border-radius: 30px 25px 33px 27px; box-shadow: 0 16px 36px #0a163026, inset 0 2px 0 #fff; }
+.tile h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1; }
+.tile h2 + * { margin-top: .8rem; }
+.soft { color: var(--ink-soft); } .num { font-family: var(--narrow); font-weight: 850; font-variant-numeric: tabular-nums; }
+.pebble--quiet { color: var(--ink); background: linear-gradient(#fff, #d9e0ea); box-shadow: 0 5px 13px #0a163030, inset 0 2px 3px #fff, inset 0 -5px 8px #0a16301c; }
+
+/* Small choices: one or several of a row. Use buttons with aria-pressed, or links with aria-current. */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .3rem 1.05rem .38rem; border: 0; cursor: pointer; text-decoration: none; font: 600 1.06rem/1.2 var(--text); color: var(--ink); background: #fbfcfde8; border-radius: 22px 18px 24px 19px; box-shadow: 0 3px 9px #0a163022; }
+.chip:hover { background: #fff; } .chip[aria-pressed="true"], .chip[aria-current] { color: #fff; background: var(--ink); }
+.chip .coin { width: 24px; }
+
+.field { display: grid; gap: .4rem; font-weight: 650; }
+.field input, .field textarea, .field select { width: 100%; min-height: 56px; padding: .6em 1em; font: 450 1.15rem/1.35 var(--text); color: var(--ink); background: #fff; border: 2px solid #5b6a8e; border-radius: 20px 17px 21px 18px; }
+.field [aria-invalid="true"] { border-color: #b3261e; } .field .hint { font-weight: 420; font-size: 1rem; line-height: 1.35; color: var(--ink-soft); }
+.bad { color: #a3221a; font-weight: 600; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(44%, 236px), 1fr)); gap: clamp(12px, 2vw, 26px); margin: 0; padding: 0; list-style: none; }
+.cards .card { width: 100%; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.cards .card:hover { transform: translateY(-6px); }
+
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 40; width: max-content; max-width: min(34rem, 100vw - 32px); transform: translateX(-50%); padding: .8rem 1.4rem .9rem; color: #fff; background: var(--ink); border-radius: 24px 19px 26px 21px; box-shadow: 0 12px 30px #0a163060; font-weight: 560; line-height: 1.35; }
+.toast.is-bad { background: #7c1d17; cursor: pointer; }
+/* While Stellar works, a pebble hops next to the words that say what is happening. */
+.busy::before { content: ''; display: inline-block; width: 1.4rem; height: .9rem; margin-right: .6rem; vertical-align: -.08rem; background: currentColor; border-radius: var(--pebble-a); animation: hop .9s cubic-bezier(.4, 0, .5, 1) infinite; }
+@keyframes hop { 40% { transform: translateY(-9px) rotate(-7deg); } 75% { transform: scale(1.12, .8); } }
+
+.sheet { width: min(620px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 24px); padding: clamp(20px, 3.4vw, 38px); border: 0; overflow: auto; color: var(--ink); background: linear-gradient(#fbfcfd, #e6ebf1); border-radius: 40px 33px 44px 36px; box-shadow: 0 40px 100px #050b1c80; scrollbar-width: thin; }
+.sheet::backdrop { background: #0a1330a6; }
+.sheet h2 { margin-right: 3.4rem; font-size: clamp(1.9rem, 4vw, 2.6rem); outline: none; }
+.sheet__close { position: absolute; right: 18px; top: 18px; width: 48px; height: 44px; border: 0; color: #fff; background: var(--ink); border-radius: var(--pebble-a); font: 700 1.7rem/1 var(--text); cursor: pointer; }
+.sheet[data-busy] .sheet__close { opacity: .35; }
+
+@media (max-width: 760px) {
+  .page { padding: 84px 0 48px; }
+  .bar--app { padding-block: 12px; } .bar--app nav { display: none; } .bar--app { justify-content: space-between; gap: 1rem; }
+  .foot--app { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .tabs { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(#fbfcfdf5, #e3e9f1f5); border-radius: 26px 22px 0 0; box-shadow: 0 -8px 24px #0a163026; }
+  .tabs a { display: grid; place-items: center; min-height: 48px; text-decoration: none; text-align: center; font-weight: 650; font-size: 1rem; line-height: 1.1; border-radius: 20px 17px 21px 18px; }
+  .tabs a[aria-current] { color: #fff; background: var(--ink); }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .busy::before { animation: none; } .pebble, .cards .card { transition: none; } }

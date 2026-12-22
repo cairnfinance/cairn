@@ -1,0 +1,92 @@
+/* The basket card and the stack of stones on it. Set a card's size with `width`; everything inside scales with it. */
+.stack { container-type: inline-size; display: block; position: relative; width: 100%; aspect-ratio: 100 / var(--tall, 74); }
+.stone { position: absolute; left: calc((var(--x) - var(--w) / 2) * 1cqw); bottom: calc(var(--y) * 1cqw); width: calc(var(--w) * 1cqw); height: calc(var(--h) * 1cqw); }
+/* Only while somebody is building: a stack that moved whenever the window changed size would look broken. */
+.is-live .stone { transition: left .5s, bottom .5s, width .5s, height .5s; transition-timing-function: cubic-bezier(.3, 1.25, .5, 1); }
+.is-live .stone.is-new { animation: drop .62s cubic-bezier(.3, 1.2, .5, 1) backwards; }
+@keyframes drop { from { transform: translateY(-60cqw) rotate(-7deg); opacity: 0; } }
+.stone__body { position: absolute; inset: 0; transform-origin: 50% 90%; }
+.stack.is-shaking .stone__body { animation: shiver .34s ease-in-out infinite alternate; }
+.stack.is-shaking .stone:nth-child(even) .stone__body { animation-direction: alternate-reverse; animation-duration: .43s; }
+@keyframes shiver { from { transform: rotate(calc(var(--shake) * -1.7deg)) translateX(-1.2%); } to { transform: rotate(calc(var(--shake) * 1.7deg)) translateX(1.2%); } }
+.stone__body > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The soft shadow each stone throws on whatever it rests on. */
+.stone__body::before { content: ''; position: absolute; inset: auto 7% -7%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, #060d20b8, #060d2060 55%, #0000); }
+.stone__mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * .1cqw); }
+.stone__mark b { font: 900 calc(var(--t) * 1cqw)/1 var(--narrow); letter-spacing: .005em; color: #14224a; text-shadow: 0 .045em 0 #ffffffc0, 0 0 .22em #ffffff90; }
+.stone--dark .stone__mark b { color: #fff; text-shadow: 0 -.04em 0 #000a, 0 0 .22em #0009; }
+.stone[data-asset="xaum"] .stone__mark b { color: #4b2b02; text-shadow: 0 .045em 0 #ffe9a8c0, 0 0 .2em #ffdf8a80; }
+.stone .coin { width: calc(var(--h) * .58cqw); }
+.coins { display: inline-flex; flex: none; }
+.coin { display: block; aspect-ratio: 1; border-radius: 50%; background: center / cover; box-shadow: 0 0 0 .5px #0a163040, 0 1px 1.5px #0a163066; }
+.stone .coin { box-shadow: 0 0 0 calc(var(--h) * .022cqw) #ffffffb8, 0 calc(var(--h) * .03cqw) calc(var(--h) * .05cqw) calc(var(--h) * .02cqw) #0a163080, inset 0 calc(var(--h) * .02cqw) calc(var(--h) * .04cqw) #0005; }
+.part .coin + .coin { margin-left: -2.6cqw; } .stone .coin + .coin { margin-left: calc(var(--h) * -.22cqw); }
+
+.card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 40%; --lift: 0;
+  container-type: inline-size; display: block; position: relative; width: 260px; aspect-ratio: 5 / 7; perspective: 1100px;
+  padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--text); text-align: left; text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+button.card { cursor: pointer; }
+.card__body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s cubic-bezier(.2, .8, .3, 1); }
+.card.is-held .card__body { transition-duration: .08s; }
+.card__face, .card__back {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 6.4cqw 5.6cqw 6.8cqw 5.9cqw; backface-visibility: hidden;
+  background: var(--limestone); box-shadow: 0 .4cqw .8cqw #0a163026, 0 3cqw 7cqw #0a163038;
+}
+/* The rim is a hand-cut stone tile: pale, a little uneven, lit from above. */
+.card__face::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 2.3cqw var(--limestone), inset 0 .9cqw 0 2.3cqw #ffffffb0, inset 0 -.8cqw 0 2.3cqw #0a163022, inset 0 0 3cqw 2.4cqw #0a163038;
+}
+.card__scene { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; transform: translate(calc(var(--ry) / 1deg * -.12cqw), calc(var(--rx) / 1deg * .12cqw)); }
+.card__face .stack { position: absolute; left: 7%; bottom: calc((var(--plate) + .8) * 1cqw); width: 86%; transform: translate(calc(var(--ry) / 1deg * .13cqw), calc(var(--rx) / 1deg * -.05cqw)); }
+@supports not (width: calc(1deg / 1deg * 1px)) { .card__scene, .card__face .stack { transform: none; } }
+
+.card__head { position: absolute; inset: 5.6cqw 6cqw auto 6.6cqw; display: flex; justify-content: space-between; align-items: flex-start; gap: 2cqw; color: #fff; text-shadow: 0 .3cqw 1.4cqw #0a1630a0; }
+/* Shades the sky behind the title, whatever its colour, so white text always has 4.5:1 contrast. */
+.card__head::before { content: ''; position: absolute; inset: -5.6cqw -6cqw auto -6.6cqw; height: 44cqw; background: linear-gradient(#5f7cb8 46%, #fff); mix-blend-mode: multiply; }
+.card__head > * { position: relative; }
+.card__head > :first-child { min-width: 0; }
+.card__name { display: block; font: 400 calc(var(--name) * 1cqw)/.96 var(--display); letter-spacing: .01em; text-wrap: balance; overflow-wrap: anywhere; }
+.card__by { display: block; margin: .9cqw 0 0 -1.4cqw; padding: .2cqw 0 1.4cqw 1.4cqw; font: 700 5.6cqw/1.1 var(--narrow); letter-spacing: .015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card__no { flex: none; font: 850 6.4cqw/1 var(--narrow); padding: 1.7cqw 3.2cqw 1.8cqw; color: var(--ink); background: var(--chalk); border-radius: var(--pebble-b); text-shadow: none; font-variant-numeric: tabular-nums; }
+
+/* The slab the stack stands on. */
+.card__plate { position: absolute; inset: auto 0 0; height: calc((var(--plate) + 2.3) * 1cqw); background: linear-gradient(#fff, #f3f6f9 7%, #dfe5ec); border-radius: 48% 52% 0 0 / 2.4cqw 2cqw 0 0; box-shadow: 0 -.5cqw 0 #ffffffa0, 0 -1.4cqw 2.6cqw #0a163040, inset 0 1.2cqw 1.6cqw #fff; }
+.card__parts { position: absolute; inset: auto 6.2cqw calc((2.3 + var(--foot)) * 1cqw); display: grid; }
+.part { display: flex; align-items: center; gap: 2cqw; height: 9cqw; min-width: 0; font: 600 5.7cqw/1 var(--narrow); }
+.part .coin { width: 6.6cqw; }
+.part b { font-weight: 900; font-size: 6.6cqw; }
+.part__name { flex: 1; min-width: 0; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: .3em; }
+.part__share { margin-left: auto; font-weight: 900; font-size: 7.4cqw; font-variant-numeric: tabular-nums; }
+.card__parts--two { grid-template-columns: 1fr 1fr; column-gap: 5cqw; }
+.card__parts--two .part { height: 8.4cqw; } .card__parts--two .part__name { display: none; }
+.card__foot { position: absolute; inset: auto 6.2cqw calc(2.3cqw + 1.6cqw); height: 8.4cqw; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; font: 600 5.3cqw/1 var(--narrow); color: var(--ink-soft); border-top: .5cqw solid #0a163018; box-shadow: 0 -.5cqw 0 #0000, inset 0 .5cqw 0 #ffffffc0; white-space: nowrap; }
+.card__foot b { font-weight: 850; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* On a small card the long names go and the rest grows. */
+@container (max-width: 190px) {
+  .card__name { font-size: calc(var(--name) * 1.08cqw); } .card__by { font-size: 6.6cqw; } .card__no { font-size: 8cqw; padding-inline: 2.8cqw; }
+  .part__name { display: none; } .part b { font-size: 8cqw; } .part .coin { width: 7.4cqw; } .part__share { font-size: 8.6cqw; }
+  .card__foot { font-size: 6.6cqw; } .card__foot > :nth-child(n + 3) { display: none; }
+  .card__parts--two { column-gap: 3cqw; } .card__parts--two .part { gap: 1.2cqw; } .card__parts--two .part b { font-size: 6.4cqw; } .card__parts--two .part__share { font-size: 7.4cqw; }
+}
+
+/* Light that follows the pointer, and the full colours of a card you hold. */
+.card__glare, .card__foil { position: absolute; inset: 0; pointer-events: none; }
+.card__glare { opacity: calc(var(--lift) * .55); background: radial-gradient(circle at var(--gx) var(--gy), #ffffffa0, #ffffff30 26%, #0000 52%); mix-blend-mode: soft-light; transition: opacity .3s; }
+.card__foil { opacity: 0; mix-blend-mode: color-dodge; transition: opacity .4s; }
+.is-mine .card__foil {
+  opacity: calc(.36 + var(--lift) * .34);
+  background:
+    radial-gradient(circle at var(--gx) var(--gy), #ffffffb8, #0000 42%),
+    repeating-linear-gradient(118deg, #ff6f91 0 5%, #ffd166 9%, #7cf5c4 15%, #63b3ff 21%, #c084fc 27%, #ff6f91 32%) var(--gx) var(--gy) / 260% 260%;
+  filter: saturate(.9) brightness(.62) contrast(1.35);
+}
+
+.card__back { transform: rotateY(180deg); background: var(--ink) url(/art/back.svg) center / cover; }
+.card.is-down .card__body { transform: rotateX(var(--rx)) rotateY(calc(180deg + var(--ry))); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .card__face, .card:focus-visible .card__back { outline: max(3px, 1.2cqw) solid var(--blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .card__body, .is-live .stone { transition: none; } .is-live .stone.is-new, .stack.is-shaking .stone__body { animation: none; } }
