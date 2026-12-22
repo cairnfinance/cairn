@@ -1,0 +1,10 @@
+[
+  { "id": "first-light", "name": "First Light", "line": "Half lumens, half dollars. The simplest place to start.", "mix": { "xlm": 50, "usdc": 50 } },
+  { "id": "slow-river", "name": "Slow River", "line": "Mostly dollars and US bills, with euros and a little gold.", "mix": { "ustry": 40, "usdc": 30, "eurc": 20, "xaum": 10 } },
+  { "id": "three-flags", "name": "Three Flags", "line": "Government debt from the US, Mexico and Brazil. All three pay interest.", "mix": { "ustry": 34, "cetes": 33, "tesouro": 33 } },
+  { "id": "gold-standard", "name": "Gold Standard", "line": "Gold first, with dollars and euros beside it.", "mix": { "xaum": 60, "usdc": 25, "eurc": 15 } },
+  { "id": "two-golds", "name": "Two Golds", "line": "The old one and the new one, in equal parts.", "mix": { "xaum": 50, "btc": 50 } },
+  { "id": "home-ground", "name": "Home Ground", "line": "Only things that live on Stellar. It moves a lot.", "mix": { "xlm": 50, "pool-xlm-usdc": 30, "aqua": 20 } },
+  { "id": "toll-road", "name": "Toll Road", "line": "Shares of a trading pool that takes a small fee from every swap.", "mix": { "pool-xlm-usdc": 60, "usdc": 40 } },
+  { "id": "seven-stones", "name": "Seven Stones", "line": "Seven kinds of money that rarely move together.", "mix": { "ustry": 25, "xaum": 20, "xlm": 15, "btc": 10, "eurc": 10, "cetes": 10, "tesouro": 10 } }
+]
