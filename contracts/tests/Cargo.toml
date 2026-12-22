@@ -1,0 +1,16 @@
+[package]
+name = "cairn-tests"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+recipe.workspace = true
+basket = { path = "../basket" }
+book = { path = "../book" }
+one-tap = { path = "../one-tap" }
+proptest = "1"

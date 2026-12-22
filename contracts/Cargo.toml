@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["recipe", "basket", "book", "one-tap-core", "one-tap", "one-tap-aquarius"]
+members = ["recipe", "basket", "book", "one-tap-core", "one-tap", "one-tap-aquarius", "tests", "tests-aquarius"]
 
 [workspace.package]
 version = "0.1.0"
