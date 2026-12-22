@@ -5,3 +5,7 @@ node_modules/
 *.log
 .DS_Store
 %SystemDrive%/
+data/raw/
+art/.venv/
+__pycache__/
+private/
