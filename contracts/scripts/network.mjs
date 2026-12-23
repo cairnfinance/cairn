@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
-  Account, Address, BASE_FEE, Contract, Keypair, Operation, TransactionBuilder, hash, nativeToScVal, rpc, scValToNative, xdr,
+  Account, Address, BASE_FEE, Contract, Keypair, Operation, SorobanDataBuilder, TransactionBuilder, hash, nativeToScVal, rpc, scValToNative, xdr,
 } from '@stellar/stellar-sdk';
 
 const NAME = 'cairn-local';
@@ -71,13 +71,20 @@ export async function startNetwork() {
 /** `fee` is the most to bid per operation, on top of what the contract calls cost. `onSent` hears about every labelled transaction. */
 export function connect({ rpc: url, passphrase, friendbot, friendbotPause = 0 }, { fee = BASE_FEE, onSent } = {}) {
   const server = new rpc.Server(url, { allowHttp: url.startsWith('http://') });
+  const touched = new Map(); // every stored piece of a contract that was read or written so far
+  const note = ({ resources: { footprint } }) => [...footprint.readOnly, ...footprint.readWrite]
+    .filter((k) => k.type === 'contractCode' || k.type === 'contractData').forEach((k) => touched.set(k.toXDR('base64'), k));
 
   /** Signs once with each of `signers`, sends and waits. The first signer pays. */
-  async function submit(signers, ops, label) {
+  async function submit(signers, ops, label, stored) {
     const build = new TransactionBuilder(await server.getAccount(signers[0].publicKey()), { fee, networkPassphrase: passphrase });
     [ops].flat().forEach((op) => build.addOperation(op));
+    if (stored) build.setSorobanData(stored);
     let tx = build.setTimeout(120).build();
-    if (tx.operations[0].type === 'invokeHostFunction') tx = await server.prepareTransaction(tx);
+    if (stored || tx.operations[0].type === 'invokeHostFunction') {
+      tx = await server.prepareTransaction(tx);
+      note(tx.toEnvelope().v1.tx.ext.sorobanData);
+    }
     signers.forEach((s) => tx.sign(s));
     let sent = await server.sendTransaction(tx);
     for (let i = 0; sent.status === 'TRY_AGAIN_LATER' && i < 10; i++) {
@@ -98,8 +105,13 @@ export function connect({ rpc: url, passphrase, friendbot, friendbotPause = 0 },
       .addOperation(call(id, method, ...args)).setTimeout(60).build();
     const sim = await server.simulateTransaction(tx);
     if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
+    note(sim.transactionData.build());
     return scValToNative(sim.result.retval);
   }
+
+  /** Pays for `days` of storage for everything touched so far. Stellar archives what nobody pays for. */
+  const keep = (who, days) => submit([who], Operation.extendFootprintTtl({ extendTo: days * 17_280 }), `keep for ${days} days`,
+    new SorobanDataBuilder().setReadOnly([...touched.values()]).build());
 
   /** Asks friendbot for one account at a time, and backs off when it is busy. */
   let line = Promise.resolve();
@@ -114,7 +126,7 @@ export function connect({ rpc: url, passphrase, friendbot, friendbotPause = 0 },
   }));
 
   return {
-    server, submit, send, read, fund,
+    server, submit, send, read, fund, keep,
     balance: (token, who) => read(token, 'balance', addr(who)),
     async upload(who, path, label) {
       const wasm = file(path);

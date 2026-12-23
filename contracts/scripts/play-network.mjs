@@ -22,7 +22,7 @@ const name = process.argv[2];
 if (!Object.hasOwn(networks, name)) throw new Error('usage: node play-network.mjs <local|testnet>');
 const net = networks[name];
 if (name === 'local') await startNetwork();
-const { server, submit, send, read, balance, fund, upload, deploy } = connect(net, { fee: '10000' });
+const { server, submit, send, read, balance, fund, upload, deploy, keep } = connect(net, { fee: '10000' });
 
 const DEPTH = 45_000; // XLM on that side of each pool, about 5,000 dollars
 const raw = (n) => BigInt(Math.round(n * 1e7));
@@ -52,9 +52,10 @@ const tokens = { xlm: { address: xlm, usd: saved.usd.xlm } };
 // ---- steps that look before they act -----------------------------------------------------------------------------------
 
 const onLedger = async (ledgerKey) => (await server.getLedgerEntries(ledgerKey)).entries.length > 0;
-const exists = (id) => onLedger(xdr.LedgerKey.contractData(new xdr.LedgerKeyContractData({
+const instance = (id) => xdr.LedgerKey.contractData(new xdr.LedgerKeyContractData({
   contract: new Address(id).toScAddress(), key: xdr.ScVal.scvLedgerKeyContractInstance(), durability: xdr.ContractDataDurability.persistent,
-})));
+}));
+const exists = (id) => onLedger(instance(id));
 const account = async (k) => { if (!(await server.getAccount(k.publicKey()).catch(() => null))) await fund(k); };
 
 async function ensureWasm(path) {
@@ -285,4 +286,11 @@ const back = await did('sell Seven Stones for XLM', [user], call(oneTap, 'sell',
 await holds(seven, 0n);
 for (const t of [...seven.parts, ...home.parts].map((c) => c.token)) assert.equal(await balance(t, oneTap), 0n);
 assert.equal(await read(book, 'count'), count); // buying makes nothing new
+
+// The main network pays for the first 120 days of storage, the test network only for a week. After that the next visitor would pay.
+const cards = Object.values(ready).map(({ address }) => address);
+await Promise.all(cards.map((card) => read(card, 'backing')));
+await keep(cairn, 120);
+const { entries, latestLedger } = await server.getLedgerEntries(...[book, oneTap, ...order.map(([, token]) => token.address), ...cards].map(instance));
+for (const { liveUntilLedgerSeq } of entries) assert.ok(liveUntilLedgerSeq - latestLedger > 119 * 17_280);
 console.log(`sold for ${whole(back).toFixed(2)} XLM. Everything checks out. Wrote ${net.out.replace('../', 'contracts/').replace('contracts/../', '')}`);

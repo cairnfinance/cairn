@@ -308,9 +308,9 @@ node play-network.mjs local      # private network in Docker, left running on po
 node play-network.mjs testnet    # Stellar's public test network
 ```
 
-Run `stellar contract build` first. Both end by letting a fresh account buy Seven Stones, buy and redeem Home Ground, which holds a pool share, and sell. They print
-the contract ids and transaction hashes, and write what the website needs: `contracts/.local/network.json` for local, `public/data/network.json` for
-testnet. Running one again reuses what exists and finishes what is missing. The secret keys and the starting prices are in
+Run `stellar contract build` first. Both end by letting a fresh account buy Seven Stones, buy and redeem Home Ground, which holds a pool share, and sell. Then
+they pay for 120 days of storage, as on the main network, because the test network itself only pays for the first week. They print the contract ids and
+transaction hashes, and write what the website needs: `contracts/.local/network.json` for local, `public/data/network.json` for testnet. Running one again reuses what exists and finishes what is missing. The secret keys and the starting prices are in
 `contracts/.local/<name>-keys.json`, which git ignores. Keep that file: without it the next run starts a new market with new addresses.
 
 Token prices in that file never change, because the website turns weights into `units` from them. It sets one whole share to 100 dollars at those opening
