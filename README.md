@@ -12,23 +12,38 @@ beginners in India.
 
 ## Try it in two minutes
 
-You need [Node.js](https://nodejs.org) 22.12 or newer. There is nothing to install.
+Open [cairnfinance.xyz](https://cairnfinance.xyz). There is nothing to install and nothing to pay, because it runs on Stellar's public test network
+with play money.
+
+1. Open [the cards](https://cairnfinance.xyz/cards/) and tap the stone three times. Five cards come out, free, every time.
+2. Open one. Look at what is inside and at its worst fall. Press **Put in $25**, and the page makes a play wallet for you.
+3. [Make a card](https://cairnfinance.xyz/make/) of your own and publish it. Then [see what you hold](https://cairnfinance.xyz/mine/), cash out, or
+   take a card apart.
+
+To run it on your own computer you need [Node.js](https://nodejs.org) 22.12 or newer and nothing else. It uses the same test network:
 
 ```sh
 npm start
 ```
 
-1. Open [the cards](http://127.0.0.1:3193/cards/) and tap the stone three times. Five cards come out, free, every time.
-2. Open one. Look at what is inside and at its worst fall.
-3. [Make a card](http://127.0.0.1:3193/make/). Type "something calm with a little gold", then move the stones yourself.
+## On Stellar's test network
 
-Putting play money in needs a network. The next sections say how to start one on your own computer.
+| What | Where |
+| --- | --- |
+| The book of cards | [CBCX…T77S](https://stellar.expert/explorer/testnet/contract/CBCX3VBEBBE3YML6IQY7UVKXZJ5IJLMC2IEHWOMKCBTR2J4IVF22T77S) |
+| Buying and selling a whole card in one transaction | [CCAQ…WRTO](https://stellar.expert/explorer/testnet/contract/CCAQ57JDDOIDXIAFM5T3RFMTV5JB6XSAHREAGZ46IIXRH3SZYG66WRTO) |
+| Card No. 8, Seven Stones | [CA7F…6WKZ](https://stellar.expert/explorer/testnet/contract/CA7FOSWSZX6NTGONBB3PPORNZ2RD4BXORRRM6GBHYXXPCMVHKH5P6WKZ) |
+| One purchase of Seven Stones: seven assets, one transaction | [63ccf441…](https://stellar.expert/explorer/testnet/tx/63ccf441c9b52640fc5d6cc85754aa9953bf90b0f823b6497a936b4d3bbc7aab) |
+| The same card cashed out | [f2e9f0bf…](https://stellar.expert/explorer/testnet/tx/f2e9f0bfa3ff42df67b4ec1dbb78906c305e560c25163eb6b573b220c0ce206f) |
+| Home Ground taken apart into its assets | [1329eeea…](https://stellar.expert/explorer/testnet/tx/1329eeea5ad39aa4a414be9d41336d6c7bf5150e497e2e82d85b541092945c8a) |
+
+Stellar wipes this network a few times a year. Then these links stop working, and `node play-network.mjs testnet` sets everything up again.
 
 ## What works now, and what comes next
 
 | Milestone | What it is | State |
 | --- | --- | --- |
-| 1. Cards | Crack a stone, look through all cards, make one with the AI or by hand, publish it, put play money in, cash out, take it apart | Works on a private Stellar network on your computer. The public test network comes next. |
+| 1. Cards | Crack a stone, look through all cards, make one with the AI or by hand, publish it, put play money in, cash out, take it apart | Works on Stellar's public test network. On the live site the AI is still switched off. |
 | 2. Follow a new mix | A maker, or a manager they choose, offers a new mix for a card. Each holder follows it in one transaction or keeps the card they have | The card contracts can hold a new mix and a manager. The one transaction and the pages do not exist yet. |
 | 3. Your own wallet | Hold a card in the Stellar wallet you already have, or in one that opens with a fingerprint | Not yet. The page makes a play wallet in your browser, which is fine for play money and for nothing else. |
 | 4. Check a card yourself | A read-only contract and a page that show what a card holds and what you would get back, without trusting our site | Not yet. |
@@ -38,9 +53,10 @@ Prices come from public records. Young tokens use a stand-in for the years befor
 tokens are ours and worth nothing, although they carry the names of real assets. Three assets stay locked on purpose: one pool that lost most
 of its money, and Apple and the S&P 500, because we found no genuine version of them on Stellar that everybody can hold.
 
-## Put play money in, on your own computer
+## A private network of your own
 
-You also need Docker, Rust with the `wasm32v1-none` target, and the [Stellar CLI](https://developers.stellar.org/docs/tools/cli).
+To change the contracts, run everything on a network that only exists on your computer. For that you need Docker, Rust with the
+`wasm32v1-none` target, and the [Stellar CLI](https://developers.stellar.org/docs/tools/cli).
 
 ```sh
 cd contracts && stellar contract build
