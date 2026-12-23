@@ -1,0 +1,81 @@
+{
+  "name": "testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "friendbot": "https://friendbot.stellar.org",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "book": "CBCX3VBEBBE3YML6IQY7UVKXZJ5IJLMC2IEHWOMKCBTR2J4IVF22T77S",
+  "oneTap": "CCAQ57JDDOIDXIAFM5T3RFMTV5JB6XSAHREAGZ46IIXRH3SZYG66WRTO",
+  "router": "CCJUD55AG6W5HAI5LRVNKAE5WDP5XGZBUDS5WNTIVDU7O264UZZE7BRD",
+  "tokens": {
+    "xlm": {
+      "address": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "usd": 0.111065
+    },
+    "usdc": {
+      "address": "CCGDWBJ4TU2GHKUJ4BAHVSOOB5TFHQRBTEU4I6WLB2HZYR4AGMTNEZVW",
+      "usd": 0.99975,
+      "code": "USDC",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "eurc": {
+      "address": "CCJ33ALOGPU4M26REBPNDTTM6LDGZOOIB6KF63GFXUVAU7ODAT37IUVM",
+      "usd": 1.07022,
+      "code": "EURC",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "ustry": {
+      "address": "CBG77QMGVEO7YD6QDCMZIDCTD2BPO362JWV3HB5JAUDQB66YOPFSJCC6",
+      "usd": 1.08444,
+      "code": "USTRY",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "cetes": {
+      "address": "CAH6QW2QDPQQ5NFIVA5VBJ5QAXNY4FBBIQV4MHKQXYXMRD3JXCOJGLV6",
+      "usd": 0.060067,
+      "code": "CETES",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "tesouro": {
+      "address": "CCJA2BCDAQR4HWXRO4DHHLDH3ZUHP4ABQLUFS6JZKG3GRCB6B2HGOYP3",
+      "usd": 0.229156,
+      "code": "TESOURO",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "xaum": {
+      "address": "CBR6YH7IWSSPXXFDK4JUPYGZWX3LGIA2QLSDUV5RVQ5IAKOJOKNPPZEL",
+      "usd": 3570.73,
+      "code": "XAUM",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "btc": {
+      "address": "CDSW5W6LCG3RVRZTHMNUKCSVWAFUX37LUBEHFZNTDNFTDQZY2I3PQBTY",
+      "usd": 45245.6,
+      "code": "SolvBTC",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "aqua": {
+      "address": "CA67EMCJ5X2PUN3BANDIJJFDZUO2CAES2NKMZXL77M6XPEKEMQL56FU6",
+      "usd": 0.000181973,
+      "code": "AQUA",
+      "issuer": "GATRPJWKDIHQ5G5C3MKFJKWYUFUID6JZYLRKOIUAYQLQ5CEVKGX7UD2Y"
+    },
+    "pool-xlm-usdc": {
+      "address": "CBBBYBHECMAFRS6347WBQRPTPME4DG2ENAY7EPQLHPLOH5ZMOUTD4JM4",
+      "usd": 0.666444997744,
+      "pair": [
+        "xlm",
+        "usdc"
+      ]
+    },
+    "pool-xlm-aqua": {
+      "address": "CDARKWUFTX573AIIVGLOQAI4KF5VTXQQTVOE2XQA7WOIVRQQBQ5WZRTX",
+      "usd": 0.00899129161912,
+      "pair": [
+        "xlm",
+        "aqua"
+      ]
+    }
+  }
+}
